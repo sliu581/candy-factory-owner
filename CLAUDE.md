@@ -24,6 +24,7 @@ At the start of every session, before planning or editing:
 4. `docs/ARCHITECTURE.md`: the approved technical architecture.
 5. The sections of `docs/GAME_DESIGN.md` that touch the system you are working on.
 6. The newest entries in `docs/DEV_LOG.md`.
+7. `docs/HANDOFF.md` and any brief in `docs/briefs/` for the active milestone.
 
 Do not rely on remembering earlier conversations. If something you need is not written in these
 files, ask instead of guessing.
