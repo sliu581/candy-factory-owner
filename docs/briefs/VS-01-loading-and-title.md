@@ -143,3 +143,15 @@ Arrival, Grandpa, plot assignment, HUD, real saving, final visuals, sound, setti
 Extra acceptance criteria from design: no flash of the unfinished world during loading; no movement
 or interaction behind the title; repeated clicks never restart a transition; the progress animation
 never pretends to measure a percentage. These are added to §7.
+
+## 12. Approved additions during implementation (2026-12-14)
+
+Proposed by Claude, approved by the lead designer (relayed by Stone):
+
+1. **First-frame cover.** `src/first/LoadingCover.client.luau` runs in ReplicatedFirst and draws the
+   loading screen before anything else, so the unfinished world never flashes.
+   `TitleController` takes over that screen.
+2. **`sync` request.** `OpeningRequest` also accepts `action = "sync"`: it returns the current state
+   and changes nothing. The client sends it once at start so it never misses the first state push.
+3. **No character until the handoff.** The server sets `Players.CharacterAutoLoads = false` and
+   spawns the character once, when New Game or Continue is accepted. VS-03/VS-04 build on this.
