@@ -55,7 +55,7 @@ files, ask instead of guessing.
    (or explicitly delegates a merge).
 4. **One AI connected to Studio at a time.**
 5. **Checkpoint before every brief:** a Git tag (`vs01-start`) plus a local place file snapshot
-   (Studio: File > Save to File As, `backups/VS01-start.rbxl`). After acceptance tag `vs01-accepted`.
+   (Studio: File > Download a Copy, `backups/VS01-start.rbxl`). After acceptance tag `vs01-accepted`.
 6. **Exactly one DEV experience, ever.** Saving never creates a new experience. Code is saved with
    Git; the world is saved with Studio's normal Save into the same DEV experience plus a local
    `.rbxl` snapshot. Never "Publish as new experience" and never copy the experience as a backup.

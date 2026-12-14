@@ -2,6 +2,26 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · VS-01 accepted
+
+- Loading and title built on `vs01-title` with unit tests (Lune) and Studio playtests through Studio
+  MCP. Full results: `docs/reports/VS-01-implementation-report.md`.
+- Lead designer reviewed the report (not the code: Codex's workspace lacks the repository) and
+  recommends acceptance. Review and carry-forward items are recorded in the report.
+- Correction: the controller-focus warning was called harmless without proof; now recorded as
+  technical debt for UI-01.
+- `HANDOFF.md` section 1 brought up to date (it still said no VS-01 code existed).
+- Codex access resolved: GPT reads the repository directly by path (its workspace `AGENTS.md`
+  points there). Checked afterwards: `git status` clean, no files added or changed.
+- GPT code review: one blocking finding (VS01-01, duplicate protection expired after 64 requests).
+  Fixed with whole-session memory plus a 256-request cap; 4 regression tests added (54 pass; the
+  new ones fail on the old code). GPT's Studio checks: two pass, the chat-Enter check needs Stone
+  by hand, first-frame still partial. Details in the report.
+- Stone approved the 256-request cap. GPT re-checked the fix independently: VS01-01 closed, no
+  blocking findings left.
+- Stone's manual chat check passed (Enter in chat did not select on the title).
+- **VS-01 accepted by Stone**, tag `vs01-accepted`. Next: Stone merges to `main`; UI-01 planning.
+
 ## 2026-12-14 · VS-00 complete, awaiting approval
 
 - Codex check: Codex read AGENTS.md and CLAUDE.md on Stone's PC and restated the key rules correctly.
