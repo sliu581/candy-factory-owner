@@ -5,9 +5,12 @@ something; never delete rows (mark them superseded instead).
 
 | Date | Decision | Decided by | Affects |
 | --- | --- | --- | --- |
+| 2026-12-14 | Unit tests run with Lune 0.11.2 (pinned in `rokit.toml`), a standalone Luau runtime: pure logic is tested from the terminal without Studio; anything that needs Roblox services is covered by Studio playtests. | Claude, delegated by Stone and lead designer | All |
+| 2026-12-14 | Studio API access (real DEV data stores) stays OFF through VS-01 and is switched on in VS-04, in the DEV experience only. Supersedes "until the VS-01 save guard exists" in the DEV experience row below. | Stone, lead designer | VS-01, VS-04 |
+| 2026-12-14 | VS-01 brief approved. `vs01-brief` merged into `main` by Claude on Stone's explicit delegation. | Stone, lead designer | VS-01 |
 | 2026-12-14 | Codex works read-only: its app sandbox has no network, so it reads the repository on Stone's PC and writes design briefs; Stone relays them and Claude commits them. Codex does not push. | Stone | All |
 | 2026-12-14 | Any step that can show up in Studio or on Stone's Roblox account (opening, downloading or saving place files, publish/save commands, experience settings) is announced first and waits for Stone's yes. Added after the backup-restore test put a local file on Studio's Recent list without warning. | Stone | All |
-| 2026-12-14 | DEV experience created fresh (no older experience reused): "Candy Factory Owner [DEV]", experience (universe) id `10787551656`, place id `93606170392212`, private. Studio API access stays OFF until the VS-01 save guard exists. Team Create is on (Studio default). | Stone | All |
+| 2026-12-14 | DEV experience created fresh (no older experience reused): "Candy Factory Owner [DEV]", experience (universe) id `10787551656`, place id `93606170392212`, private. Studio API access stays OFF until the VS-01 save guard exists (superseded: OFF until VS-04, see above). Team Create is on (Studio default). | Stone | All |
 | 2026-12-14 | Project docs in this repository are the permanent memory. Conversations are disposable; each milestone starts a fresh conversation that reads `CLAUDE.md` and these docs. | Stone | All |
 | 2026-12-14 | Engineering standard adopted: design fidelity (no silent simplification), research before choosing, anticipate scale, proof by measurement. See `CLAUDE.md`. | Stone, lead designer | All |
 | 2026-12-14 | Exactly one DEV experience. Saving never creates a new experience; code via Git/Rojo, world via normal Studio Save plus local `.rbxl` snapshots. | Stone (project owner) | All |

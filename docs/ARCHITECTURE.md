@@ -32,14 +32,15 @@ Three independent layers:
 1. **One separate DEV experience** with Studio API access enabled. No production experience exists
    during the trial. When one is created, Studio API access stays off there.
    DEV experience: "Candy Factory Owner [DEV]", experience (universe) id `10787551656`, place id
-   `93606170392212`. Studio API access is **OFF** until VS-01's code guard (layer 2) exists; it is
-   switched on then, and only in this experience.
+   `93606170392212`. Studio API access is **OFF** through VS-01, which uses an in-memory store only
+   behind the layer-2 guard. VS-04 switches it on, and only in this experience (decision
+   2026-12-14).
 2. **Code guard.** The save module knows the DEV experience id and refuses to open real data stores
    anywhere else, falling back to an in-memory store with a loud warning. Store names carry
    environment and version, e.g. `PlayerData_dev_v1`.
 3. **Fake data by default.** In Studio, saves use an in-memory store unless the dev-only switch
    `ServerStorage.DevSettings.UseRealDevData` is set. `DevSettings.Scenario` selects test profiles:
-   `fresh`, `returning`, `midTutorial`, `failedLoad`.
+   `fresh`, `returning`, `failedLoad`, `slowLoad` (VS-01); `midTutorial` arrives with VS-04.
 
 Save rules: one save module is the only door; never save after a failed load; update-style writes,
 never blind overwrites; one server holds a profile at a time (evaluate ProfileStore before VS-04).

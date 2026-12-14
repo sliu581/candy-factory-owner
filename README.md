@@ -8,7 +8,7 @@ log).
 
 1. Install [Git](https://git-scm.com/download/win) and [Rokit](https://github.com/rojo-rbx/rokit).
 2. Clone this repository, open a terminal in its folder and run `rokit install`. That installs the
-   exact Rojo, StyLua and Selene versions pinned in `rokit.toml`.
+   exact Rojo, StyLua, Selene and Lune versions pinned in `rokit.toml`.
 3. Install the Rojo plugin into Studio: `rojo plugin install`.
 4. Open the DEV experience's place in Roblox Studio (there is exactly one; never create another).
 
@@ -19,7 +19,8 @@ log).
    updates every time a file is saved.
 3. Edit code only in the repository, never in Studio.
 4. Press Play in Studio to test.
-5. Before checking in: `stylua src` (format) and `selene src` (lint).
+5. Before checking in: `stylua src tests` (format), `selene src tests` (lint) and
+   `lune run tests/run` (unit tests).
 
 ## Where code goes in Studio
 
@@ -34,7 +35,7 @@ normal Save, plus a local snapshot in `backups/` before each milestone.
 
 ## Backup and rollback
 
-- Before a milestone: `git tag vs01-start` and Studio > File > Save to File As >
+- Before a milestone: `git tag vs01-start` and Studio > File > Download a Copy >
   `backups/VS01-start.rbxl`.
 - To roll back code: `git switch main` (abandon the branch) or `git checkout <tag>`. Rojo resyncs
   Studio automatically.
