@@ -13,7 +13,11 @@ Newest first. One entry per working session or milestone step: what changed, evi
 - `HANDOFF.md` section 1 brought up to date (it still said no VS-01 code existed).
 - Codex access resolved: GPT reads the repository directly by path (its workspace `AGENTS.md`
   points there). Checked afterwards: `git status` clean, no files added or changed.
-- Next: Stone's acceptance.
+- GPT code review: one blocking finding (VS01-01, duplicate protection expired after 64 requests).
+  Fixed with whole-session memory plus a 256-request cap; 4 regression tests added (54 pass; the
+  new ones fail on the old code). GPT's Studio checks: two pass, the chat-Enter check needs Stone
+  by hand, first-frame still partial. Details in the report.
+- Next: GPT re-checks the VS01-01 fix; Stone's manual chat check; Stone's acceptance.
 
 ## 2026-12-14 · VS-00 complete, awaiting approval
 

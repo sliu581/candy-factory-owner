@@ -252,14 +252,80 @@ return function(test: (string, () -> ()) -> ())
 		equal(session.state.phase, "title")
 	end)
 
-	test("remembered request ids are capped; old ones are forgotten", function()
-		local session = onTitle(false)
-		for i = 1, OpeningStates.MAX_REMEMBERED_REQUESTS + 10 do
+	-- Review finding VS01-01: duplicate protection used to expire after 64 other requests.
+
+	test("VS01-01: a rejected New Game repeated after 200 other requests stays rejected", function()
+		local session = OpeningStates.newSession()
+		local first = OpeningStates.handleRequest(
+			session,
+			{ requestId = "early", action = "titleChoice", choice = "newGame" }
+		)
+		equal(first.accepted, false)
+		OpeningStates.handleLoadResult(session, { ok = true, hasSave = false })
+		for i = 1, 200 do
 			OpeningStates.handleRequest(session, { requestId = `s{i}`, action = "sync" })
 		end
-		equal(#session.replyOrder, OpeningStates.MAX_REMEMBERED_REQUESTS)
-		isNil(session.replies["s1"], "oldest forgotten")
-		truthy(session.replies[`s{OpeningStates.MAX_REMEMBERED_REQUESTS + 10}`], "newest kept")
+		local before = session.state.stateVersion
+		local again, effect = OpeningStates.handleRequest(
+			session,
+			{ requestId = "early", action = "titleChoice", choice = "newGame" }
+		)
+		equal(again, first, "same reply object")
+		isNil(effect, "no profile creation")
+		equal(session.state.phase, "title")
+		equal(session.state.stateVersion, before)
+	end)
+
+	test("VS01-01: the first Retry repeated after 100 failed attempts starts no load", function()
+		local session = failed()
+		local first, firstEffect =
+			OpeningStates.handleRequest(session, { requestId = "r0", action = "retryLoad" })
+		equal(firstEffect, "startLoad")
+		for i = 1, 100 do
+			OpeningStates.handleLoadResult(session, { ok = false })
+			local _, effect =
+				OpeningStates.handleRequest(session, { requestId = `r{i}`, action = "retryLoad" })
+			equal(effect, "startLoad", `retry {i}`)
+		end
+		OpeningStates.handleLoadResult(session, { ok = false })
+		local before = session.state.stateVersion
+		local again, effect = OpeningStates.handleRequest(session, { requestId = "r0", action = "retryLoad" })
+		equal(again, first, "same reply object")
+		isNil(effect, "no second load")
+		equal(session.state.phase, "loadFailed")
+		equal(session.state.stateVersion, before)
+	end)
+
+	test("no answered request id is ever forgotten, up to the session cap", function()
+		local session = onTitle(false)
+		for i = 1, OpeningStates.MAX_REQUESTS_PER_SESSION do
+			OpeningStates.handleRequest(session, { requestId = `s{i}`, action = "sync" })
+		end
+		equal(session.rememberedCount, OpeningStates.MAX_REQUESTS_PER_SESSION)
+		truthy(session.replies["s1"], "oldest kept")
+		truthy(session.replies[`s{OpeningStates.MAX_REQUESTS_PER_SESSION}`], "newest kept")
+	end)
+
+	test("past the cap a new id is rejected with tooManyRequests and changes nothing, every time", function()
+		local session = onTitle(false)
+		for i = 1, OpeningStates.MAX_REQUESTS_PER_SESSION do
+			OpeningStates.handleRequest(session, { requestId = `s{i}`, action = "sync" })
+		end
+		local before = session.state.stateVersion
+		for _ = 1, 3 do
+			local reply, effect = OpeningStates.handleRequest(
+				session,
+				{ requestId = "late", action = "titleChoice", choice = "newGame" }
+			)
+			equal(reply.accepted, false)
+			equal(reply.reason, R.tooManyRequests)
+			isNil(effect, "effect")
+			equal(session.state.phase, "title")
+			equal(session.state.stateVersion, before)
+		end
+		equal(session.rememberedCount, OpeningStates.MAX_REQUESTS_PER_SESSION, "cap not exceeded")
+		local old = OpeningStates.handleRequest(session, { requestId = "s1", action = "sync" })
+		equal(old, session.replies["s1"], "remembered ids still answer as before")
 	end)
 
 	-- Spam (brief section 7, test 3, logic half) ---------------------------------------------------

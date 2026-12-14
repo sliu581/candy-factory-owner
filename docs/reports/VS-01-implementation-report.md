@@ -159,6 +159,68 @@ playtest scripts that Claude or Stone runs.
 | Throttle server logs before any public test | Before any public test |
 | Design answers needed: "plot readiness", players per server, what visitors see | Before the VS-02 / VS-03 briefs |
 | ~~Codex workspace: point it at the repository folder~~ Resolved 2026-12-14: GPT reads the repository directly by path | Done |
+| VS01-02: a successful load without an explicit `hasSave` counts as a new player. Require `hasSave == false` for New Game; treat an incomplete result as a failed load | VS-04 (before real saving) |
+| VS01-03: the loading bar's infinite tween is hidden, not stopped. Pause on load end, resume on Retry, dispose at handoff | UI-01 |
+| VS01-04: `LoadingStarted` fires only from a loading-phase reply, so a fast load can skip it. Define and guarantee the initial loading event before sound or animation depends on it | UI-01 |
+| VS01-06: if profile creation fails, handoff still happens (same item as the VS-04 row above) | VS-04, blocking |
+| Check: Enter pressed while typing in Roblox chat on the title must not select | Stone by hand (see below) |
+
+## Lead designer code review (2026-12-14) and fixes
+
+GPT reviewed the code on `vs01-title` at `1e79883`. One blocking finding, five non-blocking ones
+(tracked in the carry-forward table above; VS01-05 is the focus debt already listed).
+
+### VS01-01 (blocking): duplicate protection expired. Fixed.
+
+**Problem.** Each session remembered only the last 64 request ids. Once an id was forgotten,
+sending it again was treated as new. GPT reproduced it: a rejected New Game resent after 64 other
+requests was accepted and created a profile, and the first Retry resent after 65 failed attempts
+started another load. This broke brief §3 ("a repeated id returns the same answer and changes
+nothing").
+
+**Fix** (`src/shared/Opening/OpeningStates.luau`). No answered id is ever forgotten during the
+session. To keep memory bounded, one session answers at most 256 distinct ids
+(`MAX_REQUESTS_PER_SESSION`). After that every new id is rejected with the new reason
+`tooManyRequests` and changes nothing. The cap never resets, so resending such an id gets the same
+rejection. The §3 guarantee now holds for the whole session. Worst case is 256 small replies per
+player (well under 100 KB), only during the opening.
+
+**Player-visible trade-off.** A client that sends more than 256 distinct requests in one opening
+can't act again until it rejoins. An honest player can't get there: the game sends one request per
+deliberate press and waits for the answer, and every Retry also waits for a load. Only a modified
+client would reach the cap. The alternative was to switch request ids to a sequence number and
+reject old ones as stale. That would have changed the message format in the brief, and forgotten
+ids would get a different answer, so it was not chosen.
+
+**Evidence.**
+
+| Test | Before the fix | After the fix |
+| --- | --- | --- |
+| Rejected New Game resent after 200 other requests | Fails (accepted, profile created) | Same rejection, no change |
+| First Retry resent after 100 failed attempts | Fails (starts a load) | Same reply, no load |
+| No id forgotten up to the cap | Fails | Passes |
+| Past the cap: new id rejected `tooManyRequests` three times, no change; old ids still answered from memory | Fails | Passes |
+| Whole suite (`lune run tests/run`) | 50 passed, 4 failed | **54 passed, 0 failed** |
+
+selene, stylua and `rojo build` are clean. Rojo synced the fix into Studio before the checks below.
+
+### Studio checks requested by the lead designer
+
+Run 2026-12-14 in the DEV place with the Studio Controls Emulator (generic gamepad). The A button
+was held with a mouse press on the emulator.
+
+| Check | Input used | Observed | Result |
+| --- | --- | --- | --- |
+| Hold A through a failed Retry and the return to the error screen | Scenario failedLoad; A held 4 s | One `retryLoad accepted`, load failed again (v4), no second retry | Pass |
+| Retry with A, release after a successful title appears | Scenario switched to fresh on the server; A held 4 s | Retry accepted, title shown (v6) with New Game focused; release did nothing (no handoff, no character). A separate press then started New Game (write #1, v7) | Pass |
+| Enter while typing in Roblox chat on the title | Tried `/`, text, Return through Studio MCP | **Not run.** The MCP keyboard tool's keys never reached the game (an input probe saw none), so this proves nothing | Not run: needs a manual check |
+| First rendered frames before the cover | — | **Not run.** MCP recording can only start after Play begins, as before | Still partially verified |
+
+Studio was left in Edit mode with Scenario `fresh`, as it was before the checks.
+
+**Manual chat check for Stone (about 1 minute):** set Scenario to `fresh`, press Play, wait for
+New Game, press `/`, type anything, press Enter. Expected: the message sends and the title stays.
+New Game must not start.
 
 ## Next decision needed
 

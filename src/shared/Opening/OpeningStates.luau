@@ -49,7 +49,7 @@ export type LoadResult = {
 export type Session = {
 	state: State,
 	replies: { [string]: Reply },
-	replyOrder: { string },
+	rememberedCount: number,
 }
 
 -- Rejection reasons. Stable strings: design and tests may rely on them.
@@ -60,11 +60,17 @@ OpeningStates.Reasons = table.freeze({
 	nothingToContinue = "nothingToContinue",
 	notLoadFailed = "notLoadFailed",
 	notLoading = "notLoading",
+	tooManyRequests = "tooManyRequests",
 })
 
 OpeningStates.MAX_REQUEST_ID_LENGTH = 64
--- How many answered request ids each session remembers for duplicate detection.
-OpeningStates.MAX_REMEMBERED_REQUESTS = 64
+-- Duplicate protection lasts the whole session: every answered request id is remembered and none
+-- is ever forgotten, so a repeated id can never be applied a second time (review finding VS01-01).
+-- Memory stays bounded by capping how many distinct ids one session accepts. An honest client sends
+-- one request per deliberate press and waits for the answer, so it never gets near the cap; past
+-- it, every new id is rejected with `tooManyRequests` and changes nothing (rejoining starts a fresh
+-- session). Worst case per player: 256 small replies, well under 100 KB, only during the opening.
+OpeningStates.MAX_REQUESTS_PER_SESSION = 256
 
 local VALID_ACTIONS: { [string]: boolean } = { titleChoice = true, retryLoad = true, sync = true }
 local VALID_CHOICES: { [string]: boolean } = { newGame = true, continue = true }
@@ -214,23 +220,15 @@ function OpeningStates.newSession(): Session
 	return {
 		state = OpeningStates.newState(),
 		replies = {},
-		replyOrder = {},
+		rememberedCount = 0,
 	}
 end
 
-local function remember(session: Session, requestId: string, reply: Reply)
-	session.replies[requestId] = reply
-	table.insert(session.replyOrder, requestId)
-	if #session.replyOrder > OpeningStates.MAX_REMEMBERED_REQUESTS then
-		local oldest = table.remove(session.replyOrder, 1)
-		if oldest then
-			session.replies[oldest] = nil
-		end
-	end
-end
-
 -- Handles one untrusted client payload. A repeated requestId returns the first answer again and
--- changes nothing (no effect). Returns the reply to send and the effect to execute, if any.
+-- changes nothing (no effect), for the whole life of the session. Once the session has answered
+-- MAX_REQUESTS_PER_SESSION distinct ids, any new id is rejected with `tooManyRequests` and changes
+-- nothing; because the cap never resets, repeating such an id gets the same rejection.
+-- Returns the reply to send and the effect to execute, if any.
 function OpeningStates.handleRequest(session: Session, payload: any): (Reply, Effect?)
 	local request, invalidReason = OpeningStates.validateRequest(payload)
 	if not request then
@@ -244,6 +242,15 @@ function OpeningStates.handleRequest(session: Session, payload: any): (Reply, Ef
 	if previous then
 		return previous, nil
 	end
+	if session.rememberedCount >= OpeningStates.MAX_REQUESTS_PER_SESSION then
+		return OpeningStates.toReply(
+			session.state,
+			request.requestId,
+			false,
+			OpeningStates.Reasons.tooManyRequests
+		),
+			nil
+	end
 
 	local newState, reason, effect = OpeningStates.applyRequest(session.state, request)
 	local reply
@@ -253,7 +260,8 @@ function OpeningStates.handleRequest(session: Session, payload: any): (Reply, Ef
 	else
 		reply = OpeningStates.toReply(session.state, request.requestId, false, reason)
 	end
-	remember(session, request.requestId, reply)
+	session.replies[request.requestId] = reply
+	session.rememberedCount += 1
 	return reply, effect
 end
 
