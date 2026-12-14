@@ -24,6 +24,8 @@ agents for inspection, playtests, console output and screenshots.
 | `src/server` | `ServerScriptService.Server` |
 | `src/client` | `StarterPlayer.StarterPlayerScripts.Client` |
 | `src/shared` | `ReplicatedStorage.Shared` |
+| `src/first` | `ReplicatedFirst.Opening` (runs before anything else: first-frame loading cover) |
+| (no folder) | `ServerStorage.DevSettings`, a Configuration with dev-only attributes (`Scenario`) |
 
 ## Data safety
 
