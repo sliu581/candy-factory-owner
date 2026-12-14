@@ -163,7 +163,7 @@ playtest scripts that Claude or Stone runs.
 | VS01-03: the loading bar's infinite tween is hidden, not stopped. Pause on load end, resume on Retry, dispose at handoff | UI-01 |
 | VS01-04: `LoadingStarted` fires only from a loading-phase reply, so a fast load can skip it. Define and guarantee the initial loading event before sound or animation depends on it | UI-01 |
 | VS01-06: if profile creation fails, handoff still happens (same item as the VS-04 row above) | VS-04, blocking |
-| Check: Enter pressed while typing in Roblox chat on the title must not select | Stone by hand (see below) |
+| ~~Check: Enter pressed while typing in Roblox chat on the title must not select~~ Passed (Stone, by hand, 2026-12-14) | Done |
 
 ## Lead designer code review (2026-12-14) and fixes
 
@@ -218,7 +218,7 @@ was held with a mouse press on the emulator.
 | --- | --- | --- | --- |
 | Hold A through a failed Retry and the return to the error screen | Scenario failedLoad; A held 4 s | One `retryLoad accepted`, load failed again (v4), no second retry | Pass |
 | Retry with A, release after a successful title appears | Scenario switched to fresh on the server; A held 4 s | Retry accepted, title shown (v6) with New Game focused; release did nothing (no handoff, no character). A separate press then started New Game (write #1, v7) | Pass |
-| Enter while typing in Roblox chat on the title | Tried `/`, text, Return through Studio MCP | **Not run.** The MCP keyboard tool's keys never reached the game (an input probe saw none), so this proves nothing | Not run: needs a manual check |
+| Enter while typing in Roblox chat on the title | Tried `/`, text, Return through Studio MCP | MCP keys never reached the game, so Stone ran it by hand: the chat message sent and the title stayed | Pass (Stone, manual) |
 | First rendered frames before the cover | — | **Not run.** MCP recording can only start after Play begins, as before | Still partially verified |
 
 Studio was left in Edit mode with Scenario `fresh`, as it was before the checks.
@@ -227,14 +227,11 @@ Studio was left in Edit mode with Scenario `fresh`, as it was before the checks.
 New Game, press `/`, type anything, press Enter. Expected: the message sends and the title stays.
 New Game must not start.
 
-## Next decision needed
+## Acceptance
 
-Stone's acceptance of VS-01. On acceptance:
+**Accepted by Stone on 2026-12-14** after the lead designer's code review and re-check (VS01-01
+closed, no blocking findings) and Stone's manual chat check (passed). Tagged `vs01-accepted`.
+Accepted with the documented limitations: first-frame visibility partly verified, no real-device
+testing, real saving deferred to VS-04, and the carry-forward items above.
 
-- Tag `vs01-accepted`.
-- Update DEV_LOG, DECISIONS and ROADMAP.
-- Stone merges to `main`.
-
-UI-01 (the interface foundation) comes after that.
-
-**STOP: awaiting director approval.**
+Next: Stone merges `vs01-title` into `main`, then UI-01 planning (interface foundation).

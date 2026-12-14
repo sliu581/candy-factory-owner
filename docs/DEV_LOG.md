@@ -2,7 +2,7 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
-## 2026-12-14 · VS-01 built, lead designer recommends acceptance
+## 2026-12-14 · VS-01 accepted
 
 - Loading and title built on `vs01-title` with unit tests (Lune) and Studio playtests through Studio
   MCP. Full results: `docs/reports/VS-01-implementation-report.md`.
@@ -19,7 +19,8 @@ Newest first. One entry per working session or milestone step: what changed, evi
   by hand, first-frame still partial. Details in the report.
 - Stone approved the 256-request cap. GPT re-checked the fix independently: VS01-01 closed, no
   blocking findings left.
-- Next: Stone's manual chat check, then Stone's acceptance (no tag or merge before that).
+- Stone's manual chat check passed (Enter in chat did not select on the title).
+- **VS-01 accepted by Stone**, tag `vs01-accepted`. Next: Stone merges to `main`; UI-01 planning.
 
 ## 2026-12-14 · VS-00 complete, awaiting approval
 
