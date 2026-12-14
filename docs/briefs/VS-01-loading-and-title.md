@@ -1,6 +1,6 @@
 # VS-01 brief · Loading and title
 
-Status: **draft for review** by Stone (approval) and the lead designer (design questions at the end).
+Status: **approved by the lead designer 2026-12-14**; awaiting Stone's authorization.
 Owner of implementation: Claude. No code is written until Stone approves this brief.
 
 Sources: `docs/GAME_DESIGN.md` §3 and §8 (VS-01 row), `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`
@@ -17,15 +17,20 @@ built yet.
 
 | Case | Screen | Buttons | Result of the button |
 | --- | --- | --- | --- |
-| Loading | "Loading your shop…" with a simple progress animation | none | — |
-| New player (load succeeded, no save) | Placeholder title | **New Game** | Handoff label: "Handoff reached: new player" |
-| Returning player (save found) | Placeholder title | **Continue** only (decision 2026-12-14) | Handoff label: "Handoff reached: returning player" |
-| Failed load (error or timeout) | "We couldn't load your shop. Your progress is safe." | **Retry** | Back to Loading; never offers New Game |
+| Loading | "Getting your shop ready…" with an indeterminate animation (never a fake percentage) | none | — |
+| New player (load succeeded, no save) | Title: "Candy Factory Owner" as plain centred text | **New Game** | Handoff label: "New Game — test handoff reached." |
+| Returning player (save found) | Title: "Candy Factory Owner" as plain centred text | **Continue** only (decision 2026-12-14) | Handoff label: "Continue — test handoff reached." |
+| Failed load (error or timeout) | "We couldn't load your shop. Please try again." (never promises progress is safe) | **Retry** | Back to Loading; never offers New Game |
 
 - Back (Esc, gamepad B) closes a panel if one is open; on the title it does nothing. It never resets
   or quits.
 - No buttons for features that don't exist (no Settings, Shop, Credits).
 - The handoff label is a plain text line, not a button. It marks where VS-04 will continue.
+- After a button is pressed it immediately shows a pending state (disabled, "…") until the server
+  answers. Repeated clicks never restart a transition.
+- No flash of the unfinished world: the loading screen covers the view from the first frame.
+- No movement or gameplay behind the title: character controls and camera input are disabled
+  until the handoff.
 - Visuals are placeholders on purpose. After VS-01 is functionally approved, UI-01 builds the shared
   interface system and the title is rebuilt from it.
 
@@ -102,6 +107,8 @@ Studio objects created by code at runtime only. The one Studio-side object is
 5. Input: mouse, keyboard, gamepad (Studio emulation) and touch (Studio device emulator) reach the
    handoff. Real phones and controllers are reported as "not run".
 6. Two-player test in Studio's local server: each player's opening is independent.
+7. Design criteria: no world flash on join (screenshot of first frame), character cannot move behind
+   the title, pending state visible after a click, loading animation shows no percentage.
 
 ## 8. Scale note
 
@@ -124,8 +131,15 @@ guidance (https://create.roblox.com/docs/cloud-services/data-stores).
 
 Arrival, Grandpa, plot assignment, HUD, real saving, final visuals, sound, settings, monetization.
 
-## 11. Questions for the lead designer
+## 11. Lead designer answers (2026-12-14)
 
-1. Exact wording for the loading line, the failed-load message and the two handoff labels (placeholders above).
-2. Any extra design hook events needed for VS-01's camera, sound or transitions.
-3. Should the title show the game name as text now, or stay fully blank until UI-01?
+1. Wording as in §2.
+2. The five hook events are sufficient. Presentation code stays separate from profile handling, so
+   camera, music, loading animation and transitions can change without touching it. Buttons show a
+   pending state right after selection.
+3. "Candy Factory Owner" as plain readable centred text; final typography, branding, backgrounds,
+   sound and cinematics are reserved for UI-01.
+
+Extra acceptance criteria from design: no flash of the unfinished world during loading; no movement
+or interaction behind the title; repeated clicks never restart a transition; the progress animation
+never pretends to measure a percentage. These are added to §7.
