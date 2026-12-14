@@ -2,6 +2,21 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · VS-00 dry run passed
+
+- DEV experience "Candy Factory Owner [DEV]" created (experience 10787551656, place 93606170392212),
+  private, Studio API access OFF. Local snapshot `backups/VS00-start.rbxl` saved and reopened
+  successfully. Team Create is on (Studio default).
+- Tools on Stone's PC: Git 2.56, Rokit 1.2.0, Rojo 7.7.1, StyLua 2.7.0, Selene 0.33.0; format, lint
+  and build all clean.
+- Dry run (Rojo connected to Studio, playtests read from the Output window):
+  - `main` at tag `vs00-start`: server and client printed `dry-run-v1`.
+  - Branch `vs00-setup`, marker changed (commit a98d32d): both printed `dry-run-v2`.
+  - Rollback with `git switch main`: both printed `dry-run-v1` again.
+- Not yet done: Studio MCP is not connected to any AI (Studio was driven directly instead; MCP needs
+  a Claude Code restart to load). Codex participation not yet verified.
+- Next: Stone merges `vs00-setup`, Codex check, then approval to start VS-01.
+
 ## 2026-12-14 · VS-00 setup started
 
 - Repository skeleton created: rules (`CLAUDE.md`, `AGENTS.md`), docs, Rojo project, lint and format
