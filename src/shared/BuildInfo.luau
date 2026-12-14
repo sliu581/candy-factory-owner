@@ -3,6 +3,6 @@
 -- Studio playtest proves that a repository change reached Studio through Rojo.
 local BuildInfo = {}
 
-BuildInfo.MARKER = "dry-run-v1"
+BuildInfo.MARKER = "dry-run-v2"
 
 return BuildInfo
