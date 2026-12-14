@@ -2,6 +2,17 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · VS-01 built, lead designer recommends acceptance
+
+- Loading and title built on `vs01-title` with unit tests (Lune) and Studio playtests through Studio
+  MCP. Full results: `docs/reports/VS-01-implementation-report.md`.
+- Lead designer reviewed the report (not the code: Codex's workspace lacks the repository) and
+  recommends acceptance. Review and carry-forward items are recorded in the report.
+- Correction: the controller-focus warning was called harmless without proof; now recorded as
+  technical debt for UI-01.
+- `HANDOFF.md` section 1 brought up to date (it still said no VS-01 code existed).
+- Next: Stone's acceptance; Stone points Codex at the repository folder.
+
 ## 2026-12-14 · VS-00 complete, awaiting approval
 
 - Codex check: Codex read AGENTS.md and CLAUDE.md on Stone's PC and restated the key rules correctly.

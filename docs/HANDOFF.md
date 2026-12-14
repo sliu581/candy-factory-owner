@@ -3,15 +3,20 @@
 Written 2026-12-14 (Stone's time 8:40 AM Pacific) at the end of a multi-hour planning and setup
 session between Stone (creative director), Claude (lead programmer) and ChatGPT/Codex (lead
 designer). It moves the work from a claude.ai project thread to a Claude Code session on Stone's PC.
-Read `CLAUDE.md` first; this file gives the story and the current state behind it.
+Read `CLAUDE.md` first; this file gives the story and the current state behind it. Section 1 is
+kept current; sections 3 to 6 are history from before VS-01 started.
 
 ## 1. Where things stand right now
 
+Last updated 2026-12-14, after the lead designer's VS-01 review.
+
 | Item | State |
 | --- | --- |
-| VS-00 setup and dry run | **Done and approved by Stone.** |
-| VS-01 brief (`docs/briefs/VS-01-loading-and-title.md`) | Written, updated with the lead designer's answers, **approved by the lead designer**. **Waiting for Stone's explicit "go".** No VS-01 code exists. |
-| Next action | When Stone says go: run the "Start of VS-01" checklist in section 6. |
+| VS-00 setup and dry run | **Done and accepted** (tag `vs00-accepted`). |
+| VS-01 loading and title | **Built and tested** on branch `vs01-title` (checkpoint tag `vs01-start`, snapshot `backups/VS01-start.rbxl`). Report: `docs/reports/VS-01-implementation-report.md`. **Lead designer recommends acceptance** (review recorded in the report). **Waiting for Stone's acceptance.** |
+| Studio MCP | **Connected** to Claude Code on Stone's PC; used for VS-01 playtests, console output and screenshots. |
+| Lead designer access | **Gap:** Codex's workspace does not contain the repository, so GPT reviews reports, not code. Fix pending (Stone): open `C:\Users\Admin\Documents\CandyFactoryOwner` as Codex's project folder, still read-only. |
+| Next action | Stone accepts VS-01 → tag `vs01-accepted`, update DEV_LOG / DECISIONS / ROADMAP, Stone merges to `main`. Then UI-01 planning (see the carry-forward list in the VS-01 report). |
 
 ## 2. The people and how they work together
 
@@ -22,8 +27,10 @@ Read `CLAUDE.md` first; this file gives the story and the current state behind i
 - **ChatGPT / Codex (lead designer)**: writes the game design and interaction briefs and reviews.
   Runs in the Codex desktop app on Stone's PC. Its sandbox has **no network access**, so it cannot
   clone, pull or push. Decision 2026-12-14: Codex works read-only, returns text, Stone pastes it to
-  Claude, Claude commits it. Codex's workspace is `C:\Users\Admin\Documents\ChatGPT\Candy Factory
-  Owner Simulator`, not the repository; give it file contents via Stone when it needs them.
+  Claude, Claude commits it. Codex's workspace was set up as `C:\Users\Admin\Documents\ChatGPT\Candy
+  Factory Owner Simulator`, not the repository, and its sandbox cannot read outside that folder, so
+  in practice it saw only a copy of `AGENTS.md`. Until Stone points Codex at the repository folder,
+  give it file contents via Stone when it needs them.
 - **Claude (lead programmer)**: rules, data integrity, integrations, diagnostics, performance; also
   sets up tooling and does all git work.
 
@@ -63,11 +70,10 @@ Read `CLAUDE.md` first; this file gives the story and the current state behind i
   **93606170392212**, private, created 2026-12-14 08:08. Studio API access to data stores is **OFF**
   (it stays off through VS-01; VS-04 turns it on for this experience only). Team Create is on
   (Studio default; fine with Rojo). Local snapshot `backups/VS00-start.rbxl` exists (gitignored).
-- Studio MCP is **not yet connected** to Claude Code. Studio has a built-in MCP server (Assistant >
-  … > Manage MCP Servers > Enable Studio as MCP server; docs:
-  https://create.roblox.com/docs/en-us/studio/mcp). Connecting it needs a Claude Code restart.
-- Git tags: `vs00-start` exists on GitHub. `vs00-accepted` (on commit aaee0da) still needs to be
-  created and pushed from the PC.
+- Studio MCP is **connected** to Claude Code (done at the start of VS-01). It is Studio's built-in
+  MCP server (Assistant > … > Manage MCP Servers > Enable Studio as MCP server; docs:
+  https://create.roblox.com/docs/en-us/studio/mcp). Connecting it needed a Claude Code restart.
+- Git tags on GitHub: `vs00-start`, `vs00-accepted` (on commit aaee0da), `vs01-start`.
 
 ## 5. Lessons from this session (do not repeat)
 

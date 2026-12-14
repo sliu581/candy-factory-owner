@@ -81,8 +81,10 @@ Studio Script Analysis: 0 errors, 0 warnings. selene: 0 errors, 0 warnings. styl
 2. **The engine refused the first focus attempts right after joining**, and the refused call froze
    the thread that made it, so the retry silently stopped. Fix: each try is deferred into its own
    thread and repeated every 0.2 s for up to 5 s. It now lands within about 0.4 s. The engine
-   prints "Setting GuiService.SelectedObject to invalid GuiObject" twice in that window; the warning
-   is harmless and expected.
+   prints "Setting GuiService.SelectedObject to invalid GuiObject" twice in that window. The
+   behaviour works, but the cause of the early rejections is not diagnosed, so the warning is
+   **not proven harmless** (corrected after the lead designer's review). Recorded as technical debt
+   for UI-01.
 
 Both fixes were re-tested in the scenarios above after the change (commit `83e54b9`).
 
@@ -130,9 +132,37 @@ and GuiService.SelectedObject.
 - Studio was restored after testing: Scenario fresh, default viewport, test mode Test, player count
   0. The Controller Emulator panel is still docked on the right and can be closed.
 
+## Lead designer review (2026-12-14, relayed by Stone)
+
+Reviewed the report against the approved brief and `GAME_DESIGN.md`. No blocking design defects.
+Recommends acceptance, subject to Stone's approval. All acceptance criteria pass except first-frame
+world visibility (partially verified); real devices not tested and real saving deferred to VS-04,
+as planned. GPT reviewed this report only: no independent source-code check or playtest, because
+its Codex workspace does not contain the repository.
+
+Proposed split of testing work (not yet a decision): Claude owns implementation correctness,
+automated tests and basic functional checks; GPT owns independent review, targeted regression
+checks, enjoyment and presentation; Stone owns final creative acceptance. Neither AI repeats the
+other's full test pass. Only one AI can drive Studio at a time, so GPT's checks are written as
+playtest scripts that Claude or Stone runs.
+
+### Carry forward
+
+| Item | Milestone |
+| --- | --- |
+| Controller focus warnings: diagnose why the engine rejects the first `SelectedObject` attempts; replace the retry loop with focus handling in the shared navigation system | UI-01 |
+| Mobile safe-area handling (Roblox top-bar buttons) | UI-01 |
+| Visual reference images: get the originals from Stone (they are in private ChatGPT links) before visual sign-off | UI-01 |
+| First-frame world visibility: finish verifying | UI-01 or VS-02 |
+| Physical device testing (phone, tablet, controller) | Before VS-12 |
+| A player never enters gameplay without a successfully initialized and saved profile: write first, confirm second, with a retry path | VS-04 |
+| Throttle server logs before any public test | Before any public test |
+| Design answers needed: "plot readiness", players per server, what visitors see | Before the VS-02 / VS-03 briefs |
+| Codex workspace: point it at the repository folder so GPT can review code, not only reports | Now (Stone) |
+
 ## Next decision needed
 
-GPT's independent review, then Stone's acceptance of VS-01. On acceptance:
+Stone's acceptance of VS-01. On acceptance:
 
 - Tag `vs01-accepted`.
 - Update DEV_LOG, DECISIONS and ROADMAP.
