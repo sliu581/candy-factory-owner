@@ -1,9 +1,16 @@
 # Candy Factory Owner
-## Master game design & engineering handoff · v0.1
+## Master game design & engineering handoff · v0.2
 
 **Working title · Roblox · 14 December 2026 · Creative director review draft**
 
-A player pulls their first tray of taffy by hand in Grandpa’s cramped shop. Much later, they watch the same candy travel through a factory they designed and spot a problem: the machines are running perfectly, but the shelf by the window is empty. They know exactly how to fix it because they used to do that job.
+> **v0.2 (14 Dec 2026, starter tower revision).** Applies Stone's 11 tower decisions and the
+> confirmed starter-tower direction (see `DECISIONS.md`), following the lead designer's review
+> (`docs/design/TOWER-review-gpt.md`). Only the passages that the tower affects were changed; every
+> other requirement is unchanged. The original proposal is kept in
+> `docs/proposals/STARTER-TOWER-revision.md`. All tower dimensions are provisional until the VS-02a
+> camera prototype validates them.
+
+A player pulls their first tray of taffy by hand in the small candy tower Grandpa hands over. Much later, they watch the same candy travel through a factory they designed and spot a problem: the machines are running perfectly, but the shelf by the window is empty. They know exactly how to fix it because they used to do that job.
 
 **The promise:** make candy, move it, and build a better way to do both. The player should recognize their own decisions in the business they end up running.
 
@@ -33,13 +40,13 @@ The latest explicit director decision wins. Log changes with a reason and affect
 
 ## 2. What players come here to do
 
-**Confirmed.** Start on equal terms with a worn but functioning shop. Learn a craft, turn the first batch into a sale, and grow into an owner who can rearrange a factory, specialize in a product or respond to a changing market. A newcomer should understand the next action without studying a manual. An experienced player should see several defensible ways to spend the same money.
+**Confirmed.** Start on equal terms with the same small, well-kept candy tower: a compact business limited by money, equipment and space, not a neglected one. Learn a craft, turn the first batch into a sale, and grow into an owner who can rearrange a factory, specialize in a product or respond to a changing market. A newcomer should understand the next action without studying a manual. An experienced player should see several defensible ways to spend the same money.
 
 | Core activity | First shift | Experienced owner | Question for playtesting |
 |---|---|---|---|
 | Manufacture | Collect water, prepare and pull taffy | Choose recipes and split work across equipment | Is the transformation satisfying even without an XP reward? |
 | Move | Carry supplies and stock the window shelf | Assign routes, buffers and responsibilities | Can I see why a shelf is empty? |
-| Construct | Fit another station into Grandpa’s shop | Trade floor space, travel time and upkeep against capacity | Can two layouts succeed for different reasons? |
+| Construct | Fit another station into Grandpa’s tower | Trade floor space, travel time and upkeep against capacity | Can two layouts succeed for different reasons? |
 
 The three activities feed one another. Faster production fills trays faster than a player can deliver them. A shorter route frees time but takes prime display space. Expansion solves the space problem and introduces a bill. A player should be able to explain what their next purchase fixes.
 
@@ -58,14 +65,16 @@ The three activities feed one another. Faster production fills trays faster than
 
 ## 3. Grandpa’s inheritance: the opening experience
 
-**Confirmed.** On a fresh playthrough, the player arrives outside their own plot. Grandpa is scruffy, funny, impossible to overlook and suspiciously happy to retire. Everyone inherits the same starting layout. His surprise is that the shop and all its problems are now yours. He is the first person you meet, not a permanent pop-up.
+**Confirmed.** On a fresh playthrough, the player arrives outside their own plot. Grandpa is scruffy, funny, impossible to overlook and suspiciously happy to retire. Everyone inherits the same starting layout: a free, identical two-storey candy tower in Style B, with the shop on the ground floor and the workshop upstairs, standing on land leased from the town. The tower is well kept; Grandpa is the scruffy one. His surprise is that the shop and all its problems are now yours. He is the first person you meet, not a permanent pop-up.
+
+**Confirmed (tower).** A physically walkable straight staircase connects the floors; the interior is one continuous building (Option C), not a separate interior. Deliveries land on the ground floor near the foot of the stairs. The sink and water collection are upstairs. One standard carrying basket holds a whole batch's ingredients. The prototype starting size is the lead designer's 36-stud, 12-sided plan (`docs/design/tower-plan-01.png`), subject to VS-02a validation.
 
 | Moment | Player experience | Design requirement |
 |---|---|---|
 | Title | Start a new run or continue an existing one | Never mistake a failed load for a new player. Protect existing progress from accidental replacement. |
 | Arrival | See the front window, the entrance and Grandpa | Let the player walk. A directional arrow leads to their own Grandpa only on a fresh start. |
 | Greeting | Initiate a short conversation | Reveal the inheritance through the joke, then offer help. No forced lecture. |
-| Accept | Follow Grandpa inside | First objective: open the ingredient catalogue. Use normal gameplay with guidance. |
+| Accept | Follow Grandpa inside | First objective: open the ingredient catalogue. Use normal gameplay with guidance. Grandpa leads only after acceptance, along a short scripted path, waits off the walking line and never blocks the player; he points to the catalogue in the shop. The player can overtake or turn back at any time. |
 | Decline | Confirm the skip or reconsider | Confirming removes guidance and restores normal control. Reconsidering leads to the tutorial without restarting. |
 | Continue | Resume the business | Never replay a completed or skipped introduction. Mid-tutorial resumption needs a rule. |
 
@@ -83,12 +92,12 @@ The three activities feed one another. Faster production fills trays faster than
 
 ### First guided batch → first independent batch
 
-1. **Order.** Grandpa points to Catalogue → Ingredients. Sugar and corn syrup cost cash. Select quantities with minus, plus or direct entry; show the total before confirmation. One accepted order produces one charge and a visible delivery immediately at the plot.
-2. **Carry.** Identify the delivery, collect it and load the starter workstation. Water is free but must be fetched by hand when required. The tutorial cannot automate it. Container, pickup limits and exact drop zone are open.
+1. **Order.** Grandpa points to Catalogue → Ingredients. Sugar and corn syrup cost cash. Select quantities with minus, plus or direct entry; show the total before confirmation. One accepted order produces one charge and a visible delivery immediately at the plot, on the ground-floor delivery point near the foot of the stairs.
+2. **Carry.** Identify the delivery, collect it and load the starter workstation upstairs. One standard carrying basket holds the whole batch's ingredients, so the first batch needs one climb. Water is free but must be fetched by hand when required, from the upstairs sink with a reusable jug. The tutorial cannot automate it. Pickup limits beyond the one basket are open. An interrupted carry must never lose goods.
 3. **Make.** Perform the same recipe actions used later. Grandpa’s speech bubbles and contextual prompts guide the correct sequence. A wrong attempt gets a helpful correction, never ruined ingredients. The first guided batch finishes at **100% quality**. Skipping does not silently apply that protection.
-4. **Move.** Open the station output, transfer the finished tray into the hotbar and take it to a compatible shelf. The display visibly fills. Dragging must have an equivalent non-drag interaction. If the destination is full, the tray stays where it was.
+4. **Move.** Open the station output, transfer the finished tray into the hotbar, carry it down the stairs and put it on a compatible shelf (the window shelf in the shop). The display visibly fills. The first batch needs two one-way stair crossings in total (up with ingredients, down with the tray); actual time and extra trips are measured in playtests, and a slow first batch is fixed by layout before tutorial rules. Dragging must have an equivalent non-drag interaction. If the destination is full, the tray stays where it was.
 5. **Sell.** Make shop status obvious. Let a passing customer notice, enter and purchase when the shop is open and stocked. Show the shelf change and cash received as one understandable event. Manual checkout is open.
-6. **Understand.** Explain the day/night clock without waiting for a whole server day. Briefly show where to find trends, the index, equipment, hiring, property upgrades and finances via the avatar. Introduce systems in context as available; never point to a dead button in the trial.
+6. **Understand.** Explain the day/night clock without waiting for a whole server day. Briefly show where to find trends, the index, equipment, hiring, property upgrades and finances via the avatar. Introduce systems in context as available; never point to a dead button in the trial. **Approved exception:** Grandpa explains in dialogue that the town charges weekly ground rent for the land and that upkeep grows with specific upgrades. No bill is charged in the trial, and no button, panel or figure may suggest these costs are already active.
 7. **Release.** Remove prompts, restore all ordinary controls and observe the second batch without coaching. A few batches should reach level 2. The first independent action is a better tutorial test than a completion badge.
 
 **Open:** character creation, Grandpa’s role after the lesson, exact dialogue, whether a returning player can replay help and how the first sale works at night. No second tutorial-only economy or manufacturing path.
@@ -99,11 +108,16 @@ The three activities feed one another. Faster production fills trays faster than
 
 ### Visual references supplied by the director
 
+**Confirmed: art direction is Style B, a premium 3D candy world.** It governs the interface, the tower, the interiors and the surrounding world. First versions may be rougher; the design must leave room for quality to grow.
+
+- **Style B concept:** `docs/design/style-b-factory-concept.png`. It shows the business as it may look after expansion (chimneys, pipes, side towers, glass tanks). The **starter tower is its central piece**: raspberry dome with berries, peppermint emblem, teal entrance doors, striped awning, cream-and-red architecture. The starter tower must be immediately recognizable inside any later expansion. The surrounding meadow, trees, winding path and candy-lined planting set the tone for the trial's surroundings.
+- **Starter tower plan:** `docs/design/tower-plan-01.png`, with dimensions in `docs/design/TOWER-review-gpt.md`. A design study; Studio validation pending (VS-02a).
+- The references below predate Style B. They stay valid for readability, product handling and interaction, not for the art style.
 - **World and readability:** [image(1).webp](https://chatgpt.com/library?file_id=libfile_fde3_f-685f9a7dd6188191857d1f4dc31bd2c9_40c3d357e814819191c9badbb00604ac&account_id=personal). Look at the bright sky, layered trees, winding paths and readable outlined type against a busy world. Keep that sense of depth. The settings panel and unrelated HUD items are not our layout.
 - **Shop, catalogue and hands-on work:** the director’s 14 December screenshot sequence, filenames beginning “Screenshot 2026-12-14 024…”. The exterior establishes scale, the interior separates work and storage, and the catalogue puts the object and price together. In close-up, rings gather in a scoop, the weight changes on transfer, a bag fits into a box and a tool follows a seam. The important lesson is that the object visibly responds throughout the gesture. These are references, not a requirement for a pink map, wholesale resale, random boxes, shipping, paid helpers or sticker bonuses.
 - Links may require the director’s account. If Claude cannot view them, ask for the originals before visual sign-off. Do not infer access. Use original artwork, interface composition and interactions.
 
-**Proposed synthesis.** A bright green town, curved paths and deep blue-green outlines outdoors. Inside: worn honey-colored wood, clean enamel, faded paint and one striped shop awning. Let sugar-white panels and saturated fruit-colored controls stand out against quieter work surfaces. Grandpa’s shop should look old because the counter is worn where he works, not because the scene is empty. Reserve the strongest motion for the current action.
+**Proposed synthesis (Style B).** Outdoors: bright green surroundings, curved paths, layered trees and deep blue-green outlines. The tower: cream-and-red architecture, raspberry dome, peppermint emblem, teal trim and doors, a striped awning, soft warm lighting. Inside: warm wood, glossy candy and clean enamel, well kept rather than worn. Let sugar-white panels and saturated fruit-colored controls stand out against quieter work surfaces. **Confirmed:** the shop carries charming personal details from Grandpa's history (for example a favourite stool or a framed first sale), so it feels lived in because of who worked there, not because anything is faded or broken; exact props are design's choice. Grandpa himself stays scruffy. Reserve the strongest motion for the current action.
 
 ### Taffy interaction study — proposed, not a locked minigame
 
@@ -145,6 +159,13 @@ Any tier can trend. Higher tiers should have more opportunities for strong trend
 
 **Proposed test kit:** one occupied station position out of two, space for one future helper but none hired, a sink and container, ingredient rack, window shelf, counter, open sign and cash for several basic batches. Test five to eight batches of purchasing power before fixing dollar values. Keep ordinary shelving outside the machine cap. No employee or automatic water at spawn.
 
+**The test kit by floor** (positions from `docs/design/tower-plan-01.png`; provisional until VS-02a):
+
+- **Ground floor, shop:** entrance, open sign (usable from inside), window shelf behind the display glass, counter (no mandatory checkout implied), delivery point near the foot of the stairs, stairs.
+- **Upper floor, workshop:** the occupied Common station (A) and the empty second position (B), helper space (empty), sink and reusable water jug, ingredient rack (optional surplus storage, never a compulsory detour).
+- **Reserved, not built:** a goods-lift column on both floors, an east wing connection on the ground floor, and the volume below the ground slab for a possible basement. Underground production, wings, lifts and dumbwaiters are future upgrades, not in the trial.
+- Capacity limits come from money, floor area and equipment. Inaccessible slivers (for example behind the stairs) never count as build space.
+
 | Recipe | Proposed work sequence | Purpose |
 |---|---|---|
 | Taffy · level 1 | Sugar + corn syrup + manually collected water → mix, heat, cool, pull, fold, cut | Teach the physical loop and expose the cost of a trip. |
@@ -156,7 +177,7 @@ These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, r
 
 ### Construction and hiring
 
-**Confirmed direction.** A grid with varied footprints, rotation and editing makes layout a real decision. Preview current use, free area, station and worker limits, next price, new weekly upkeep and an image of the upgraded building. Example only: 2 → 4 stations, 1 → 2 workers. Capacity alone never promises that a particular machine fits.
+**Confirmed direction.** A grid with varied footprints, rotation and editing makes layout a real decision. Each floor has its own grid; the original tower stays the architectural centre through every expansion, and wings attach around it (confirmed). Preview current use, free area, station and worker limits, next price, new weekly upkeep and an image of the upgraded building. Example only: 2 → 4 stations, 1 → 2 workers. Capacity alone never promises that a particular machine fits.
 
 **Proposed automation puzzle.** A maker operates assigned stations and delivers their finished output to a chosen nearby destination. A runner handles explicit supply and restock routes. A direct station-to-station handoff could save a runner but require a tighter layout. Separate role limits, transfer rules and travel time so we can test which constraint makes choices interesting. Roles, routes, conveyors, counts and pay are not locked.
 
@@ -172,7 +193,7 @@ These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, r
 
 ## 7. Financial risk, recovery and continuity
 
-**Confirmed intent:** poor expansion can cost a business. Ingredients consume cash; wages, rent and upkeep create obligations. At an unpaid deadline, suspend normal operation for that owner and offer two recovery choices. Do not freeze the server.
+**Confirmed intent:** poor expansion can cost a business. Ingredients consume cash; wages, rent and upkeep create obligations. **Confirmed (tower):** the tower is inherited outright, but it stands on town-owned leased land with a weekly ground rent; upkeep is separate, grows with specific upgrades and is itemized. **Proposed:** rent falls due per seven active business days with no offline accrual. Rates are open. No charge may exist until the player gets a readable forecast, a due date, onboarding protection, and a shortfall and recovery path. In the trial, rent and upkeep are explained in dialogue only (§3 step 6). At an unpaid deadline, suspend normal operation for that owner and offer two recovery choices. Do not freeze the server.
 
 1. **Partial liquidation.** Preview proceeds and remaining shortfall. Sell selected assets, then resume the same business if viable.
 2. **Full sale.** Confirm surrender of the business, preview the actual payout and restart at the original property with retained level, XP and sale proceeds. This is not a voluntary fresh save.
@@ -190,8 +211,9 @@ These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, r
 | ID | Narrow deliverable | Demonstrate before moving on |
 |---|---|---|
 | VS-01 | Loading and title | First-time, returning and failed-load previews are distinct. One deliberate selection causes one transition. Back and retry work. No fake functional buttons. Stop at a safe handoff. |
-| VS-02 | One exterior and playable starter room | From arrival, a new tester can identify the shop entrance and front window. Trace delivery → sink → station → shelf without obstruction. |
-| VS-03 | Spawn, camera and minimal HUD | Two owners arrive at different plots. Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs. |
+| VS-02a | Camera prototype (grey box, disposable) | On the real tower dimensions, a continuous two-floor interior with a walkable staircase is comfortable on mouse and keyboard, gamepad and touch. No new screens, no saving. Pass criteria in its brief. Runs after UI-01. |
+| VS-02 | The starter tower and its surroundings | Exterior, ground-floor shop, staircase, upper workshop, detailed frontage and a representative surrounding Style B environment, at first-pass quality. From arrival, a new tester can identify the shop entrance and front window. Trace delivery → stairs → station and sink → stairs → shelf without obstruction. Starts only after VS-02a is approved. |
+| VS-03 | Spawn, camera and minimal HUD | Two owners arrive at different plots. Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs, outdoors and inside the tower. Integrates the VS-02a camera. |
 | VS-04 | Walk to Grandpa and choose | Test accept, decline then reconsider, confirmed skip and returning save. One player’s dialogue never affects another. Stop at the first objective. |
 | VS-05 | Ingredients only | Adjust quantity three ways; reject invalid or unaffordable orders. Double input cannot cause an accidental duplicate purchase. |
 | VS-06 | Delivery, carrying and water | An order arrives at the correct plot; a visitor cannot collect it. Full storage never loses goods. Water costs time, not cash. |
@@ -245,7 +267,7 @@ Before editing, verify a restorable backup. After the director accepts a milesto
 
 Only the first two questions belong in the next opening brief. Preserve the rest for the design interview.
 
-1. **What does the title reveal?** Proposed: a view through the old shop window with Grandpa turning the sign; use a simpler still composition if necessary to test readability first.
+1. **What does the title reveal?** Proposed: a view of the Style B candy tower, for example through its display window with Grandpa turning the sign; use a simpler still composition if necessary to test readability first. (VS-01 shipped a plain placeholder title; the reveal is a later design brief, and UI-01 rebuilds the title on the shared components.)
 2. **What should New Game do when a run exists?** Proposed trial: protect the run and use isolated test profiles. Never silently overwrite progress. Paid slots need no decision now.
 3. **How does a station feel?** Compare a close-up physical pull against a simpler guided interaction. Decide when ordinary quality can drop.
 4. **What is a tray worth?** Set pieces per tray, shelf units, packaging and checkout before balancing prices.

@@ -8,8 +8,25 @@ kept current; sections 3 to 6 are history from before VS-01 started.
 
 ## 1. Where things stand right now
 
-Last updated 2026-12-14, after the starter candy tower proposal. **A new session should confirm
-this state with Stone before doing anything.**
+Last updated 2026-12-14, after Stone approved the 11 tower decisions. **A new session should
+confirm this state with Stone before doing anything.**
+
+**Update (tower decisions applied, on branches, not merged):**
+
+- Stone approved 11 tower decisions, recorded in `DECISIONS.md` on branch **`tower-docs`**:
+  `GAME_DESIGN.md` v0.2, `ROADMAP.md` (VS-02a added), a "proposed, not approved" tower section in
+  `ARCHITECTURE.md`, the original proposal marked applied in `docs/proposals/`, and GPT's review,
+  floor plan and the Style B concept copied into `docs/design/`. All dimensions stay provisional
+  until VS-02a validates them.
+- The VS-02a camera prototype brief is drafted for review on branch **`vs02a-brief`** (built on
+  `tower-docs`): `docs/briefs/VS-02a-camera-prototype.md`. Not approved. Order: UI-01 first, then
+  VS-02a, then VS-02 (decision 8).
+- UI-01 stays the active milestone; GPT's next design priority is the Style B logo and interface
+  components.
+- Waiting on: GPT's review of both branches; Stone's merge; GPT's UI-01 brief; the open decisions
+  in the VS-02a brief §11.
+- The table below is the state before this update; rows on the tower, camera prototype, "waiting
+  on", "confirmed by Stone" and "next action" are superseded by the bullets above.
 
 | Item | State |
 | --- | --- |

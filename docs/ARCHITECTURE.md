@@ -63,3 +63,29 @@ dropped. Presentation hooks fire on the client only after the server confirms a 
 - Customers and workers are lightweight server agents with client-drawn, pooled models.
 - Performance budgets (server and mobile client) and a stress test are defined before staff and
   multi-station factories are built.
+
+## Proposed for the starter tower (NOT approved; decide before VS-04)
+
+From the starter tower proposal and the lead designer's review. Listed here so they are not lost;
+none of this is binding until Stone records a decision. The approved architecture above is
+unchanged.
+
+- **Floors as location groups.** Each floor has an id (`ground`, `upper`, later `basement`); every
+  location belongs to a floor. Plot-relative axes (origin at the shop floor centre, +X right, +Z
+  street, +Y up).
+- **Layout records, never world positions.** A placed item is stored as a stable instance id
+  (separate from its item type), floor id, grid cell, rotation and item type, plus a layout version
+  number. One grid per floor in floor-local coordinates, with blocked cells (stairs, walls, the
+  lift column) and required interaction clearances and accessible routes.
+- **Server-side authority unchanged.** Carry ownership, floor, interaction range, transfers and
+  duplicate protection stay on the server. Required test: a visitor standing directly above or
+  below another owner's stock cannot reach it.
+- **Vertical transport** (later): lifts and dumbwaiters are links between locations with a capacity
+  and a travel time; staff use link times and respect route availability, not live pathfinding up
+  stairs.
+- **Plot foundation.** Reserve the volume below the ground slab (Y −14 to −1 in the plan) and the
+  wing connection points when plots are first laid out, so a basement or wing never forces a
+  rebuild.
+- **Camera.** The tower camera is client-only: no new save requests or network messages.
+- **Cost is measured, not asserted.** World replication, streaming, memory and rendering are
+  measured separately (VS-02a for the grey box, VS-02 for the dressed scene).

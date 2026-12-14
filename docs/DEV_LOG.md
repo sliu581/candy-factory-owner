@@ -2,6 +2,22 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · Tower decisions applied to the docs; VS-02a brief drafted (nothing built)
+
+- GPT delivered its tower review and floor plan (36-stud, 12-sided tower, two floors, straight
+  stair). Stone approved 11 tower decisions; his list supersedes the review's "pending" wording.
+- Branch `tower-docs`: decisions recorded, `GAME_DESIGN.md` v0.2 (only tower-affected passages
+  changed, all other requirements kept), `ROADMAP.md` gains VS-02a, `ARCHITECTURE.md` gains a
+  "proposed, not approved" tower section, the proposal is marked applied, GPT's review, plan and
+  Style B concept are copied into `docs/design/`.
+- Branch `vs02a-brief` (on top of `tower-docs`): the camera prototype brief for review.
+- Claude's engineering review of the plan: geometry checks out on paper (shell, floor area, stair
+  slope, headroom, landings fit inside the walls). Concerns: 3.5-stud guards can be jumped by a
+  default avatar; the brief adds a tuned-default camera as a third candidate. Both are tests in
+  the brief, not design changes.
+- No implementation, Studio changes, uploads or merges. Read-only Studio MCP calls only (studio
+  list, best-practice and documentation lookups).
+
 ## 2026-12-14 · UI-01 planning and the starter candy tower (nothing built)
 
 - GPT's UI-01 mockups reviewed for buildability: fonts exist as engine fonts, controls can be built
