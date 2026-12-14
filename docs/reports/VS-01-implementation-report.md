@@ -1,0 +1,143 @@
+# VS-01 Loading and title: implementation report
+
+Prepared by Claude (lead programmer) on 2026-12-14 for GPT's independent review and Stone's approval.
+Branch `vs01-title`, head `83e54b9`. Nothing has been merged to `main`. UI-01 has not been started.
+
+```
+Milestone and checkpoint before changes:
+  VS-01. Checkpoint: Git tag vs01-start (main 8e288c5) plus the place file
+  backups/VS01-start.rbxl (Studio: File > Download a Copy).
+
+What changed, where, and who owns the next edit:
+  Code (Claude owns it):
+  - src/first/LoadingCover.client.luau draws the loading screen on the very first frame.
+  - src/client/Opening/ holds TitleController (screens and input) and OpeningSignals
+    (five hooks for design).
+  - src/server/Opening/OpeningService.server.luau is the server-side state machine
+    host; it creates the character only at handoff.
+  - src/server/Data/SaveGateway.luau is an in-memory store; real data stores stay off
+    until VS-04.
+  - src/shared/Opening/OpeningStates.luau holds the pure rules; Config/Environment.luau
+    holds the DEV-only guard and scenarios; Net/Remotes.luau holds the remotes.
+  - tests/ holds 51 Lune unit tests.
+  Next edit: design (GPT) reviews; Stone approves. UI-01 then restyles these screens
+  using the shared components.
+
+How the director can reproduce it from a clean start:
+  1. In a terminal in the repo: `rojo serve`. In Studio: Plugins > Rojo > Connect.
+  2. Explorer > ServerStorage > DevSettings > Properties > Attributes > Scenario.
+     Set it to fresh, returning, failedLoad or slowLoad.
+  3. Press Play (F5).
+
+What design can adjust without touching business logic:
+  - The TEXT and colour tables at the top of TitleController and LoadingCover.
+  - The OpeningSignals hooks (LoadingStarted, LoadFailed, TitleShown, TitleChoiceMade,
+    HandoffReached), for sound or animation.
+  - The scenario timings in Config/Environment.luau.
+```
+
+## Evidence: what was tested, and what happened
+
+All tests ran in Studio on 2026-12-14, in the DEV experience (place 93606170392212), with Rojo
+synced to the branch's code.
+
+### Verified (passed)
+
+| # | Brief §7 item | Input used | Observed | Expected |
+|---|---|---|---|---|
+| 1 | Unit tests | `lune run tests/run.luau` | 51 passed, 0 failed. Disabling one rule (newGameNotAllowed) made exactly one test fail. | All pass; tests catch a broken rule |
+| 2a | fresh | Mouse click on New Game | Title showed New Game only. No character and no movement before the click. The button went to "…" and inactive at +0.72 s, handoff at +0.78 s, character spawned at +1.42 s. Console: "created profile … write #1", "accepted -> handoff (v3)". | New Game, then handoff with one write |
+| 2b | returning | Keyboard Return | Continue only. A forged New Game request was rejected (newGameNotAllowed). Handoff reached; no write. | Continue only, no write |
+| 2c | failedLoad | Mouse on Retry; gamepad B | Showed "We couldn't load your shop. Please try again." with Retry only. A forged New Game was rejected (notOnTitle). B did nothing. Retry failed again while the scenario stayed failedLoad. After the scenario was switched to fresh, Retry led to the title (v6). WriteCount stayed 0. | Retry only, no writes, Retry recovers |
+| 2d | slowLoad | Gamepad A (emulated) | "Getting your shop ready…" with a moving bar and no percentage, no character for 8 s, then the title appeared. | Loading screen with no percentage |
+| 3 | Spam | 20 different request ids plus 20 copies of one id, all fired in one frame after the title | 40 replies: 1 accepted, 39 rejected (20 rejected as "notOnTitle"; 19 copies of a repeated id were answered from the cache and logged "repeated requestId, ignored"). WriteCount 1, one character. | Exactly one transition and one write |
+| 4 | Failed load writes | See 2c | WriteCount 0 throughout. | 0 |
+| 5 | Input | Mouse, keyboard Return, Studio Controller Emulator A, Device Simulator iPhone 17 Pro tap | All four reached handoff. The tap registered as UserInputType.Touch; A as Gamepad1. With a gamepad, the button shows a focus ring. | All four reach handoff |
+| 6 | Two players | Studio local server, 2 players | Player2 chose New Game first: Player2 got a profile (write #1) and a character, while Player1 stayed on its own title (v2, New Game, no character). Then Player1 chose: write #2, Player1's handoff. | Independent openings |
+| 7b | No movement behind the title | All scenarios | No character exists before handoff (CharacterAutoLoads off; server checked it each time). | Cannot move |
+| 7c | Pending state | Mouse click | The button showed "…" and could not be pressed while waiting for the server. | Visible pending state |
+| 7d | No percentage | slowLoad | Indeterminate bar only. | No percentage |
+
+Studio Script Analysis: 0 errors, 0 warnings. selene: 0 errors, 0 warnings. stylua: clean.
+
+### Partly verified
+
+- **7a, no world flash on join.** The loading cover is built by a ReplicatedFirst script before the
+  default loading screen is removed, and every screenshot taken during loading shows only the cover.
+  I could not capture the literal first rendered frame: MCP screenshots start about 1 s after Play.
+  A slow-motion screen recording on a real device would close this gap.
+
+### Not run
+
+- Real phones, tablets and physical controllers (the brief says to report these as not run).
+- Real data stores and persistence across sessions (out of scope until VS-04). A Studio preview
+  proves nothing about persistence.
+- Behaviour under real network latency (no network simulation was used).
+
+### Failed, then fixed during this testing
+
+1. **A mouse nudge during a gamepad press removed the focus**, so the A press did nothing. Fix: focus
+   is only ever *added* when a gamepad is the preferred input, never taken away by a mouse move.
+2. **The engine refused the first focus attempts right after joining**, and the refused call froze
+   the thread that made it, so the retry silently stopped. Fix: each try is deferred into its own
+   thread and repeated every 0.2 s for up to 5 s. It now lands within about 0.4 s. The engine
+   prints "Setting GuiService.SelectedObject to invalid GuiObject" twice in that window; the warning
+   is harmless and expected.
+
+Both fixes were re-tested in the scenarios above after the change (commit `83e54b9`).
+
+## Deviations from the brief (for the reviewer)
+
+- **The Input Action System (InputContext, InputAction, InputBinding) replaces
+  ContextActionService.** Roblox's current best-practice list names it as the replacement. Confirm
+  binds to Return, KeypadEnter and ButtonA; Back (ButtonB) is bound and does nothing, so B cannot
+  leave a screen. The player-visible behaviour is unchanged.
+- **PlayerModule `GetControls()` is not used** (also listed as being phased out). Movement is
+  blocked because no character exists before handoff.
+- **The gamepad focus ring shows only when a gamepad is in use.** Mouse, keyboard and touch players
+  see no ring, which is standard Roblox behaviour.
+
+## Known limitations
+
+- The profile is created after the state moves to handoff, in the same server step. With the
+  in-memory store this cannot fail. VS-04 must write first and confirm second, with a retry path.
+- Server logs are not rate-limited. A player spamming requests makes one log line each. That is
+  fine for DEV; it should be throttled before any public test.
+- Esc opens Roblox's own menu. That is by design and cannot be overridden.
+- On a phone, the temporary line "New Game — test handoff reached." sits under the Roblox top-bar
+  buttons. It is a test-only line that VS-02 replaces; the title and loading screens themselves are
+  clear of the top bar.
+- The Workspace decal `rbxassetid://203785492` logs "Asset type does not match". It was already in
+  the place and is not part of this milestone.
+
+## Scale note
+
+Per player: one session table (under 1 KB) and at most 64 remembered request ids. Network: one
+request and one reply per action, a few hundred bytes. Save requests: one profile write per new
+player, none for returning players. Client: one ScreenGui with about 12 objects and a single tween
+loop while loading, so the cost on mobile frame time is negligible. Approach: a server-authoritative
+state machine with request ids. Rejected alternatives: a client-side state machine (it can be
+forged; GPT's brief §3) and ContextActionService (being phased out). Sources: the Roblox best
+practices list (Input Action System, PreferredInput) and the Roblox Creator docs for InputContext
+and GuiService.SelectedObject.
+
+## Rollback
+
+- Code: `git switch main`. The branch `vs01-title` is untouched until merge, and `vs01-start` marks
+  the starting point.
+- World: `backups/VS01-start.rbxl`. The only world change is the `ServerStorage.DevSettings`
+  object, which Rojo manages.
+- Studio was restored after testing: Scenario fresh, default viewport, test mode Test, player count
+  0. The Controller Emulator panel is still docked on the right and can be closed.
+
+## Next decision needed
+
+GPT's independent review, then Stone's acceptance of VS-01. On acceptance:
+
+- Tag `vs01-accepted`.
+- Update DEV_LOG, DECISIONS and ROADMAP.
+- Stone merges to `main`.
+
+UI-01 (the interface foundation) comes after that.
+
+**STOP: awaiting director approval.**
