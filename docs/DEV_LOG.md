@@ -2,6 +2,23 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · UI-01 planning and the starter candy tower (nothing built)
+
+- GPT's UI-01 mockups reviewed for buildability: fonts exist as engine fonts, controls can be built
+  from live shapes, the focus ring needs a ring-sized hit area, the logo is better as an image, one
+  scaled canvas keeps outlines consistent. The scenery image size limit could not be verified from
+  the docs; one announced test upload is needed before final art. Stone chose art direction Style B.
+- Stone introduced the free, identical two-storey candy tower. Claude assessed it against
+  `GAME_DESIGN.md`, `ROADMAP.md`, `DECISIONS.md` and `ARCHITECTURE.md` and wrote
+  `docs/proposals/STARTER-TOWER-revision.md` on branch `tower-proposal` (`ffe33f0`). Proposal only.
+- Stone approved a camera prototype (VS-02a) as the first step before VS-02 coding, using Claude's
+  own camera system (Option C). Rent and upkeep confirmed. VS-02 scope grows to the tower and the
+  surrounding world in Style B themes.
+- No implementation, uploads or Studio changes. `main` carries only this log and `HANDOFF.md`
+  changes.
+- Next: GPT's floor plan and review, Stone's answers, then apply the approved changes and write the
+  camera prototype brief. See `HANDOFF.md` section 1.
+
 ## 2026-12-14 · VS-01 accepted
 
 - Loading and title built on `vs01-title` with unit tests (Lune) and Studio playtests through Studio

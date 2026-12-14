@@ -8,15 +8,27 @@ kept current; sections 3 to 6 are history from before VS-01 started.
 
 ## 1. Where things stand right now
 
-Last updated 2026-12-14, after the lead designer's VS-01 review.
+Last updated 2026-12-14, after the starter candy tower proposal. **A new session should confirm
+this state with Stone before doing anything.**
 
 | Item | State |
 | --- | --- |
 | VS-00 setup and dry run | **Done and accepted** (tag `vs00-accepted`). |
-| VS-01 loading and title | **Built and tested** on branch `vs01-title` (checkpoint tag `vs01-start`, snapshot `backups/VS01-start.rbxl`). Report: `docs/reports/VS-01-implementation-report.md`. **Accepted by Stone 2026-12-14** (tag `vs01-accepted`) after GPT's code review and re-check and Stone's manual chat check. |
+| VS-01 loading and title | **Accepted by Stone 2026-12-14** (tag `vs01-accepted`) and **merged into `main`**. Checkpoint `vs01-start`, snapshot `backups/VS01-start.rbxl`. Report: `docs/reports/VS-01-implementation-report.md`. |
+| UI-01 (the active milestone) | **Planning only. No UI-01 brief is approved, nothing is implemented, uploaded or changed in Studio.** GPT made mockups (title, loading, failed load, component sheet, widescreen versions; its files are in its own workspace, not this repository). Stone chose art direction **Style B** (premium 3D candy world). The proposed look, fonts (Fredoka One, Builder Sans Bold), tokens and focus-ring approach are in GPT's UI-01 notes; the open technical points are the focus-ring hit area, the scenery image size limit (**untested; needs one announced test upload before final art**), logo as an image, and one scaled design canvas. No uploads are authorized. |
+| Starter candy tower | A new direction from Stone: a free, identical, two-storey candy tower (shop on the ground floor, workshop upstairs, underground a possible later upgrade), in Style B. **Proposal file: `docs/proposals/STARTER-TOWER-revision.md` on branch `tower-proposal`** (commit `ffe33f0`, **not merged, not approved**; read it with `git show origin/tower-proposal:docs/proposals/STARTER-TOWER-revision.md`). It lists what Stone confirmed, the conflicts with `GAME_DESIGN.md`, a revised tutorial flow, VS-02 and roadmap changes and the technical impact. No approved document has been changed by it yet. |
+| Camera prototype (VS-02a) | **Approved by Stone as the first step before any VS-02 coding. Not started, no brief.** Goal: Option C, a physically continuous two-floor tower with a custom camera sized to the real interior. Fallback if it fails: a separate interior or a fixed-angle indoor camera. Needs a brief naming Claude as owner of the world objects, a checkpoint tag and Studio snapshot, and Stone's go-ahead. |
+| Waiting on | (1) GPT: floor plan with real dimensions in studs (avatar is about 5 tall), where deliveries land, where the sink goes. (2) GPT: review of the tower proposal. (3) Stone: the Style B concept images (Claude has never seen them; links in `GAME_DESIGN.md` §4 need Stone's account). (4) Stone's answers: does the camera prototype go before, alongside or after UI-01? Does Grandpa explain rent and upkeep in dialogue only (suggested) or does one simple bill exist in the trial? Who is rent paid to and how often? |
+| Confirmed by Stone (not yet in `DECISIONS.md`) | Rent and upkeep both exist (Grandpa explains both; upkeep grows with specific upgrades). VS-02 grows to the tower plus the surrounding world in Style B themes, rougher at first with room to improve. The property is no longer worn, cramped or faded; Grandpa himself is still scruffy. Record these in `DECISIONS.md` when the proposal is applied. |
+| Studio state | Edit mode. `ServerStorage.DevSettings` Scenario is `fresh`. Studio API access is OFF. |
 | Studio MCP | **Connected** to Claude Code on Stone's PC; used for VS-01 playtests, console output and screenshots. |
 | Lead designer access | **Resolved 2026-12-14.** Codex reads the repository directly at `C:\Users\Admin\Documents\CandyFactoryOwner` (read-only); its own workspace `AGENTS.md` now points there. GPT can review code, docs and Git history, not only reports. It still cannot drive Studio. |
-| Next action | VS-01 is merged into `main`. UI-01 planning: the lead designer writes the brief; the carry-forward list in the VS-01 report names what UI-01 inherits. |
+| Next action | Get GPT's floor plan and review of the tower proposal, plus Stone's answers above. Then: apply the approved changes to `GAME_DESIGN.md`, `ROADMAP.md`, `DECISIONS.md` and `ARCHITECTURE.md`; write the camera prototype brief; GPT writes the UI-01 brief. The VS-01 carry-forward list (in the VS-01 report) is what UI-01 inherits. |
+
+Working rules worth repeating: Claude owns git; Stone merges to `main` (or delegates it explicitly, as
+for VS-01); anything that shows up in Studio or on Stone's Roblox account is announced first and
+waits for a yes; GPT works read-only and reads the checked-out branch of Stone's repository folder,
+so keep `main` checked out unless Stone says otherwise.
 
 ## 2. The people and how they work together
 
