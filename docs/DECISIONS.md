@@ -5,6 +5,7 @@ something; never delete rows (mark them superseded instead).
 
 | Date | Decision | Decided by | Affects |
 | --- | --- | --- | --- |
+| 2026-12-14 | `vs01-title` merged into `main` by Claude on Stone's explicit delegation. | Stone | VS-01 |
 | 2026-12-14 | VS-01 accepted (tag `vs01-accepted`) with documented limitations: first-frame visibility partly verified, no real-device testing, real saving in VS-04, carry-forward items in `docs/reports/VS-01-implementation-report.md`. UI-01 planning may begin. | Stone, on the lead designer's recommendation | VS-01, UI-01 |
 | 2026-12-14 | Review workflow: the lead designer reads the repository directly (read-only) and reviews code, not only reports; findings come back as a list with file, line and blocking or non-blocking; Claude fixes, and GPT re-checks only the fixes. Studio checks GPT wants are written as steps that Claude or Stone runs. | Stone | All |
 | 2026-12-14 | Duplicate-request protection (fix for review finding VS01-01): a server session remembers every answered request id for its whole life, and accepts at most 256 distinct ids (`MAX_REQUESTS_PER_SESSION`). Past the cap, new ids are rejected with `tooManyRequests` and change nothing; the player must rejoin. Brief §3's guarantee is unchanged. Applies to the opening only; each later gameplay request system sets and justifies its own limit in its brief (lead designer's re-check). | Stone; scope per lead designer | VS-01 |

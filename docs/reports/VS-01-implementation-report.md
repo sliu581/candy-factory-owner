@@ -234,4 +234,4 @@ closed, no blocking findings) and Stone's manual chat check (passed). Tagged `vs
 Accepted with the documented limitations: first-frame visibility partly verified, no real-device
 testing, real saving deferred to VS-04, and the carry-forward items above.
 
-Next: Stone merges `vs01-title` into `main`, then UI-01 planning (interface foundation).
+Merged into `main` by Claude on Stone's explicit delegation. Next: UI-01 planning (interface foundation).

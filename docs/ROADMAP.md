@@ -6,7 +6,7 @@ separate brief that needs Stone's approval before work starts. Cut breadth befor
 | ID | Deliverable | Status |
 | --- | --- | --- |
 | VS-00 | Development environment, toolchain and dry run (change, sync, playtest, back up, roll back; Codex participation) | Done and accepted 2026-12-14 (tag `vs00-accepted`) |
-| VS-01 | Loading and title (new, returning, failed-load; one input one transition; back and retry) | Done and accepted 2026-12-14 (tag `vs01-accepted`); merge to `main` by Stone |
+| VS-01 | Loading and title (new, returning, failed-load; one input one transition; back and retry) | Done and accepted 2026-12-14 (tag `vs01-accepted`); merged to `main` |
 | UI-01 | Interface foundation: typography, spacing, colour tokens, panels, buttons and focus states, icons, transitions; rebuild VS-01 title from it | Next: planning. Carries VS-01 items: focus warnings, safe area, loading tween, LoadingStarted guarantee, reference images |
 | VS-02 | One exterior and playable starter room | Not started |
 | VS-03 | Spawn, camera and minimal HUD | Not started |
