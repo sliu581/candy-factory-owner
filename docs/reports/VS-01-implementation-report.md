@@ -188,7 +188,8 @@ player (well under 100 KB), only during the opening.
 **Player-visible trade-off.** A client that sends more than 256 distinct requests in one opening
 can't act again until it rejoins. An honest player can't get there: the game sends one request per
 deliberate press and waits for the answer, and every Retry also waits for a load. Only a modified
-client would reach the cap. The alternative was to switch request ids to a sequence number and
+client would reach the cap. **Stone approved the cap on 2026-12-14** (see `DECISIONS.md`). The
+alternative was to switch request ids to a sequence number and
 reject old ones as stale. That would have changed the message format in the brief, and forgotten
 ids would get a different answer, so it was not chosen.
 

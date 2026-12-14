@@ -5,6 +5,7 @@ something; never delete rows (mark them superseded instead).
 
 | Date | Decision | Decided by | Affects |
 | --- | --- | --- | --- |
+| 2026-12-14 | Duplicate-request protection (fix for review finding VS01-01): a server session remembers every answered request id for its whole life, and accepts at most 256 distinct ids (`MAX_REQUESTS_PER_SESSION`). Past the cap, new ids are rejected with `tooManyRequests` and change nothing; the player must rejoin. Brief §3's guarantee is unchanged. Reuse this pattern for later request systems unless a brief says otherwise. | Stone | VS-01 and later request systems |
 | 2026-12-14 | VS-01 additions approved: (1) first-frame loading cover in ReplicatedFirst (`src/first`); (2) a `sync` request so the client never misses the first state push; (3) no character until the handoff (`Players.CharacterAutoLoads = false`, the server spawns it on New Game / Continue). | Lead designer, relayed by Stone | VS-01, VS-03, VS-04 |
 | 2026-12-14 | Unit tests run with Lune 0.11.2 (pinned in `rokit.toml`), a standalone Luau runtime: pure logic is tested from the terminal without Studio; anything that needs Roblox services is covered by Studio playtests. | Claude, delegated by Stone and lead designer | All |
 | 2026-12-14 | Studio API access (real DEV data stores) stays OFF through VS-01 and is switched on in VS-04, in the DEV experience only. Supersedes "until the VS-01 save guard exists" in the DEV experience row below. | Stone, lead designer | VS-01, VS-04 |
