@@ -1,0 +1,254 @@
+# Candy Factory Owner
+## Master game design & engineering handoff · v0.1
+
+**Working title · Roblox · 14 December 2026 · Creative director review draft**
+
+A player pulls their first tray of taffy by hand in Grandpa’s cramped shop. Much later, they watch the same candy travel through a factory they designed and spot a problem: the machines are running perfectly, but the shelf by the window is empty. They know exactly how to fix it because they used to do that job.
+
+**The promise:** make candy, move it, and build a better way to do both. The player should recognize their own decisions in the business they end up running.
+
+## 1. Claude, start here
+
+I’m the lead designer (ChatGPT/Codex). You’re the lead programmer. Our creative director owns the vision, plays every milestone and decides what ships. I need you to turn the experience described here into predictable, testable behavior. Challenge any design that would make the game fragile or expensive. Explain the player-visible trade-off before changing it.
+
+**First assignment: return a short technical proposal for the opening only. Stop before implementation.** The full game below is context, not a backlog to execute. If you have project access, report what actually exists; otherwise state what you’re assuming. Do not assume a blank project, a shared chat history or access to my files.
+
+Please send me, via the director:
+
+1. A state diagram from loading through title, starting or resuming a run, plot readiness, meeting Grandpa and choosing the tutorial. End at the first guided objective or independent control. Include back, interruption, failed load and repeat input.
+2. A table of which decisions the server owns, what the interface needs to display, and which events I can use for camera, dialogue, sound and animation. Give one example payload for the tutorial choice. Use plain language alongside technical names.
+3. The smallest reversible VS-01 change, a list of files or Studio objects you expect to touch, dependencies, a backup and rollback plan, and how to preview a new, returning and failed-load player without touching live saves.
+4. The three biggest risks you see. For each, recommend the cheapest test. Ask only questions that block this first change. Separate decisions needed now from those safe to postpone.
+
+**Do not** build all menus, author the final art, generate a town, implement paid features, change live data or publish. Wait for the director’s approval of the individual implementation brief. The next deliverable from design is the detailed opening specification, not a second competing implementation.
+
+### How to read this document
+
+- **Confirmed** — the director’s stated direction. Implementation details still need testing.
+- **Proposed** — a design recommendation or example. Not permission to hard-code it.
+- **Open** — a decision we have not made. Flag it when it becomes a dependency.
+- **Deferred** — outside the trial, whether approved in principle or still speculative.
+
+The latest explicit director decision wins. Log changes with a reason and affected milestone. If a brief conflicts with this document, surface it rather than silently combining both. All example numbers, names and economic rules are provisional unless marked confirmed.
+
+## 2. What players come here to do
+
+**Confirmed.** Start on equal terms with a worn but functioning shop. Learn a craft, turn the first batch into a sale, and grow into an owner who can rearrange a factory, specialize in a product or respond to a changing market. A newcomer should understand the next action without studying a manual. An experienced player should see several defensible ways to spend the same money.
+
+| Core activity | First shift | Experienced owner | Question for playtesting |
+|---|---|---|---|
+| Manufacture | Collect water, prepare and pull taffy | Choose recipes and split work across equipment | Is the transformation satisfying even without an XP reward? |
+| Move | Carry supplies and stock the window shelf | Assign routes, buffers and responsibilities | Can I see why a shelf is empty? |
+| Construct | Fit another station into Grandpa’s shop | Trade floor space, travel time and upkeep against capacity | Can two layouts succeed for different reasons? |
+
+The three activities feed one another. Faster production fills trays faster than a player can deliver them. A shorter route frees time but takes prime display space. Expansion solves the space problem and introduces a bill. A player should be able to explain what their next purchase fixes.
+
+### Design pillars and their tests
+
+| Pillar | What to look for |
+|---|---|
+| Ownership and expression | A visitor can recognize how this owner chose to run and decorate the shop. |
+| Progression and discovery | The first few batches reveal a new recipe and a reason to try it. |
+| Resourcefulness and information clarity | Before purchase, the player can predict the benefit, space required and recurring cost. |
+| Automation and optimization | A repetitive action genuinely disappears; the owner has a new decision to make. |
+| Risk and replayability | Failure follows a legible decision. A returning player can name what they would change. |
+| Social aspiration | Visiting another plot teaches a layout trick without allowing interference. |
+
+**Design references, not templates.** From Schedule I, investigate the puzzle of limited specialists, output destinations and transport routes. From TCG Card Shop Simulator, take the appeal of rearranging a physical shop and finding value in interacting with the product itself. Do not reproduce their assets, layouts or content. An original reason to enjoy candy outside a sale remains open.
+
+## 3. Grandpa’s inheritance: the opening experience
+
+**Confirmed.** On a fresh playthrough, the player arrives outside their own plot. Grandpa is scruffy, funny, impossible to overlook and suspiciously happy to retire. Everyone inherits the same starting layout. His surprise is that the shop and all its problems are now yours. He is the first person you meet, not a permanent pop-up.
+
+| Moment | Player experience | Design requirement |
+|---|---|---|
+| Title | Start a new run or continue an existing one | Never mistake a failed load for a new player. Protect existing progress from accidental replacement. |
+| Arrival | See the front window, the entrance and Grandpa | Let the player walk. A directional arrow leads to their own Grandpa only on a fresh start. |
+| Greeting | Initiate a short conversation | Reveal the inheritance through the joke, then offer help. No forced lecture. |
+| Accept | Follow Grandpa inside | First objective: open the ingredient catalogue. Use normal gameplay with guidance. |
+| Decline | Confirm the skip or reconsider | Confirming removes guidance and restores normal control. Reconsidering leads to the tutorial without restarting. |
+| Continue | Resume the business | Never replay a completed or skipped introduction. Mid-tutorial resumption needs a rule. |
+
+**Proposed dialogue for tone, not final copy**
+
+> Grandpa: “Good news! I finally found somebody to run this place.”  
+> Grandpa: “You. Here’s the key.”  
+> Grandpa: “Want me to show you how to pull a batch before I retire?”
+>
+> **Show me** · **I’ve got this**  
+> If declined: “You sure? Last time you helped, we sold the spoon.”  
+> **Show me after all** · **Skip tutorial**
+
+**Proposed safeguards.** Use a deliberate, separate confirmation for replacing a run. A load error offers retry, never an automatic reset. Resume an interrupted tutorial at the last safe objective with completed purchases and batches intact. No local dialogue should pause the shared town. Protect the first lesson from an expense deadline or arriving at closing time. The precise protection ends only by an approved rule.
+
+### First guided batch → first independent batch
+
+1. **Order.** Grandpa points to Catalogue → Ingredients. Sugar and corn syrup cost cash. Select quantities with minus, plus or direct entry; show the total before confirmation. One accepted order produces one charge and a visible delivery immediately at the plot.
+2. **Carry.** Identify the delivery, collect it and load the starter workstation. Water is free but must be fetched by hand when required. The tutorial cannot automate it. Container, pickup limits and exact drop zone are open.
+3. **Make.** Perform the same recipe actions used later. Grandpa’s speech bubbles and contextual prompts guide the correct sequence. A wrong attempt gets a helpful correction, never ruined ingredients. The first guided batch finishes at **100% quality**. Skipping does not silently apply that protection.
+4. **Move.** Open the station output, transfer the finished tray into the hotbar and take it to a compatible shelf. The display visibly fills. Dragging must have an equivalent non-drag interaction. If the destination is full, the tray stays where it was.
+5. **Sell.** Make shop status obvious. Let a passing customer notice, enter and purchase when the shop is open and stocked. Show the shelf change and cash received as one understandable event. Manual checkout is open.
+6. **Understand.** Explain the day/night clock without waiting for a whole server day. Briefly show where to find trends, the index, equipment, hiring, property upgrades and finances via the avatar. Introduce systems in context as available; never point to a dead button in the trial.
+7. **Release.** Remove prompts, restore all ordinary controls and observe the second batch without coaching. A few batches should reach level 2. The first independent action is a better tutorial test than a completion badge.
+
+**Open:** character creation, Grandpa’s role after the lesson, exact dialogue, whether a returning player can replay help and how the first sale works at night. No second tutorial-only economy or manufacturing path.
+
+## 4. What quality means on screen
+
+**Confirmed direction.** Build a small, nearly release-quality interface foundation early. Establish type, icons, spacing, panel depth, feedback and navigation on real screens. Do not spend the trial building every future tab.
+
+### Visual references supplied by the director
+
+- **World and readability:** [image(1).webp](https://chatgpt.com/library?file_id=libfile_fde3_f-685f9a7dd6188191857d1f4dc31bd2c9_40c3d357e814819191c9badbb00604ac&account_id=personal). Look at the bright sky, layered trees, winding paths and readable outlined type against a busy world. Keep that sense of depth. The settings panel and unrelated HUD items are not our layout.
+- **Shop, catalogue and hands-on work:** the director’s 14 December screenshot sequence, filenames beginning “Screenshot 2026-12-14 024…”. The exterior establishes scale, the interior separates work and storage, and the catalogue puts the object and price together. In close-up, rings gather in a scoop, the weight changes on transfer, a bag fits into a box and a tool follows a seam. The important lesson is that the object visibly responds throughout the gesture. These are references, not a requirement for a pink map, wholesale resale, random boxes, shipping, paid helpers or sticker bonuses.
+- Links may require the director’s account. If Claude cannot view them, ask for the originals before visual sign-off. Do not infer access. Use original artwork, interface composition and interactions.
+
+**Proposed synthesis.** A bright green town, curved paths and deep blue-green outlines outdoors. Inside: worn honey-colored wood, clean enamel, faded paint and one striped shop awning. Let sugar-white panels and saturated fruit-colored controls stand out against quieter work surfaces. Grandpa’s shop should look old because the counter is worn where he works, not because the scene is empty. Reserve the strongest motion for the current action.
+
+### Taffy interaction study — proposed, not a locked minigame
+
+Frame the work surface close enough to see the texture. Show one action at a time. Anchor one end of a glossy ribbon on a hook. As the player pulls, the middle thins, the highlight stretches and the sound tightens. Guide it back to fold; the rope thickens and turns lighter. On the final fold, cut it into pieces that settle in the tray. Return to the same room with that tray ready to move.
+
+For mouse or touch, test dragging the free end. For controller, test holding to grip, moving the stick to pull and releasing to fold. Offer generous snap zones and a button alternative. In the guided batch, a short pull springs back gently with a cue. No lost quality. Test whether people enjoy the second pull before adding more steps. A progress bar alone cannot substitute for the candy changing shape.
+
+**What I need from Claude:** expose grip, stretch amount, fold accepted, correction, cut, tray ready and interaction exit separately. I can then tune camera, deformation, animation and sound without changing inventory logic. A cancelled view must not consume ingredients twice, duplicate a tray or leave the camera locked.
+
+## 5. Interface and progression
+
+**Confirmed priorities.** Keep the shop visible. The top-left avatar shows level and progression title, with cash and XP easy to read. Selecting the portrait opens finances. Teach that shortcut. Group related functions instead of adding a permanent icon for every system. Show time, day and open/closed status; keep the hotbar reachable. Premium purchases must be separate from business purchases.
+
+| Proposed destination | What the player needs to know or do |
+|---|---|
+| Catalogue | Order ingredients; compare stations, shelves and furniture by cost, capacity, footprint and purpose. |
+| Management | Hire, assign and diagnose staff; compare property and operating upgrades. |
+| Candy Index | Browse five tiers or switch to today’s active trends. |
+| Build | Place, rotate, move and inspect. Preview valid space before committing. |
+| Avatar → Finances | See cash, receipts, recurring costs, next deadline and what will remain after it. |
+
+Use bold rounded lettering, clear outlines, illustrated icons and a readable focus state. Design for mouse/keyboard, gamepad and tablet touch individually. No hover-only facts. Test a long player name, large balance, smallest target layout, controller back action and switching input during a prompt. Closing a panel returns control to its origin. During close-ups remove unrelated HUD clutter.
+
+**Confirmed:** levels and XP unlock recipes and ingredients, not gacha. Level 1 begins with taffy. Level 2 reveals caramel and new ingredients quickly. Each unlock names what changed and offers a path to inspect it. A recipe unlock gives permission, not necessarily free stock. “Grandpa’s Apprentice” is an example starter title; title intervals and level cap are open.
+
+**Discovery vs planning.** Show the full ingredient collection as entries, with locked appearances blacked out. The candy index uses circular silhouettes until unlocked. Whether to hide names is open. Equipment is different: explain what it will do before the player invests. Level-up feedback must never interrupt a timed action.
+
+### Shared trends — confirmed display, open economics
+
+All players on a server share the same active candies. The active feed shows only today’s selections with name, portrait and three ring segments. One yellow segment means stage 1, two orange mean stage 2, three red mean maximum. Unfilled segments stay gray. Include stage text so color is not the only signal. No price graphs or simulated stock charts.
+
+Any tier can trend. Higher tiers should have more opportunities for strong trends, without leaving beginners with no practical decision. **Open:** duration (one or two days, occasionally longer), frequency, weighting, demand versus price, settlement time, and how a locked recipe appears in the feed. **Proposal:** hide its portrait, show level required, and test a sale-time bonus against demand-only changes separately. A business should be viable without a lucky trend.
+
+## 6. Factory, retail and automation
+
+### Starting kit and recipe families
+
+**Confirmed:** one persistent personal plot, a shared starter layout, a manual Common workstation, a way to collect water, a delivery point and a retail display. Common recipes should share equipment where practical; higher tiers add capabilities rather than automatically making early equipment obsolete.
+
+**Proposed test kit:** one occupied station position out of two, space for one future helper but none hired, a sink and container, ingredient rack, window shelf, counter, open sign and cash for several basic batches. Test five to eight batches of purchasing power before fixing dollar values. Keep ordinary shelving outside the machine cap. No employee or automatic water at spawn.
+
+| Recipe | Proposed work sequence | Purpose |
+|---|---|---|
+| Taffy · level 1 | Sugar + corn syrup + manually collected water → mix, heat, cool, pull, fold, cut | Teach the physical loop and expose the cost of a trip. |
+| Soft caramel · level 2 | Reuse sugar and syrup; add butter and cream → stir, cook, pour, set, cut | Reward familiarity but replace pulling with a distinct action. |
+
+These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, recipe quantities, timing, error tolerance, quality scoring, batch size, packaging and the number of sellable units per tray remain open. The trial can announce caramel without building its entire minigame; do not imply it is playable if it is not.
+
+**Confirmed tiers:** Common, Uncommon, Rare, Epic, Legendary. Later recipes should justify higher value through more demanding processing, equipment or logistics. Test whether a skilled taffy specialist can compete with a diverse shop. Keep progression interesting after automation by giving the owner decisions about product mix, throughput, labor and floor space.
+
+### Construction and hiring
+
+**Confirmed direction.** A grid with varied footprints, rotation and editing makes layout a real decision. Preview current use, free area, station and worker limits, next price, new weekly upkeep and an image of the upgraded building. Example only: 2 → 4 stations, 1 → 2 workers. Capacity alone never promises that a particular machine fits.
+
+**Proposed automation puzzle.** A maker operates assigned stations and delivers their finished output to a chosen nearby destination. A runner handles explicit supply and restock routes. A direct station-to-station handoff could save a runner but require a tighter layout. Separate role limits, transfer rules and travel time so we can test which constraint makes choices interesting. Roles, routes, conveyors, counts and pay are not locked.
+
+**Example diagnosis:** the shelf is empty, the cutter is idle and a full tray blocks the cooling bench. Selecting it should say “Output rack full” and identify the rack. The owner can clear it, redirect the output or buy storage. Hiring another maker is not the answer. If testers cannot identify the blockage, fix the feedback before adding more machines.
+
+**First upgrade candidate:** automatic water feed. Before purchase, show exactly which trip it removes. After purchase, the next compatible batch runs without fetching water. The player still has to make and stock candy. Compare trips and time saved against cost; skipping the upgrade should make sense for some strategies without making it a trap.
+
+### Customers and other players
+
+**Confirmed:** pedestrians move along the street, sometimes stop at the window, and may leave. Closed doors or empty shelves cannot produce sales. Visitors may study other businesses but cannot take stock, change settings, block production or cause damage. No PvP or griefing.
+
+**Proposed:** visible production near a window increases interest, not guaranteed sales. Test with identical shops before adding a bonus. A window machine should compete with a shorter route to storage. **Open:** manual checkout, pricing freedom, queues, customer patience, decoration effects, staff after closing and what an owner does overnight. Leaderboards are deferred.
+
+## 7. Financial risk, recovery and continuity
+
+**Confirmed intent:** poor expansion can cost a business. Ingredients consume cash; wages, rent and upkeep create obligations. At an unpaid deadline, suspend normal operation for that owner and offer two recovery choices. Do not freeze the server.
+
+1. **Partial liquidation.** Preview proceeds and remaining shortfall. Sell selected assets, then resume the same business if viable.
+2. **Full sale.** Confirm surrender of the business, preview the actual payout and restart at the original property with retained level, XP and sale proceeds. This is not a voluntary fresh save.
+
+**Open and blocking before economy implementation:** cash is not net worth. If cash is zero but machinery has value, selling can help; if total assets already fall short of debt, a discounted sale cannot guarantee recovery. Do not add cash to a net-worth figure that already includes it. The suggested 25% is not approved.
+
+**Proposal to test:** trigger recovery on unpaid bills, display the shortfall, and check that the owner still has a path to another sale. A player who owes 100 and has 70 is short 30. Selling the sole workstation for 35 pays the bill but may strand them. Block that outcome or guarantee an operable starter kit and first batch after full sale. Decide debt handling, valuation basis, retained unlocks and what happens when supplies run out before a deadline. Neither recovery path should require Robux.
+
+**Deferred:** multiple paid save slots, optional Grandpa cosmetics, daily rewards and any premium shop. Grandpa should be funny and lovable by default. No monetization is needed to prove the loop. No paid recipe lottery.
+
+## 8. Vertical slice · Grandpa’s Inheritance
+
+**Trial rule:** two weeks is a feasibility review, not a promise to finish this list. Cut breadth before quality. First review the opening through the tutorial choice; play the lesson in later increments. Each row is a separate brief, not standing authorization. Milestone numbers preserve the team’s existing shorthand.
+
+| ID | Narrow deliverable | Demonstrate before moving on |
+|---|---|---|
+| VS-01 | Loading and title | First-time, returning and failed-load previews are distinct. One deliberate selection causes one transition. Back and retry work. No fake functional buttons. Stop at a safe handoff. |
+| VS-02 | One exterior and playable starter room | From arrival, a new tester can identify the shop entrance and front window. Trace delivery → sink → station → shelf without obstruction. |
+| VS-03 | Spawn, camera and minimal HUD | Two owners arrive at different plots. Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs. |
+| VS-04 | Walk to Grandpa and choose | Test accept, decline then reconsider, confirmed skip and returning save. One player’s dialogue never affects another. Stop at the first objective. |
+| VS-05 | Ingredients only | Adjust quantity three ways; reject invalid or unaffordable orders. Double input cannot cause an accidental duplicate purchase. |
+| VS-06 | Delivery, carrying and water | An order arrives at the correct plot; a visitor cannot collect it. Full storage never loses goods. Water costs time, not cash. |
+| VS-07 | One complete taffy process | Guided play always reaches 100%. Repeat without guidance. Interrupt and return without another charge or duplicate output. |
+| VS-08 | Tray to hotbar to shelf | Each transfer changes both ends once. A full shelf leaves the remainder accessible. |
+| VS-09 | First customer | Closed and empty cases produce no sale. One valid purchase consumes stock and pays once. |
+| VS-10 | XP and level 2 | A few batches reveal caramel once. Locked ingredient art stays hidden until earned. Rejoining does not repeat rewards. |
+| VS-11 | One meaningful upgrade | Player predicts its effect, buys it and notices the missing chore on the next batch. |
+| VS-12 | Blind playtest and regression | A new player reaches a sale, starts another batch and identifies a reason to continue without the team explaining it. |
+
+**Outside this trial:** full town, complete recipe catalogue, advanced employees, large-scale building, final bankruptcy rules, paid features and leaderboards. A worker or a second playable recipe is a later test, not a prerequisite for the first verdict.
+
+### Two-week review
+
+Watch a newcomer play without coaching. Record what they did, the point of hesitation, the next thing they expected and whether they wanted another attempt. Ask “What would you change in your shop?” before suggesting upgrades. Check the actual time spent on polish, bugs and integration. Do not treat an unfinished milestone as evidence that the gameplay is fun or unfun.
+
+- **Continue** if the director approves the visual standard, the tested interaction feels good on repeat, and a small change can be made without breaking the last checkpoint.
+- **Revise** if testers know what they want but the controls, camera or instructions get in the way. Repeat the same test after one targeted change.
+- **Pause** if the quality bar requires unsustainable effort or the core action remains dull after focused revisions. If only the title is ready, report presentation evidence only; the gameplay verdict is still open.
+
+## 9. Engineering support I need throughout production
+
+**Proposed division of work.** Claude owns gameplay rules, data integrity, integrations, diagnostics and performance. I own the interaction brief, UI hierarchy, visual direction, feel, review and playtest design. The director assigns who edits each shared screen or object before work starts. We never both edit the same implementation in parallel. The director transfers briefs and results between sessions; neither assistant should assume access to the other’s chat.
+
+| When this work is approved | Claude supplies | Design can then evaluate |
+|---|---|---|
+| Opening | Safe previews for fresh, returning, interrupted and unavailable saves; clear ownership of camera and controls | Composition, transition timing, dialogue pacing and recovery |
+| HUD and catalogue | Display-ready values, loading/empty/error states and reversible test balances | Long labels, locked cards, quantity controls and focus behavior |
+| Manufacturing | Named action signals, adjustable timing, deterministic test batches and a safe reset | Tactile response, animation timing, audio and difficulty |
+| Stock and sales | A trace of one order through delivery, batch, shelf and sale | Missing items, duplicate payouts and whether changes are visible |
+| Construction and staff | Placement rejection reasons, route and blockage inspection, adjustable capacities | Whether players can fix bottlenecks without a guide |
+| Economy and saves | Isolated scenarios for deadlines, recovery, reconnects and repeated actions | Fairness, lost progress and recovery without a soft lock |
+| Multiplayer and scale | Two-owner test, unauthorized visitor checks and measured cost of extra customers or machines | Whether the town stays responsive while shops grow |
+
+Keep money, ownership, stock and reward decisions authoritative and separate from visual effects. Show us how to tune values without rewriting logic. Build only what the current milestone consumes. Never claim a simulated preview proves persistence, actual hardware behavior or multiplayer correctness.
+
+### Required return after each approved change
+
+    Milestone and checkpoint before changes:
+    What changed, where, and who owns the next edit:
+    How the director can reproduce it from a clean start:
+    What design can adjust without touching business logic:
+    Evidence: screenshots or clip, input used, observed vs expected:
+    Tests passed / failed / not run; known limitations:
+    Rollback instructions and next decision needed:
+    STOP — awaiting director approval.
+
+Before editing, verify a restorable backup. After the director accepts a milestone, record the stable checkpoint, decisions and remaining defects. Do not overwrite the last good version. Fix regressions before expanding scope.
+
+## 10. Next decisions for the director
+
+Only the first two questions belong in the next opening brief. Preserve the rest for the design interview.
+
+1. **What does the title reveal?** Proposed: a view through the old shop window with Grandpa turning the sign; use a simpler still composition if necessary to test readability first.
+2. **What should New Game do when a run exists?** Proposed trial: protect the run and use isolated test profiles. Never silently overwrite progress. Paid slots need no decision now.
+3. **How does a station feel?** Compare a close-up physical pull against a simpler guided interaction. Decide when ordinary quality can drop.
+4. **What is a tray worth?** Set pieces per tray, shelf units, packaging and checkout before balancing prices.
+5. **After automation, what does the owner still love doing?** Test specialization, redesign and product discovery before expanding the catalogue.
+
+**End of v0.1.** No implementation, publication or monetization approval is implied. The next handoff is Claude’s opening proposal plus the director’s choices, followed by a single VS-01 brief.

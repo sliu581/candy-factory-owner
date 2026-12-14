@@ -1,0 +1,59 @@
+# Architecture
+
+Approved by Stone on 14 Dec 2026 (opening technical proposal, VS-01). Changes need a new entry in
+`DECISIONS.md`.
+
+## Toolchain
+
+| What | Source of truth | Backup | Rollback |
+| --- | --- | --- | --- |
+| Game code, config tables | This Git repository (GitHub, private), synced into Studio by Rojo | Every commit on GitHub | Revert, or check out the last checkpoint tag |
+| World, models, art | Place in the single DEV experience | Local `.rbxl` snapshot before each brief + the experience's version history | Reopen the snapshot or restore a version |
+| Design docs, decisions | `docs/` in this repository | Git | Git |
+| Player data | Data stores of the DEV experience only | Not needed during the trial | Wipe and reseed test profiles |
+
+Tools are pinned in `rokit.toml` (Rojo, StyLua, Selene). Studio's built-in MCP server is used by AI
+agents for inspection, playtests, console output and screenshots.
+
+## Rojo layout
+
+`default.project.json` maps only these folders; everything else in the place is Studio-owned.
+
+| Repository folder | Studio location |
+| --- | --- |
+| `src/server` | `ServerScriptService.Server` |
+| `src/client` | `StarterPlayer.StarterPlayerScripts.Client` |
+| `src/shared` | `ReplicatedStorage.Shared` |
+
+## Data safety
+
+Three independent layers:
+
+1. **One separate DEV experience** with Studio API access enabled. No production experience exists
+   during the trial. When one is created, Studio API access stays off there.
+2. **Code guard.** The save module knows the DEV experience id and refuses to open real data stores
+   anywhere else, falling back to an in-memory store with a loud warning. Store names carry
+   environment and version, e.g. `PlayerData_dev_v1`.
+3. **Fake data by default.** In Studio, saves use an in-memory store unless the dev-only switch
+   `ServerStorage.DevSettings.UseRealDevData` is set. `DevSettings.Scenario` selects test profiles:
+   `fresh`, `returning`, `midTutorial`, `failedLoad`.
+
+Save rules: one save module is the only door; never save after a failed load; update-style writes,
+never blind overwrites; one server holds a profile at a time (evaluate ProfileStore before VS-04).
+
+## Authority
+
+The server owns every decision that matters (profile status, new vs returning, plot assignment,
+intro state, objectives, money, stock). Clients display state and send requests. Every request
+carries a `requestId`; repeats are ignored. Replies carry a `stateVersion` so stale replies are
+dropped. Presentation hooks fire on the client only after the server confirms a change.
+
+## Foreseeable scale decisions
+
+- Factory state lives on the server as compact data records, updated in batches on a shared clock,
+  not as one script per machine.
+- Clients receive only changes, only for plots they can see, and animate visuals locally.
+- Saves are one profile per player, written on a timer and at key moments, never once per action.
+- Customers and workers are lightweight server agents with client-drawn, pooled models.
+- Performance budgets (server and mobile client) and a stress test are defined before staff and
+  multi-station factories are built.

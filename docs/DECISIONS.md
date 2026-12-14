@@ -1,0 +1,19 @@
+# Decisions
+
+Confirmed decisions, newest first. The newest decision wins. Add a row whenever Stone approves
+something; never delete rows (mark them superseded instead).
+
+| Date | Decision | Decided by | Affects |
+| --- | --- | --- | --- |
+| 2026-12-14 | Project docs in this repository are the permanent memory. Conversations are disposable; each milestone starts a fresh conversation that reads `CLAUDE.md` and these docs. | Stone | All |
+| 2026-12-14 | Engineering standard adopted: design fidelity (no silent simplification), research before choosing, anticipate scale, proof by measurement. See `CLAUDE.md`. | Stone, lead designer | All |
+| 2026-12-14 | Exactly one DEV experience. Saving never creates a new experience; code via Git/Rojo, world via normal Studio Save plus local `.rbxl` snapshots. | Stone (project owner) | All |
+| 2026-12-14 | Interface foundation gate: after VS-01 is functionally approved, build the shared interface system before any further screens. Placeholder visuals are fine for VS-01 only. | Stone | VS-02 onward |
+| 2026-12-14 | Screens are built in code in this repository. | Stone | All UI |
+| 2026-12-14 | During the trial, a player with an existing save sees only Continue; testers use preview scenarios instead of replacing a run. | Stone | VS-01 |
+| 2026-12-14 | VS-01 uses a plain placeholder title; the shop-window reveal comes later as a design brief. | Stone | VS-01 |
+| 2026-12-14 | Separate DEV experience plus code guard plus fake data by default; no live data during the trial. | Stone | All |
+| 2026-12-14 | Toolchain: private GitHub repository, Rojo, Studio MCP for inspection and playtests, one owner per brief. | Stone | All |
+| 2026-12-14 | Shop sales require both the open sign and the clock's opening hours. Opening hours themselves are still open. | Stone | VS-09 |
+| 2026-12-14 | Vertical-slice tutorial introduces only implemented systems; future tutorial steps wait for their systems. | Stone, lead designer | VS-04 to VS-12 |
+| 2026-12-14 | Clock and economy values are owned by design and set before VS-05; their absence must not block earlier milestones. | Stone, lead designer | VS-05 onward |
