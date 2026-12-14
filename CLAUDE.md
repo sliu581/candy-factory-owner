@@ -67,6 +67,11 @@ files, ask instead of guessing.
 9. **Build only what the current milestone needs.** No speculative features, paid features,
    publishing or live-data changes without explicit approval.
 10. **Fix regressions before expanding scope.**
+11. **Announce anything that can show up in Studio or on Stone's Roblox account, and wait for a yes.**
+    That includes opening, downloading or saving any place file, Studio's publish or save commands,
+    and anything that changes the Recent list or experience settings. Say what will appear where,
+    then wait. Before claiming nothing was created or changed, verify it in Studio's logs and say
+    what was checked.
 
 ## Required report after every approved change
 
