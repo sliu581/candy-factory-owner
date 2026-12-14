@@ -5,6 +5,7 @@ something; never delete rows (mark them superseded instead).
 
 | Date | Decision | Decided by | Affects |
 | --- | --- | --- | --- |
+| 2026-12-14 | DEV experience created fresh (no older experience reused): "Candy Factory Owner [DEV]", experience (universe) id `10787551656`, place id `93606170392212`, private. Studio API access stays OFF until the VS-01 save guard exists. Team Create is on (Studio default). | Stone | All |
 | 2026-12-14 | Project docs in this repository are the permanent memory. Conversations are disposable; each milestone starts a fresh conversation that reads `CLAUDE.md` and these docs. | Stone | All |
 | 2026-12-14 | Engineering standard adopted: design fidelity (no silent simplification), research before choosing, anticipate scale, proof by measurement. See `CLAUDE.md`. | Stone, lead designer | All |
 | 2026-12-14 | Exactly one DEV experience. Saving never creates a new experience; code via Git/Rojo, world via normal Studio Save plus local `.rbxl` snapshots. | Stone (project owner) | All |
