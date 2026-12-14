@@ -5,6 +5,7 @@ something; never delete rows (mark them superseded instead).
 
 | Date | Decision | Decided by | Affects |
 | --- | --- | --- | --- |
+| 2026-12-14 | Codex works read-only: its app sandbox has no network, so it reads the repository on Stone's PC and writes design briefs; Stone relays them and Claude commits them. Codex does not push. | Stone | All |
 | 2026-12-14 | Any step that can show up in Studio or on Stone's Roblox account (opening, downloading or saving place files, publish/save commands, experience settings) is announced first and waits for Stone's yes. Added after the backup-restore test put a local file on Studio's Recent list without warning. | Stone | All |
 | 2026-12-14 | DEV experience created fresh (no older experience reused): "Candy Factory Owner [DEV]", experience (universe) id `10787551656`, place id `93606170392212`, private. Studio API access stays OFF until the VS-01 save guard exists. Team Create is on (Studio default). | Stone | All |
 | 2026-12-14 | Project docs in this repository are the permanent memory. Conversations are disposable; each milestone starts a fresh conversation that reads `CLAUDE.md` and these docs. | Stone | All |

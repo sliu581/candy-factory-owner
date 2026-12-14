@@ -5,7 +5,7 @@ separate brief that needs Stone's approval before work starts. Cut breadth befor
 
 | ID | Deliverable | Status |
 | --- | --- | --- |
-| VS-00 | Development environment, toolchain and dry run (change, sync, playtest, back up, roll back; Codex participation) | Dry run passed 2026-12-14; awaiting Codex check and Stone's approval |
+| VS-00 | Development environment, toolchain and dry run (change, sync, playtest, back up, roll back; Codex participation) | Done 2026-12-14; awaiting Stone's approval |
 | VS-01 | Loading and title (new, returning, failed-load; one input one transition; back and retry) | Not started, awaits setup approval |
 | UI-01 | Interface foundation: typography, spacing, colour tokens, panels, buttons and focus states, icons, transitions; rebuild VS-01 title from it | Not started, starts after VS-01 functional approval |
 | VS-02 | One exterior and playable starter room | Not started |

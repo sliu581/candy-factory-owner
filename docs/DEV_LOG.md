@@ -2,6 +2,16 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · VS-00 complete, awaiting approval
+
+- Codex check: Codex read AGENTS.md and CLAUDE.md on Stone's PC and restated the key rules correctly.
+  Its sandbox cannot reach GitHub, so Codex works read-only and Claude commits its briefs (see
+  DECISIONS.md).
+- Setup branch merged to `main`. Rule 11 added (announce anything visible in Studio or on the Roblox
+  account first) after the backup-restore test added a local file to Studio's Recent list without
+  warning; Studio logs confirmed only one experience was created.
+- Open item for VS-01: connect Studio MCP to Claude Code on Stone's PC.
+
 ## 2026-12-14 · VS-00 dry run passed
 
 - DEV experience "Candy Factory Owner [DEV]" created (experience 10787551656, place 93606170392212),
