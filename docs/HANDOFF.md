@@ -15,7 +15,7 @@ Last updated 2026-12-14, after the lead designer's VS-01 review.
 | VS-00 setup and dry run | **Done and accepted** (tag `vs00-accepted`). |
 | VS-01 loading and title | **Built and tested** on branch `vs01-title` (checkpoint tag `vs01-start`, snapshot `backups/VS01-start.rbxl`). Report: `docs/reports/VS-01-implementation-report.md`. **Lead designer recommends acceptance** (review recorded in the report). **Waiting for Stone's acceptance.** |
 | Studio MCP | **Connected** to Claude Code on Stone's PC; used for VS-01 playtests, console output and screenshots. |
-| Lead designer access | **Gap:** Codex's workspace does not contain the repository, so GPT reviews reports, not code. Fix pending (Stone): open `C:\Users\Admin\Documents\CandyFactoryOwner` as Codex's project folder, still read-only. |
+| Lead designer access | **Resolved 2026-12-14.** Codex reads the repository directly at `C:\Users\Admin\Documents\CandyFactoryOwner` (read-only); its own workspace `AGENTS.md` now points there. GPT can review code, docs and Git history, not only reports. It still cannot drive Studio. |
 | Next action | Stone accepts VS-01 → tag `vs01-accepted`, update DEV_LOG / DECISIONS / ROADMAP, Stone merges to `main`. Then UI-01 planning (see the carry-forward list in the VS-01 report). |
 
 ## 2. The people and how they work together
@@ -27,10 +27,9 @@ Last updated 2026-12-14, after the lead designer's VS-01 review.
 - **ChatGPT / Codex (lead designer)**: writes the game design and interaction briefs and reviews.
   Runs in the Codex desktop app on Stone's PC. Its sandbox has **no network access**, so it cannot
   clone, pull or push. Decision 2026-12-14: Codex works read-only, returns text, Stone pastes it to
-  Claude, Claude commits it. Codex's workspace was set up as `C:\Users\Admin\Documents\ChatGPT\Candy
-  Factory Owner Simulator`, not the repository, and its sandbox cannot read outside that folder, so
-  in practice it saw only a copy of `AGENTS.md`. Until Stone points Codex at the repository folder,
-  give it file contents via Stone when it needs them.
+  Claude, Claude commits it. Codex's workspace is `C:\Users\Admin\Documents\ChatGPT\Candy Factory
+  Owner Simulator`, not the repository, but it can read the repository directly by path; the
+  `AGENTS.md` in its workspace tells it to (confirmed 2026-12-14). It never writes to the repository.
 - **Claude (lead programmer)**: rules, data integrity, integrations, diagnostics, performance; also
   sets up tooling and does all git work.
 

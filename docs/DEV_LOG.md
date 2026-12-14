@@ -11,7 +11,9 @@ Newest first. One entry per working session or milestone step: what changed, evi
 - Correction: the controller-focus warning was called harmless without proof; now recorded as
   technical debt for UI-01.
 - `HANDOFF.md` section 1 brought up to date (it still said no VS-01 code existed).
-- Next: Stone's acceptance; Stone points Codex at the repository folder.
+- Codex access resolved: GPT reads the repository directly by path (its workspace `AGENTS.md`
+  points there). Checked afterwards: `git status` clean, no files added or changed.
+- Next: Stone's acceptance.
 
 ## 2026-12-14 · VS-00 complete, awaiting approval
 

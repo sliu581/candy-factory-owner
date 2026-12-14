@@ -158,7 +158,7 @@ playtest scripts that Claude or Stone runs.
 | A player never enters gameplay without a successfully initialized and saved profile: write first, confirm second, with a retry path | VS-04 |
 | Throttle server logs before any public test | Before any public test |
 | Design answers needed: "plot readiness", players per server, what visitors see | Before the VS-02 / VS-03 briefs |
-| Codex workspace: point it at the repository folder so GPT can review code, not only reports | Now (Stone) |
+| ~~Codex workspace: point it at the repository folder~~ Resolved 2026-12-14: GPT reads the repository directly by path | Done |
 
 ## Next decision needed
 
