@@ -205,6 +205,10 @@ ids would get a different answer, so it was not chosen.
 
 selene, stylua and `rojo build` are clean. Rojo synced the fix into Studio before the checks below.
 
+**Re-check (2026-12-14).** GPT independently reviewed `baa1a2c` and `69f71c9`. All 54 unit tests
+pass, and both original reproductions pass against the fix. **VS01-01 closed; no blocking code
+findings remain.** The non-blocking carry-forward items stand.
+
 ### Studio checks requested by the lead designer
 
 Run 2026-12-14 in the DEV place with the Studio Controls Emulator (generic gamepad). The A button

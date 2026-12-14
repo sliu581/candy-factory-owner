@@ -17,7 +17,9 @@ Newest first. One entry per working session or milestone step: what changed, evi
   Fixed with whole-session memory plus a 256-request cap; 4 regression tests added (54 pass; the
   new ones fail on the old code). GPT's Studio checks: two pass, the chat-Enter check needs Stone
   by hand, first-frame still partial. Details in the report.
-- Next: GPT re-checks the VS01-01 fix; Stone's manual chat check; Stone's acceptance.
+- Stone approved the 256-request cap. GPT re-checked the fix independently: VS01-01 closed, no
+  blocking findings left.
+- Next: Stone's manual chat check, then Stone's acceptance (no tag or merge before that).
 
 ## 2026-12-14 · VS-00 complete, awaiting approval
 

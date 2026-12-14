@@ -13,7 +13,7 @@ Last updated 2026-12-14, after the lead designer's VS-01 review.
 | Item | State |
 | --- | --- |
 | VS-00 setup and dry run | **Done and accepted** (tag `vs00-accepted`). |
-| VS-01 loading and title | **Built and tested** on branch `vs01-title` (checkpoint tag `vs01-start`, snapshot `backups/VS01-start.rbxl`). Report: `docs/reports/VS-01-implementation-report.md`. GPT's code review found one blocking issue (VS01-01), now fixed with regression tests; **GPT re-checks the fix**, Stone runs the one manual chat check, **then Stone's acceptance.** |
+| VS-01 loading and title | **Built and tested** on branch `vs01-title` (checkpoint tag `vs01-start`, snapshot `backups/VS01-start.rbxl`). Report: `docs/reports/VS-01-implementation-report.md`. GPT's code review found one blocking issue (VS01-01); fixed, and GPT's re-check closed it. **Waiting for Stone's manual chat check, then Stone's acceptance.** |
 | Studio MCP | **Connected** to Claude Code on Stone's PC; used for VS-01 playtests, console output and screenshots. |
 | Lead designer access | **Resolved 2026-12-14.** Codex reads the repository directly at `C:\Users\Admin\Documents\CandyFactoryOwner` (read-only); its own workspace `AGENTS.md` now points there. GPT can review code, docs and Git history, not only reports. It still cannot drive Studio. |
 | Next action | Stone accepts VS-01 → tag `vs01-accepted`, update DEV_LOG / DECISIONS / ROADMAP, Stone merges to `main`. Then UI-01 planning (see the carry-forward list in the VS-01 report). |
