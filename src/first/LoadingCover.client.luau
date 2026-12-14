@@ -12,7 +12,7 @@ local TweenService = game:GetService("TweenService")
 local COVER_NAME = "OpeningCover"
 local LOADING_TEXT = "Getting your shop ready…"
 
-local player = Players.LocalPlayer
+local player = Players.LocalPlayer :: Player
 local playerGui = player:WaitForChild("PlayerGui")
 
 local gui = Instance.new("ScreenGui")

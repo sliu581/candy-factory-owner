@@ -5,10 +5,11 @@
 -- The loading screen itself is drawn first by ReplicatedFirst/LoadingCover; this script takes
 -- over that ScreenGui. Placeholder visuals on purpose: UI-01 rebuilds them.
 
-local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local OpeningStates =
 	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Opening"):WaitForChild("OpeningStates"))
@@ -36,7 +37,7 @@ local COLORS = {
 	buttonPending = Color3.fromRGB(150, 120, 135),
 }
 
-local player = Players.LocalPlayer
+local player = Players.LocalPlayer :: Player
 local playerGui = player:WaitForChild("PlayerGui")
 local cover = playerGui:WaitForChild("OpeningCover") :: ScreenGui
 local backdrop = cover:WaitForChild("Backdrop") :: Frame
@@ -46,30 +47,46 @@ local requestRemote = Remotes.get(Remotes.OpeningRequest)
 local stateRemote = Remotes.get(Remotes.OpeningState)
 
 --------------------------------------------------------------------------------------------------
--- Controls: no movement or camera input until the handoff. (The server also spawns no character
--- before the handoff; this covers the camera and any character that already exists.)
+-- Controls: nothing can move behind the opening. The server spawns no character until the
+-- handoff; the camera is held still here and released at the handoff.
 
-local camera = workspace.CurrentCamera
+local camera = workspace.CurrentCamera :: Camera
 
-local function setControlsEnabled(enabled: boolean)
-	camera.CameraType = if enabled then Enum.CameraType.Custom else Enum.CameraType.Scriptable
-	task.spawn(function()
-		local playerScripts = player:WaitForChild("PlayerScripts")
-		local moduleScript = playerScripts:WaitForChild("PlayerModule", 10)
-		if not moduleScript then
-			warn("[Opening] PlayerModule not found; movement lock relies on the server")
-			return
-		end
-		local controls = (require(moduleScript :: ModuleScript) :: any):GetControls()
-		if enabled then
-			controls:Enable()
-		else
-			controls:Disable()
-		end
-	end)
+local function setCameraFree(free: boolean)
+	camera.CameraType = if free then Enum.CameraType.Custom else Enum.CameraType.Scriptable
 end
 
-setControlsEnabled(false)
+setCameraFree(false)
+
+--------------------------------------------------------------------------------------------------
+-- Opening input (Input Action System). One high-priority context that sinks its keys:
+--   Confirm: Enter / keypad Enter / gamepad A presses the visible button.
+--   Back:    gamepad B does nothing here (VS-01 has no panel to close; Back never resets or quits).
+-- Mouse and touch use the buttons' own Activated event. Esc stays Roblox's menu (reserved).
+
+local inputContext = Instance.new("InputContext")
+inputContext.Name = "OpeningContext"
+inputContext.Priority = 2000
+inputContext.Sink = true
+
+local function makeAction(name: string, keys: { Enum.KeyCode }): InputAction
+	local action = Instance.new("InputAction")
+	action.Name = name
+	action.Type = Enum.InputActionType.Bool
+	for _, key in keys do
+		local binding = Instance.new("InputBinding")
+		binding.Name = key.Name
+		binding.KeyCode = key
+		binding.Parent = action
+	end
+	action.Parent = inputContext
+	return action
+end
+
+local confirmAction =
+	makeAction("Confirm", { Enum.KeyCode.Return, Enum.KeyCode.KeypadEnter, Enum.KeyCode.ButtonA })
+makeAction("Back", { Enum.KeyCode.ButtonB })
+inputContext.Parent = cover
 
 --------------------------------------------------------------------------------------------------
 -- Screens (placeholder visuals, built in code)
@@ -165,9 +182,61 @@ local function setButtonPending(button: TextButton)
 	button.BackgroundColor3 = COLORS.buttonPending
 end
 
-local function focus(button: TextButton?)
-	GuiService.SelectedObject = button
+-- Gamepad focus: shown only while a gamepad is the preferred input (mouse, keyboard and touch
+-- don't need it; Enter and gamepad A also work through the Confirm action). Right after join the
+-- engine can reject the selection ("Setting GuiService.SelectedObject to invalid GuiObject"), so
+-- it retries for a short while until it sticks.
+local focusTarget: TextButton? = nil
+local focusAttempt = 0
+
+local function applyFocus()
+	focusAttempt += 1
+	local attempt = focusAttempt
+	local button = focusTarget
+	if button == nil then
+		if GuiService.SelectedObject ~= nil and GuiService.SelectedObject:IsDescendantOf(cover) then
+			GuiService.SelectedObject = nil
+		end
+		return
+	end
+	-- Only add focus when a gamepad is in use. Never take it away on a mouse move: a player who
+	-- nudges the mouse mid-press would otherwise lose the button they are pressing.
+	if UserInputService.PreferredInput ~= Enum.PreferredInput.Gamepad then
+		return
+	end
+	task.spawn(function()
+		-- Try every 0.2 s for up to 5 s: few enough tries that a refusal right after join logs at
+		-- most a warning or two, long enough that the focus always lands.
+		for _ = 1, 25 do
+			RunService.Heartbeat:Wait()
+			if attempt ~= focusAttempt or focusTarget ~= button then
+				return
+			end
+			if GuiService.SelectedObject == button then
+				return
+			end
+			if (button.Parent :: GuiObject).Visible and backdrop.Visible and button.AbsoluteSize.X > 0 then
+				-- When the engine refuses, the setting thread never resumes (measured in Studio,
+				-- December 2026) and neither does the thread that started it, so each try is deferred
+				-- into its own thread and this loop carries on.
+				task.defer(function()
+					GuiService.SelectedObject = button
+				end)
+				if GuiService.SelectedObject == button then
+					return
+				end
+			end
+			task.wait(0.2)
+		end
+	end)
 end
+
+local function focus(button: TextButton?)
+	focusTarget = button
+	applyFocus()
+end
+
+UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(applyFocus)
 
 -- Sends one request and puts its button in the pending state. Further presses do nothing until
 -- the server answers, so repeated clicks never restart a transition.
@@ -197,25 +266,13 @@ end
 titleButton.Activated:Connect(onTitlePressed)
 retryButton.Activated:Connect(onRetryPressed)
 
--- Keyboard Enter presses the visible button. Gamepad A works through GUI selection. Gamepad B
--- is swallowed here: VS-01 has no panel to close, and Back must never reset or quit.
-local CONFIRM_ACTION = "OpeningConfirm"
-local BACK_ACTION = "OpeningBack"
-
-ContextActionService:BindAction(CONFIRM_ACTION, function(_, inputState)
-	if inputState == Enum.UserInputState.Begin then
-		if shownPhase == "title" then
-			onTitlePressed()
-		elseif shownPhase == "loadFailed" then
-			onRetryPressed()
-		end
+confirmAction.Pressed:Connect(function()
+	if shownPhase == "title" then
+		onTitlePressed()
+	elseif shownPhase == "loadFailed" then
+		onRetryPressed()
 	end
-	return Enum.ContextActionResult.Sink
-end, false, Enum.KeyCode.Return, Enum.KeyCode.KeypadEnter)
-
-ContextActionService:BindAction(BACK_ACTION, function()
-	return Enum.ContextActionResult.Sink
-end, false, Enum.KeyCode.ButtonB)
+end)
 
 local function render(reply: OpeningStates.Reply)
 	local phaseChanged = reply.phase ~= shownPhase
@@ -251,9 +308,8 @@ local function render(reply: OpeningStates.Reply)
 		local choice = reply.choice or titleChoice
 		handoffLabel.Text = TEXT.handoff[choice]
 		handoffLabel.Visible = true
-		ContextActionService:UnbindAction(CONFIRM_ACTION)
-		ContextActionService:UnbindAction(BACK_ACTION)
-		setControlsEnabled(true)
+		inputContext.Enabled = false
+		setCameraFree(true)
 		if phaseChanged then
 			OpeningSignals.TitleChoiceMade:Fire(choice)
 			OpeningSignals.HandoffReached:Fire(choice)

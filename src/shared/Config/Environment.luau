@@ -53,7 +53,10 @@ function Environment.resolveScenario(isStudio: boolean, attributeValue: any): (s
 	if attributeValue == nil then
 		return Environment.DEFAULT_SCENARIO, nil
 	end
-	if typeof(attributeValue) == "string" and Environment.SCENARIOS[attributeValue] then
+	if
+		typeof(attributeValue) == "string"
+		and (Environment.SCENARIOS :: { [string]: boolean })[attributeValue]
+	then
 		return attributeValue, nil
 	end
 	return Environment.DEFAULT_SCENARIO, `unknown scenario {tostring(attributeValue)}; using fresh`
