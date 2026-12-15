@@ -24,7 +24,11 @@ Newest first. One entry per working session or milestone step: what changed, evi
   automatically; interrupted-cinematic recovery stays open under D3; no new decision), OPENING-02
   (VS-02a §11 item 5 marks eight players and Grandpa visibility as answered). VS-02a stays an
   unapproved draft.
-- Next: GPT's targeted re-check of the corrections, then Stone's approval.
+- GPT's re-check: ENG01-01 to 03 and OPENING-02 closed; R-11's original pass stands. OPENING-01
+  still had four absolute "Continue never plays the cinematic" or "except the unfinished cinematic"
+  statements (`GAME_DESIGN.md` Title row; assessment C7, Rejoin bullet, VS-04c row). Each now says
+  a completed or skipped cinematic never replays and interrupted replay is open under D3.
+- Next: GPT verifies OPENING-01, then Stone's approval.
 
 ## 2026-12-14 · `opening-docs` merged into `main`
 
