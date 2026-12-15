@@ -62,7 +62,9 @@ dropped. Presentation hooks fire on the client only after the server confirms a 
 - Saves are one profile per player, written on a timer and at key moments, never once per action.
 - Customers and workers are lightweight server agents with client-drawn, pooled models.
 - Performance budgets (server and mobile client) and a stress test are defined before staff and
-  multi-station factories are built.
+  multi-station factories are built. *(MOB-01: a provisional mobile budget now exists from the start,
+  see "Mobile performance budget" below; the stress test before staff and multi-station factories
+  stays.)*
 
 ## Proposed for the starter tower (NOT approved; decide before VS-04)
 
@@ -92,34 +94,110 @@ unchanged.
 
 ## Server capacity (approved 2026-12-14)
 
-Target: **eight players per server**: eight owned plots, eight Grandpas, plus customers, employees
-and growing factories. The scale rules above apply unchanged; capacity is proven with measurements
+Target: **eight players per server**, in any mix of phones and PCs (decision 2026-12-15): eight
+owned plots, eight Grandpas, plus customers, employees and growing factories. The scale rules above apply unchanged; capacity is proven with measurements
 against a recorded baseline (server heartbeat and memory, client p50/p95 frame time on desktop and a
 real phone), never assumed. `Players.MaxPlayers` is an experience setting and changes only with
 Stone's announced yes (rule 11).
 
-## Performance schedule (decision 2026-12-14, ENG-01)
+## Platforms and devices (approved 2026-12-15)
 
-When each kind of measurement starts. It schedules the rules above; it adds no targets. A target
-appears only in a milestone's brief, is approved with that brief, and is checked against a recorded
-baseline. Results go in the milestone's report; this section lists where each baseline lives once
-it exists. A separate performance document is created only if the measurements outgrow this.
+From Stone's mobile-first requirements (`DECISIONS.md`, 2026-12-15); details and reasoning in
+`docs/briefs/MOB-01-mobile-first.md`.
+
+- **Mobile first.** Phone usability, touch and mobile performance come before desktop convenience;
+  every brief plans, builds and verifies on the phone first.
+- **One server for all devices.** Phone and PC players share the same servers (Roblox's default; no
+  separate matchmaking), eight per server in any mix.
+- **One progression.** Gameplay, economy and progression are identical on every platform, and an
+  account's progress carries between devices. The business save is one profile per account (the
+  save rules above); nothing in it depends on the device. Real cross-device persistence does not
+  exist until VS-04 (real saving), and nothing before VS-04 may claim it works.
+- **Input.** Touch, keyboard and mouse, and gamepad, through the Input Action System, with layouts
+  and prompts chosen from `UserInputService.PreferredInput`. No core interaction needs hover, a
+  keyboard shortcut or precise pointing.
+- **Style B is preserved.** Mobile constraints change how it is built, not what the player is
+  promised; a consequential player-visible reduction needs alternatives and Stone's approval
+  (engineering standard 1).
+- **Reference phone:** Stone's iPhone 15 Pro (high-end; never stands in for the minimum).
+  Minimum-class verification is pending, with no purchase commitment.
+
+## Mobile performance budget (Proposed: MOB-01 decision M4; provisional)
+
+**Targets**, not measurements: none of these numbers has been measured. Each is provisional until a
+representative baseline exists on the device it names, and any revision is a `DECISIONS.md` row. A
+target becomes an **acceptance criterion** only when an approved milestone brief names it; before a
+representative baseline exists, missing a target triggers a report and a decision, not an automatic
+failure. **Measurements** are recorded with device, scene, commit, method, date and sample length.
+
+| Measure | Minimum phone | PC |
+| --- | --- | --- |
+| Client frame time, heaviest trial scene with eight players' worth of content | p50 ≤ 25 ms, p95 ≤ 33 ms | p95 ≤ 16.7 ms |
+| Client memory (Performance Stats, total) | ≤ 900 MB peak; no out-of-memory crashes | Recorded |
+| 30-minute session | p95 at minute 30 within 20% of minute 1 | n/a |
+| Join to title screen | ≤ 10 s on Wi-Fi | Recorded |
+| Network received per player | ≤ 50 KB/s average | Same |
+| Server with eight players | Heartbeat ≥ 55 Hz sustained; memory not growing over 30 minutes | Same server |
+
+Minimum phone class (Proposed, M2): entry-level Android with 3 to 4 GB RAM (Galaxy A0x class) and
+iPhone XR / iPhone 11 class. Until a minimum-class device is available, the minimum column is
+unverified and every report says "not measured on a minimum-class device"; measurements on the
+iPhone 15 Pro are reported as reference-phone results.
+
+## Performance schedule (decision 2026-12-14, ENG-01; revised by MOB-01, decision 2026-12-15)
+
+When each kind of measurement starts. Provisional project-wide targets are in the mobile budget
+above (Proposed, M4); acceptance criteria appear only in a milestone's brief, are approved with
+that brief, and are checked against a recorded baseline. Results go in the milestone's report; this
+section lists where each baseline lives once it exists. A separate performance document is created
+only if the measurements outgrow this. *(MOB-01 replaces "Nothing measured" for UI-01 and "Before
+VS-12" as the first phone measurement, per requirement 7.)*
 
 | Milestone | First measured here | Baseline recorded in |
 | --- | --- | --- |
-| VS-01, UI-01 | Nothing measured: screens only, covered by the brief's scale note | n/a |
-| VS-02a | First client baseline: Roblox's default camera on the grey-box tower, then the custom camera's own cost per frame (p50 and p95 frame time), client memory in and out of the tower; server memory and part count of the grey box | VS-02a report (brief not yet approved) |
-| VS-02 | The dressed Style B scene: streaming, client memory, rendering, compared with the VS-02a grey box | VS-02 report |
-| VS-03 | First server baseline with eight plots and several players: server heartbeat, server memory, network traffic per player | VS-03 report |
-| VS-04 | Server cost of eight live Grandpas moving with navigation at once | VS-04 report (or its NPC sub-brief if the proposed split is approved) |
-| VS-07 onward | Server cost of the factory on the shared clock, per station, as stations are added | Each milestone's report |
-| Before staff and multi-station factories | Server and mobile budgets, and the stress test required above | Its own brief |
-| Before VS-12 | Real phone and tablet frame time across the whole trial | VS-12 report |
+| VS-01 | Nothing measured: screens only, covered by the brief's scale note | n/a |
+| UI-01 | First device check: the rebuilt screens on the reference phone (and a minimum-class device if available): touch-only completion, safe area, text and tap-target size, transition frame time, and the client memory floor of the near-empty place | UI-01 report |
+| VS-02a | First 3D client baseline on desktop **and the reference phone** (required): Roblox's default camera on the grey-box tower, then the custom camera's own cost per frame (p50 and p95 frame time), client memory in and out of the tower; server memory and part count of the grey box; streaming failure cases for camera and stairs (if streaming is approved, M8) | VS-02a report (brief not yet approved) |
+| VS-02 | The dressed Style B scene on the phone: streaming, client memory, rendering, compared with the VS-02a grey box; a 30-minute session; the art budget is set here (minimum-class device strongly recommended before it is fixed) | VS-02 report |
+| VS-03 | First server baseline with eight plots and several players: server heartbeat, server memory, network traffic per player; first phone and PC in one real DEV server; Studio network simulator with a mobile profile | VS-03 report |
+| VS-04 | Server cost of eight live Grandpas moving with navigation at once; the cinematic and eight Grandpas on the phone; cross-device persistence tests (R-50 to R-53) | VS-04 report (or its sub-briefs if the proposed split is approved) |
+| VS-07 onward | Server cost of the factory on the shared clock, per station, as stations are added, and its phone frame time | Each milestone's report |
+| Around VS-06 | One genuine eight-client mixed session, if test access is approved (M7) | That milestone's report |
+| Before staff and multi-station factories | Server and mobile budgets confirmed against baselines, and the stress test required above | Its own brief |
+| VS-12 | Every device across the whole trial | VS-12 report |
 
-Rules: measure on desktop and, wherever the brief says so, a real phone; the Studio emulator never
-stands in for phone frame time. A milestone that touches an already-measured area re-measures it
+Rules: measure on the phone always and on desktop where useful; the Studio emulator never stands in
+for phone frame time or memory. A milestone that touches an already-measured area re-measures it
 and compares with the baseline. If a measurement cannot be taken, the report says "not measured" and
-why.
+why. Each device session needs the current code in the DEV place on Roblox (a Studio save or
+publish to the DEV experience), announced first and done only with Stone's yes (rule 11).
+
+## Proposed for mobile and cross-platform (NOT approved; MOB-01)
+
+Full reasoning: `docs/briefs/MOB-01-mobile-first.md`. Nothing below is binding until Stone records a
+decision.
+
+- **Landscape only on phones (M3); dedicated console release deferred (M5).** Gamepad support on PC
+  stays.
+- **Instance streaming from VS-02a (M8).** All client code tolerates missing world objects: never an
+  unbounded wait on a world object, state read from server data, rebuilt when an object streams back
+  in. The player's own tower streams as one unit (atomic or persistent model streaming, chosen in
+  VS-02a with evidence). The server requests streaming around cinematic shots and the spawn point.
+  Failure cases: brief §6, rows R-54a to R-54d. A place setting, changed only with Stone's yes.
+- **Device settings separate from the business save.** Per-device preferences (camera
+  sensitivity, graphics) never live in the business profile, so switching devices or resetting a
+  business never mixes them up.
+- **Cross-device persistence tests in VS-04:** immediate device switch, session locking, failed load
+  across devices, stale save (R-50 to R-53).
+- **Four verification layers** (brief §7): Studio multi-client test; simulated-owner workload;
+  genuine eight-client sessions; performance probe. Simulated-owner results are workload results and
+  never stand in for networking, replication, persistence or concurrency.
+- **Future engineering work (M6), each in its own brief, nothing built by MOB-01:** simulated owners
+  (DEV-only, guarded like `DevSettings.Scenario`); a reusable DEV-only performance probe
+  (generalizing the VS-02a probe).
+- **Evaluate before VS-03** (experience settings, Stone's yes): the Character Controller Library
+  (already open in VS-02a §11) and Server Authority (client prediction, which keeps a phone
+  player's own movement responsive under mobile network lag).
 
 ## Proposed for the opening and the Grandpa NPC system (NOT approved; decide before VS-03/VS-04)
 

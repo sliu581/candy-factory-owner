@@ -2,6 +2,24 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · MOB-01 mobile first and cross-platform drafted (documentation only)
+
+- Stone's mobile-first decision (seven requirements, endorsed by GPT). Claude's assessment found 12
+  conflicts or gaps (phone testing only before VS-12, "tablet touch", no platform section, no
+  mobile budget, streaming undecided, touch not a checklist item). GPT approved a documentation-only
+  brief with ten conditions; Stone authorized the branch.
+- Branch `mob01-mobile-first` from tag `mob01-start` (`bea7263`). New brief
+  `docs/briefs/MOB-01-mobile-first.md`. Changed: `DECISIONS.md` (four rows), `GAME_DESIGN.md`
+  (v0.4 draft for GPT), `ARCHITECTURE.md` (platforms, provisional budget, revised performance
+  schedule, proposed streaming and test layers), `ROADMAP.md`, `REGRESSION_TESTS.md` (R-41 and
+  R-43 rescheduled; R-44 to R-56 added, all not run), `CLAUDE.md` (brief and review checklists,
+  report evidence line), VS-02a draft, `HANDOFF.md`, one dated correction in the VS-01 report.
+- Reference phone: Stone's iPhone 15 Pro. Low-end verification pending, no purchase commitment.
+- No code, Studio, experience settings, uploads, purchases or test access changes. Registry
+  unchanged (no code).
+- Next: GPT's independent review of the diff; Stone's answers to M2 to M8; merge; then the UI-01
+  implementation brief.
+
 ## 2026-12-15 · ENG-01 accepted and merged
 
 - Stone approved on GPT's recommendation (all findings closed). `eng01-workflow` merged into `main`
