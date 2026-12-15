@@ -9,7 +9,8 @@ from before VS-01 started, and section 8 keeps earlier versions of section 1.
 
 ## 1. Where things stand right now
 
-Last updated 2026-12-15, after ENG-01 was accepted and merged. **A new session runs
+Last updated 2026-12-15, on branch `mob01-mobile-first` (MOB-01 in review; until it is merged,
+`main` still shows the post-ENG-01 version of this section). **A new session runs
 the session-start checks in `CLAUDE.md` and confirms this state with Stone before doing anything.**
 Status words are the four defined in `CLAUDE.md`. Earlier versions of this section, kept for
 history only, are in section 8.
@@ -18,17 +19,19 @@ history only, are in section 8.
 | --- | --- | --- |
 | VS-00 setup and dry run | Implemented | Accepted, tag `vs00-accepted`. |
 | VS-01 loading and title | Implemented | Accepted, tag `vs01-accepted`, merged into `main`. Report and carry-forward list: `docs/reports/VS-01-implementation-report.md`. Not reopened by the opening cinematic. |
-| UI-01 interface foundation | Proposed (active milestone, planning only) | **The active game milestone.** No brief approved; nothing implemented, uploaded or changed in Studio. Art direction Style B is Approved. GPT's mockups and UI-01 notes are in GPT's own workspace. Open technical points: focus-ring hit area, scenery image size limit (untested; needs one announced test upload before final art), logo as an image, one scaled design canvas. No uploads authorized. Inherits the VS-01 carry-forward items listed in `ROADMAP.md`. |
+| UI-01 interface foundation | Proposed (active milestone, planning only) | **The active game milestone.** No brief approved; nothing implemented, uploaded or changed in Studio. Art direction Style B is Approved. Creative direction through Stage 07 is creatively accepted (Approved, not merged: `DECISIONS.md` 2026-12-15); engineering verification comes with the implementation brief. Later creative stages are recorded with the UI-01 implementation brief. The implementation brief follows MOB-01's merge and is phone-first. GPT's mockups and UI-01 notes are in GPT's own workspace. Open technical points: focus-ring hit area, scenery image size limit (untested; needs one announced test upload before final art), logo as an image, one scaled design canvas. No uploads authorized. Inherits the VS-01 carry-forward items listed in `ROADMAP.md`. |
 | ENG-01 workflow reinforcement | Implemented (documentation only) | Accepted by Stone 2026-12-15 on GPT's recommendation, tag `eng01-accepted`, merged into `main`. All review findings (ENG01-01 to 03, OPENING-01 and 02) closed. Its rules are now in `CLAUDE.md`, `MODULE_REGISTRY.md`, `REGRESSION_TESTS.md` and the performance schedule in `ARCHITECTURE.md`. A side task: it does not change the milestone order. |
+| MOB-01 mobile first and cross-platform | Proposed (in review, documentation only) | Branch `mob01-mobile-first`, tag `mob01-start`, brief `docs/briefs/MOB-01-mobile-first.md`. Stone's seven requirements, the iPhone 15 Pro as reference phone and the Stage 07 creative acceptance are recorded as `DECISIONS.md` rows on the branch (Approved, not merged). The provisional mobile budget, minimum phone classes (M2), simulated owners and probe direction (M6), test access timing (M7), streaming from VS-02a (M8) and console verification (M10) are recorded as rows (2026-12-15). Landscape only (M3), consoles in scope for release (M5) and the widened device mix are recorded as rows (Approved, not merged), from the UI-01 Stage 09 handoff. Waiting on GPT's independent review of `git diff mob01-start..mob01-mobile-first`, then Stone. |
 | `opening-docs` (tower decisions, VS-02a draft, opening and eight players) | Approved decision rows are on `main` | Merged into `main` 2026-12-14 by Claude on Stone's delegation (`6b1b7d2`; includes the former `tower-docs` and `vs02a-brief` branches). GPT has since reviewed it and accepted the direction; findings OPENING-01 and 02 are fixed on `eng01-workflow`. Proposals in `docs/proposals/` and the "proposed" sections of `ARCHITECTURE.md` stay Proposed. |
 | Starter candy tower | Approved (11 tower decisions in `DECISIONS.md`) | Free, identical two-storey Style B tower; dimensions provisional until VS-02a validates them. Plan and concept: `docs/design/`. The branch `tower-proposal` holds the first draft of the proposal only; it is superseded by `docs/proposals/STARTER-TOWER-revision.md` on `main` and can be deleted. |
 | VS-02a camera prototype | Proposed (draft brief, not approved) | `docs/briefs/VS-02a-camera-prototype.md`. Runs after UI-01 (tower decision 8). Open decisions in its §11. Needs Stone's approval, a checkpoint tag and Studio snapshot before any work. |
 | Opening cinematic and Grandpa NPC system | Approved design rows; implementation Proposed | Decisions in `DECISIONS.md`; reasoning, proposed VS-04 split and open decisions D1 to D15 in `docs/proposals/OPENING-GRANDPA-assessment.md`. Eight players per server is Approved. |
-| Waiting on | | Stone: decisions D1 to D15 (grouped by when needed in the assessment). GPT: the cinematic brief (choreography, dialogue, timings, animation, cameras); the UI-01 brief. Stone: the original visual reference images before UI-01 visual sign-off. |
+| Waiting on | | GPT: independent review of MOB-01; then the UI-01 implementation brief (after MOB-01's merge); the cinematic brief (choreography, dialogue, timings, animation, cameras). Stone: decisions D1 to D15 (grouped by when needed in the assessment); the original visual reference images before UI-01 visual sign-off. |
+| Devices | | Reference phone: Stone's iPhone 15 Pro. Minimum-class (low-end) device: pending, no purchase commitment. Physical controller: unknown (VS-02a §11 item 4). Xbox and PlayStation hardware: none available (M10). |
 | Studio state | | Edit mode. `ServerStorage.DevSettings` Scenario is `fresh`. Studio API access is OFF. |
 | Studio MCP | | Connected to Claude Code on Stone's PC; used for playtests, console output and screenshots. |
 | Lead designer access | | Codex reads the repository directly at `C:\Users\Admin\Documents\CandyFactoryOwner` (read-only, local refs only). It cannot drive Studio. |
-| Next action | | GPT's UI-01 brief, written against the new brief checklist in `CLAUDE.md`. |
+| Next action | | GPT reviews the MOB-01 diff; Claude fixes findings; Stone answers the open M items and approves the merge. Then GPT's UI-01 implementation brief, written against the brief checklist in `CLAUDE.md` (now phone-first). |
 
 Working rules worth repeating: Claude owns git; Stone merges to `main` (or delegates it explicitly, as
 for VS-01); anything that shows up in Studio or on Stone's Roblox account is announced first and
@@ -135,6 +138,11 @@ From the review of `GAME_DESIGN.md` (not blocking VS-01):
 
 Kept so nothing is lost. Branch statuses, "waiting on" items and questions below were current when
 written and are now answered or superseded; do not act on them.
+
+*Previous section 1, as last updated 2026-12-15 after ENG-01 was accepted and merged (only the
+rows MOB-01 changed):* UI-01: no brief approved; GPT's mockups and notes in its own workspace. Waiting
+on: Stone, decisions D1 to D15; GPT, the cinematic brief and the UI-01 brief; Stone, the original
+visual reference images. Next action: GPT's UI-01 brief, written against the new brief checklist.
 
 *Previous section 1, as last updated 2026-12-14 after the opening cinematic and Grandpa NPC design
 update and the `opening-docs` merge:*

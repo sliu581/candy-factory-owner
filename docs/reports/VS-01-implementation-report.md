@@ -157,7 +157,7 @@ playtest scripts that Claude or Stone runs.
 | Mobile safe-area handling (Roblox top-bar buttons) | UI-01 |
 | Visual reference images: get the originals from Stone (they are in private ChatGPT links) before visual sign-off | UI-01 |
 | First-frame world visibility: finish verifying | UI-01 or VS-02 |
-| Physical device testing (phone, tablet, controller) | Before VS-12 |
+| Physical device testing (phone, tablet, controller) | Before VS-12 *(correction added 2026-12-15 in MOB-01: superseded by the mobile-first decision; the reference phone is tested from UI-01 on, see `REGRESSION_TESTS.md` R-41)* |
 | A player never enters gameplay without a successfully initialized and saved profile: write first, confirm second, with a retry path | VS-04 |
 | Throttle server logs before any public test | Before any public test |
 | Design answers needed: "plot readiness", players per server, what visitors see | Before the VS-02 / VS-03 briefs |

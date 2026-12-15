@@ -5,6 +5,11 @@ designer's review and Stone's approval. Per decision 8 it runs **after UI-01**; 
 active milestone. Nothing is built, changed in Studio or uploaded until Stone approves this brief
 and the setup steps in §9 are done.
 
+*Updated 2026-12-15 by MOB-01 (mobile first): §1, §7, §8 and §11 now make touch the main pass
+input, require a measured session on the reference phone (Stone's iPhone 15 Pro), and propose
+instance streaming from this milestone (MOB-01 decision M8, approved 2026-12-15; the place setting
+changes only with Stone's announced yes once this brief is approved). Still a draft.*
+
 Owner of implementation: Claude, including the grey-box geometry (built by code, see §5). The lead
 designer reviews feel and readability from the evidence. Stone plays and decides.
 
@@ -26,8 +31,8 @@ the whole near-plane rectangle, not just the camera centre, must stay out of wal
 ## 1. Goal
 
 Prove, with measurements, that a **physically continuous two-floor tower at its planned size**
-(36-stud 12-sided shell, two 11-stud storeys, straight stair) can be walked comfortably on mouse
-and keyboard, gamepad and touch with a camera that Claude writes (Option C). Validate or correct
+(36-stud 12-sided shell, two 11-stud storeys, straight stair) can be walked comfortably on phone
+touch first, then mouse and keyboard and gamepad, with a camera that Claude writes (Option C). Validate or correct
 the plan's dimensions before VS-02 builds the real tower.
 
 This is a **disposable grey box**: no art, no new screens, no saving, no gameplay. The deliverable
@@ -140,24 +145,36 @@ view, the indoor settings for candidate B. Design proposes values; Claude applie
 
 ## 7. Testing on desktop and mobile
 
-- **Mouse and keyboard:** Studio playtest on Stone's PC.
-- **Gamepad:** Studio's controller emulator, plus a physical controller if Stone has one (open
-  question in §11).
+Touch is the main pass input (MOB-01). A criterion passes only if it passes on touch.
+
+- **Real phone (required):** sessions on the reference phone, Stone's iPhone 15 Pro, in the DEV
+  experience (private, owner only), covering every route and the touch measurements of §4. Getting
+  the build onto the phone needs a Studio save or publish to the DEV experience: announced first,
+  done only with Stone's yes (rule 11). The iPhone 15 Pro is high-end: its results are reported as
+  reference-phone results and never as the minimum class. A minimum-class device is used if one is
+  available (pending, no purchase commitment); otherwise the report says "not measured on a
+  minimum-class device".
 - **Touch, layout and controls:** Studio Device Simulator in **landscape** on three devices read
   from the simulator's current list: the newest iPhone, the newest iPad, and the lowest-resolution
   phone (currently a Samsung Galaxy A06 class device). The simulator checks layout and thumb reach;
-  it does not prove phone performance or real touch feel.
-- **Real phone:** at least one session on Stone's own phone in the DEV experience (private, owner
-  only). Required before any claim about phone feel or phone frame time. If it is not possible, the
-  report says "not measured on a device".
-- Portrait is not tested unless Stone wants portrait support.
+  it does not prove phone performance, memory or real touch feel.
+- **Mouse and keyboard:** Studio playtest on Stone's PC.
+- **Gamepad:** Studio's controller emulator, plus a physical controller if Stone has one (open
+  question in §11).
+- Landscape only, both rotations (decision 2026-12-15, MOB-01 M3); portrait is not tested.
 
 ## 8. Performance
 
 - **Baseline first:** candidate A on the grey box, recorded before any custom camera code runs.
-- **Frame time:** MicroProfiler data via LibMP, p50 and p95 frame time over each route, desktop
-  and, where possible, the real phone. Candidate C's own work per frame (marked with profiler
-  labels) target: **≤ 0.3 ms at p95 on desktop**, reported for the phone when measured.
+- **Frame time:** MicroProfiler data via LibMP, p50 and p95 frame time over each route, on the
+  reference phone (required) and desktop. Candidate C's own work per frame (marked with profiler
+  labels) target: **≤ 0.3 ms at p95 on desktop**; its phone share of the provisional mobile budget
+  (`ARCHITECTURE.md`) is proposed from the first reference-phone baseline and approved by Stone, not
+  assumed. Targets, measurements and acceptance criteria are reported separately (MOB-01 §4).
+- **Streaming (MOB-01 M8, approved 2026-12-15):** the grey box runs with instance streaming on; the tower
+  streams as one unit (atomic or persistent model streaming, compared with evidence); rows R-54a
+  (camera against walls not yet streamed in) and R-54b (stairs always present under the player)
+  are run. Turning streaming on is a place setting, announced first and done only with Stone's yes.
 - **Client memory:** total before and after entering the tower, recorded, no target yet.
 - **Network:** count of remote messages caused by the camera: must be 0.
 - **Server:** the grey box is static geometry; server memory and part count are recorded so VS-02's
@@ -208,7 +225,9 @@ HUD, deliveries, carrying logic, water, stations, saving, data stores, multiplay
    player can see the station, sink and way out at once; the lead designer proposes "each findable
    with one deliberate pan" (criterion 8). This brief uses the lead designer's version. Stone to
    confirm.
-4. **Gamepad and phone available for testing.** Does Stone have a controller and which phone?
+4. **Gamepad and phone available for testing.** Does Stone have a controller? *Phone answered
+   2026-12-15:* Stone's iPhone 15 Pro is the reference phone; minimum-class verification pending,
+   no purchase commitment.
 5. **Before VS-02 production (not blocking VS-02a):** plot readiness definition, ~~target players
    per server~~, visitor access to the tower interior, ~~whether visitors see another owner's
    Grandpa~~, and the trial world boundary.
@@ -221,6 +240,10 @@ HUD, deliveries, carrying logic, water, stations, saving, data stores, multiplay
    without Stone's approval.
 7. **What survives.** Carry candidate C's camera module into VS-03 after review, or rewrite it?
    Recommendation: carry it if it passes, since its tests and tuning table are the valuable part.
+8. **Instance streaming (MOB-01 M8).** Recommendation: on from this prototype, so the camera and
+   later client code are written to tolerate missing world objects from the start.
+9. **Performance probe (MOB-01 M6).** Whether this brief's per-frame probe is built as the reusable
+   DEV-only probe proposed in MOB-01 §9, or stays prototype-only.
 
 Fallback (Option B separate interior, or a fixed-angle indoor camera) is considered **only if C
 fails and only by Stone's decision** with design.
@@ -238,8 +261,9 @@ dimension changes proposed (if any); and the recommendation. Then STOP for appro
   client and only for their view, so it does not grow with the number of plots or players.
   Candidate C costs a few sphere and ray casts per frame (target ≤ 0.3 ms p95 on desktop, measured).
   Server memory and CPU: static geometry only; no scripts per tower. Network: none from the camera.
-  Save requests: none. Mobile frame time: measured on a real phone where possible; the emulator is
-  for layout only.
+  Save requests: none. Mobile frame time: measured on the reference phone (required, MOB-01); the
+  minimum class is reported as not measured unless a device is available; the emulator is for
+  layout only.
 - **Approach chosen:** a scripted camera with near-plane clearance checks, tuned per zone, input
   through the Input Action System; geometry built from one data table so dimensions can change
   without rework.

@@ -1,8 +1,15 @@
 # Candy Factory Owner
-## Master game design & engineering handoff · v0.3
+## Master game design & engineering handoff · v0.4 (draft)
 
-**Working title · Roblox · 14 December 2026 · Creative director review draft**
+**Working title · Roblox · 15 December 2026 · Creative director review draft**
 
+> **v0.4 draft (15 Dec 2026, mobile-first and cross-platform; MOB-01).** Applies Stone's
+> mobile-first requirements (see `DECISIONS.md`). Drafted by Claude for the lead designer, who owns
+> this document and reviews the wording before merge. Changed passages: new "Platforms" in §2, §4
+> (Style B on phones; taffy touch-first), §5 (input paragraph), §8 (VS-02a, VS-03, VS-04, VS-12
+> rows), §9 (multiplayer row). Everything else is unchanged. Budgets, devices and test layers are in
+> `ARCHITECTURE.md` and `docs/briefs/MOB-01-mobile-first.md`, not here.
+>
 > **v0.3 (14 Dec 2026, opening cinematic and Grandpa NPC system).** Applies the design update from
 > Stone and the lead designer: the New Game cinematic, the sleeping Grandpa on a park bench, one
 > live Grandpa NPC per player with cosmetics and a name tag, the premium store direction and eight
@@ -76,6 +83,26 @@ The three activities feed one another. Faster production fills trays faster than
 | Automation and optimization | A repetitive action genuinely disappears; the owner has a new decision to make. |
 | Risk and replayability | Failure follows a legible decision. A returning player can name what they would change. |
 | Social aspiration | Visiting another plot teaches a layout trick without allowing interference. |
+
+### Platforms (confirmed 15 Dec 2026)
+
+- **Mobile first.** The phone is the primary platform. Phone usability, touch interaction and
+  mobile performance come before desktop convenience. Tablets count as mobile; the phone is the
+  design target.
+- **One world for everyone.** Phone, tablet and PC players join and play together in the same
+  servers, eight per server in any mix of devices. Xbox and PlayStation are in scope for release
+  and join the same world where platform policies and player settings permit.
+- **One business, any device.** Gameplay, economy and progression are identical on every platform,
+  and a player's progress carries between their devices.
+- **Touch comfort is the bar.** Every core interaction is comfortable on a phone without hover,
+  keyboard shortcuts or precise pointing. Keyboard and mouse and gamepad stay fully supported;
+  shortcuts may exist on desktop as extras, never as the only way.
+- **Style B stays.** The premium look is preserved and built for phone limits from the start; a
+  consequential visible reduction needs alternatives and the director's approval.
+- **Landscape only** on phones and tablets, in both rotations, designed for two hands (confirmed
+  15 Dec 2026).
+- **TV and controller.** For the console release, every screen reads clearly on a TV from the sofa
+  and works with a controller alone, no cursor (confirmed 15 Dec 2026).
 
 **Design references, not templates.** From Schedule I, investigate the puzzle of limited specialists, output destinations and transport routes. From TCG Card Shop Simulator, take the appeal of rearranging a physical shop and finding value in interacting with the product itself. Do not reproduce their assets, layouts or content. An original reason to enjoy candy outside a sale remains open.
 
@@ -155,7 +182,7 @@ Behaviour the design must still settle (proposals, not decisions, are in `docs/p
 
 ### Visual references supplied by the director
 
-**Confirmed: art direction is Style B, a premium 3D candy world.** It governs the interface, the tower, the interiors and the surrounding world. First versions may be rougher; the design must leave room for quality to grow.
+**Confirmed: art direction is Style B, a premium 3D candy world.** It governs the interface, the tower, the interiors and the surrounding world. First versions may be rougher; the design must leave room for quality to grow. **Phones (v0.4):** Style B is judged on a phone first, including how it looks at the lower graphics quality Roblox picks automatically on weaker phones. Phone limits change how the look is built (streaming, lightweight distant scenery, shared materials and textures), not what the player is promised.
 
 - **Style B concept:** `docs/design/style-b-factory-concept.png`. It shows the business as it may look after expansion (chimneys, pipes, side towers, glass tanks). The **starter tower is its central piece**: raspberry dome with berries, peppermint emblem, teal entrance doors, striped awning, cream-and-red architecture. The starter tower must be immediately recognizable inside any later expansion. The surrounding meadow, trees, winding path and candy-lined planting set the tone for the trial's surroundings.
 - **Starter tower plan:** `docs/design/tower-plan-01.png`, with dimensions in `docs/design/TOWER-review-gpt.md`. A design study; Studio validation pending (VS-02a).
@@ -170,7 +197,7 @@ Behaviour the design must still settle (proposals, not decisions, are in `docs/p
 
 Frame the work surface close enough to see the texture. Show one action at a time. Anchor one end of a glossy ribbon on a hook. As the player pulls, the middle thins, the highlight stretches and the sound tightens. Guide it back to fold; the rope thickens and turns lighter. On the final fold, cut it into pieces that settle in the tray. Return to the same room with that tray ready to move.
 
-For mouse or touch, test dragging the free end. For controller, test holding to grip, moving the stick to pull and releasing to fold. Offer generous snap zones and a button alternative. In the guided batch, a short pull springs back gently with a cue. No lost quality. Test whether people enjoy the second pull before adding more steps. A progress bar alone cannot substitute for the candy changing shape.
+Design it for touch first (v0.4): one thumb drags the free end while the camera holds still, with targets sized for a phone screen; then mouse, which drags the same way. For controller, test holding to grip, moving the stick to pull and releasing to fold. Offer generous snap zones and a button alternative. In the guided batch, a short pull springs back gently with a cue. No lost quality. Test whether people enjoy the second pull before adding more steps. A progress bar alone cannot substitute for the candy changing shape.
 
 **What I need from Claude:** expose grip, stretch amount, fold accepted, correction, cut, tray ready and interaction exit separately. I can then tune camera, deformation, animation and sound without changing inventory logic. A cancelled view must not consume ingredients twice, duplicate a tray or leave the camera locked.
 
@@ -186,7 +213,7 @@ For mouse or touch, test dragging the free end. For controller, test holding to 
 | Build | Place, rotate, move and inspect. Preview valid space before committing. |
 | Avatar → Finances | See cash, receipts, recurring costs, next deadline and what will remain after it. |
 
-Use bold rounded lettering, clear outlines, illustrated icons and a readable focus state. Design for mouse/keyboard, gamepad and tablet touch individually. No hover-only facts. Test a long player name, large balance, smallest target layout, controller back action and switching input during a prompt. Closing a panel returns control to its origin. During close-ups remove unrelated HUD clutter.
+Use bold rounded lettering, clear outlines, illustrated icons and a readable focus state. Design for phone touch first, then mouse and keyboard and gamepad, each individually *(v0.4: replaces "tablet touch")*. On a phone the movement stick, jump button, camera drag and hotbar share two thumbs: lay out the HUD for thumb reach and keep the hotbar reachable without covering the controls. No hover-only facts, no action that needs a keyboard shortcut, no target that needs precise pointing. Test a long player name, large balance, the smallest phone layout in landscape, controller back action and switching input during a prompt. Closing a panel returns control to its origin. During close-ups remove unrelated HUD clutter.
 
 **Confirmed:** levels and XP unlock recipes and ingredients, not gacha. Level 1 begins with taffy. Level 2 reveals caramel and new ingredients quickly. Each unlock names what changed and offers a path to inspect it. A recipe unlock gives permission, not necessarily free stock. “Grandpa’s Apprentice” is an example starter title; title intervals and level cap are open.
 
@@ -261,10 +288,10 @@ These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, r
 |---|---|---|
 | VS-01 | Loading and title | First-time, returning and failed-load previews are distinct. One deliberate selection causes one transition. Back and retry work. No fake functional buttons. Stop at a safe handoff. |
 | UI-01 | Interface foundation (active) | Shared typography, spacing, colour tokens, panels, buttons and focus states, icons and transitions; the VS-01 title rebuilt from them. Every later screen uses these components only. Carries the VS-01 items listed in `ROADMAP.md`. Future dialogue, world name tags and cinematic transitions must fit this system (`ROADMAP.md`). |
-| VS-02a | Camera prototype (grey box, disposable) | On the real tower dimensions, a continuous two-floor interior with a walkable staircase is comfortable on mouse and keyboard, gamepad and touch. No new screens, no saving. Pass criteria in its brief. Runs after UI-01. |
+| VS-02a | Camera prototype (grey box, disposable) | On the real tower dimensions, a continuous two-floor interior with a walkable staircase is comfortable on phone touch first, then mouse and keyboard and gamepad, with a measured session on a real phone (v0.4). No new screens, no saving. Pass criteria in its brief. Runs after UI-01. |
 | VS-02 | The starter tower and its surroundings | Exterior, ground-floor shop, staircase, upper workshop, detailed frontage and a representative surrounding Style B environment, at first-pass quality. Leaves room for what the opening needs (park benches, a navigable bench-to-plot route, cinematic sightlines); the exact environmental scope is proposed in `ROADMAP.md` and needs Stone's approval. From arrival, a new tester can identify the shop entrance and front window. Trace delivery → stairs → station and sink → stairs → shelf without obstruction. Starts only after VS-02a is approved. |
-| VS-03 | Spawn, camera and minimal HUD | Owners arrive at different plots; the architecture targets eight players per server and is tested with more than two. Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs, outdoors and inside the tower. Integrates the VS-02a camera. |
-| VS-04 | Cinematic, wake Grandpa, follow him and choose | No gameplay without a saved profile. New Game plays the cinematic and hands over to ordinary control; the player finds, wakes and follows their own Grandpa with no automated control. Test accept, decline then reconsider, confirmed skip and returning save. One player’s cinematic, Grandpa and dialogue never affect another. Stop at the first objective. Proposed split into smaller briefs: `ROADMAP.md`. |
+| VS-03 | Spawn, camera and minimal HUD | Owners arrive at different plots; the architecture targets eight players per server in any mix of supported devices and is tested with more than two, including a phone and a PC in the same real server (v0.4). Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs, outdoors and inside the tower. Integrates the VS-02a camera. |
+| VS-04 | Cinematic, wake Grandpa, follow him and choose | No gameplay without a saved profile. New Game plays the cinematic and hands over to ordinary control; the player finds, wakes and follows their own Grandpa with no automated control. Test accept, decline then reconsider, confirmed skip and returning save, and that progress follows the player between devices (v0.4). One player’s cinematic, Grandpa and dialogue never affect another. Stop at the first objective. Proposed split into smaller briefs: `ROADMAP.md`. |
 | VS-05 | Ingredients only | Adjust quantity three ways; reject invalid or unaffordable orders. Double input cannot cause an accidental duplicate purchase. |
 | VS-06 | Delivery, carrying and water | An order arrives at the correct plot; a visitor cannot collect it. Full storage never loses goods. Water costs time, not cash. |
 | VS-07 | One complete taffy process | Guided play always reaches 100%. Repeat without guidance. Interrupt and return without another charge or duplicate output. |
@@ -272,7 +299,7 @@ These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, r
 | VS-09 | First customer | Closed and empty cases produce no sale. One valid purchase consumes stock and pays once. |
 | VS-10 | XP and level 2 | A few batches reveal caramel once. Locked ingredient art stays hidden until earned. Rejoining does not repeat rewards. |
 | VS-11 | One meaningful upgrade | Player predicts its effect, buys it and notices the missing chore on the next batch. |
-| VS-12 | Blind playtest and regression | A new player reaches a sale, starts another batch and identifies a reason to continue without the team explaining it. |
+| VS-12 | Blind playtest and regression | A new player reaches a sale, starts another batch and identifies a reason to continue without the team explaining it, on a phone as well as a PC (v0.4). |
 
 **Outside this trial:** full town, complete recipe catalogue, advanced employees, large-scale building, final bankruptcy rules, paid features and leaderboards. A worker or a second playable recipe is a later test, not a prerequisite for the first verdict.
 
@@ -296,7 +323,7 @@ Watch a newcomer play without coaching. Record what they did, the point of hesit
 | Stock and sales | A trace of one order through delivery, batch, shelf and sale | Missing items, duplicate payouts and whether changes are visible |
 | Construction and staff | Placement rejection reasons, route and blockage inspection, adjustable capacities | Whether players can fix bottlenecks without a guide |
 | Economy and saves | Isolated scenarios for deadlines, recovery, reconnects and repeated actions | Fairness, lost progress and recovery without a soft lock |
-| Multiplayer and scale | Tests up to the eight-player target (eight plots, eight Grandpas), unauthorized visitor checks and measured cost of extra customers, employees or machines | Whether the town stays responsive while shops grow |
+| Multiplayer and scale | Tests up to the eight-player target (eight plots, eight Grandpas) with phones and PCs mixed, unauthorized visitor checks and measured cost of extra customers, employees or machines, on a real phone (v0.4) | Whether the town stays responsive on a phone while shops grow |
 
 Keep money, ownership, stock and reward decisions authoritative and separate from visual effects. Show us how to tune values without rewriting logic. Build only what the current milestone consumes. Never claim a simulated preview proves persistence, actual hardware behavior or multiplayer correctness.
 

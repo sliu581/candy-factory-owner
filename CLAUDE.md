@@ -120,11 +120,16 @@ answers items 1, 2, 4 and 7 only.
 3. **Duplication and dependencies.** Anything that would duplicate an existing system, and any
    dependency conflict or loop it could create.
 4. **Regression risk.** What could break, and which `REGRESSION_TESTS.md` rows are rerun.
-5. **Server and client.** What the server decides and what the client only shows or requests.
-6. **Scale note** at the target of eight players per server: server memory and CPU, network
-   traffic, save requests, mobile frame time; the approach chosen, alternatives rejected, sources;
-   which measurements this milestone takes (`ARCHITECTURE.md`, performance schedule). Never a number
-   that was not measured.
+5. **Server, client and input.** What the server decides and what the client only shows or
+   requests. How every interaction works by touch alone (no hover, keyboard shortcut or precise
+   pointing), then on keyboard and mouse and on gamepad, including controller only with no cursor
+   and TV readability (decisions 2026-12-15: mobile first; consoles in scope for release).
+6. **Scale note** at the target of eight players per server, in any mix of supported devices: server
+   memory and CPU, network traffic, save requests, phone frame time and memory against the
+   provisional mobile budget (`ARCHITECTURE.md`); the approach chosen, alternatives rejected,
+   sources; which measurements this milestone takes and on which devices (`ARCHITECTURE.md`,
+   performance schedule). Targets, measurements and acceptance criteria are kept apart. Never a
+   number that was not measured.
 7. **Verification.** How each acceptance criterion is checked (automated, Studio, manual, device),
    and which new rows go into `REGRESSION_TESTS.md`.
 
@@ -132,7 +137,8 @@ answers items 1, 2, 4 and 7 only.
 
 Claude maintains and tests the implementation. The lead designer verifies it independently and
 returns findings as a list with file, line, and blocking or non-blocking. Stone gives final
-approval. Besides design and correctness, every independent review checks (decision 2026-12-14):
+approval. Besides design and correctness, every independent review checks (decisions 2026-12-14
+and 2026-12-15):
 
 1. **Registry accuracy.** `MODULE_REGISTRY.md` matches the diff.
 2. **Reuse.** Nothing rebuilds a system that already exists.
@@ -140,7 +146,12 @@ approval. Besides design and correctness, every independent review checks (decis
    client; shared modules stay free of server-only services.
 4. **Regression coverage.** The rows the brief named were run; new behaviour has new rows.
 5. **Performance.** The scale note is answered, and measurements are given where the performance
-   schedule calls for them.
+   schedule calls for them, with the device named (reference-phone results never stand in for the
+   minimum class).
+6. **Mobile and cross-platform** (decision 2026-12-15). Every interaction works by touch alone; the
+   phone layout was checked; nothing depends on the device in saved state; Style B was not reduced
+   without Stone's approval. Creative acceptance and engineering verification are reported
+   separately.
 
 ## Required report after every approved change
 
@@ -149,7 +160,7 @@ Milestone and checkpoint before changes:
 What changed, where, and who owns the next edit:
 How the director can reproduce it from a clean start:
 What design can adjust without touching business logic:
-Evidence: screenshots or clip, input used, observed vs expected:
+Evidence: screenshots or clip, device and input used, observed vs expected:
 Tests passed / failed / not run (by REGRESSION_TESTS.md row); known limitations:
 Module registry: updated, or why no change was needed:
 Scale note:
