@@ -130,7 +130,7 @@ From Stone's mobile-first requirements (`DECISIONS.md`, 2026-12-15); details and
 - **Reference phone:** Stone's iPhone 15 Pro (high-end; never stands in for the minimum).
   Minimum-class verification is pending, with no purchase commitment.
 
-## Mobile performance budget (Proposed: MOB-01 decision M4; provisional)
+## Mobile performance budget (decision 2026-12-15, MOB-01 M4; provisional targets)
 
 **Targets**, not measurements: none of these numbers has been measured. Each is provisional until a
 representative baseline exists on the device it names, and any revision is a `DECISIONS.md` row. A
@@ -150,15 +150,16 @@ failure. **Measurements** are recorded with device, scene, commit, method, date 
 Consoles: no target set. Console targets are proposed from a console baseline when console
 verification starts (M10), never copied from the PC column.
 
-Minimum phone class (Proposed, M2): entry-level Android with 3 to 4 GB RAM (Galaxy A0x class) and
+Minimum phone class (decision 2026-12-15, M2): entry-level Android with 3 to 4 GB RAM (Galaxy A0x class) and
 iPhone XR / iPhone 11 class. Until a minimum-class device is available, the minimum column is
 unverified and every report says "not measured on a minimum-class device"; measurements on the
-iPhone 15 Pro are reported as reference-phone results.
+iPhone 15 Pro are reported as reference-phone results. Minimum-class verification is planned before
+the VS-02 art budget is fixed; obtaining a device needs Stone's separate approval.
 
 ## Performance schedule (decision 2026-12-14, ENG-01; revised by MOB-01, decision 2026-12-15)
 
 When each kind of measurement starts. Provisional project-wide targets are in the mobile budget
-above (Proposed, M4); acceptance criteria appear only in a milestone's brief, are approved with
+above (M4); acceptance criteria appear only in a milestone's brief, are approved with
 that brief, and are checked against a recorded baseline. Results go in the milestone's report; this
 section lists where each baseline lives once it exists. A separate performance document is created
 only if the measurements outgrow this. *(MOB-01 replaces "Nothing measured" for UI-01 and "Before
@@ -173,7 +174,7 @@ VS-12" as the first phone measurement, per requirement 7.)*
 | VS-03 | First server baseline with eight plots and several players: server heartbeat, server memory, network traffic per player; first phone and PC in one real DEV server; Studio network simulator with a mobile profile | VS-03 report |
 | VS-04 | Server cost of eight live Grandpas moving with navigation at once; the cinematic and eight Grandpas on the phone; cross-device persistence tests (R-50 to R-53) | VS-04 report (or its sub-briefs if the proposed split is approved) |
 | VS-07 onward | Server cost of the factory on the shared clock, per station, as stations are added, and its phone frame time | Each milestone's report |
-| Around VS-06 | One genuine eight-client mixed session, if test access is approved (M7) | That milestone's report |
+| Around VS-06 | One genuine eight-client mixed session, if test access is approved (M7, decided before VS-03) | That milestone's report |
 | Before staff and multi-station factories | Server and mobile budgets confirmed against baselines, and the stress test required above | Its own brief |
 | VS-12 | Every device across the whole trial | VS-12 report |
 | Before console release | Console hardware: TV readability, controller-only play, frame time and memory, mixed play (M10) | Its own brief |
@@ -184,27 +185,32 @@ and compares with the baseline. If a measurement cannot be taken, the report say
 why. Each device session needs the current code in the DEV place on Roblox (a Studio save or
 publish to the DEV experience), announced first and done only with Stone's yes (rule 11).
 
-## Proposed for mobile and cross-platform (NOT approved; MOB-01)
+## Mobile and cross-platform (decisions 2026-12-15, MOB-01)
 
-Full reasoning: `docs/briefs/MOB-01-mobile-first.md`. Nothing below is binding until Stone records a
-decision.
+Full reasoning: `docs/briefs/MOB-01-mobile-first.md`. None of these authorizes a Studio action,
+place or experience setting, test access change or purchase; each still needs its brief and Stone's
+announced yes.
 
 - **Instance streaming from VS-02a (M8).** All client code tolerates missing world objects: never an
   unbounded wait on a world object, state read from server data, rebuilt when an object streams back
   in. The player's own tower streams as one unit (atomic or persistent model streaming, chosen in
   VS-02a with evidence). The server requests streaming around cinematic shots and the spawn point.
   Failure cases: brief §6, rows R-54a to R-54d. A place setting, changed only with Stone's yes.
-- **Device settings separate from the business save.** Per-device preferences (camera
-  sensitivity, graphics) never live in the business profile, so switching devices or resetting a
-  business never mixes them up.
 - **Cross-device persistence tests in VS-04:** immediate device switch, session locking, failed load
   across devices, stale save (R-50 to R-53).
 - **Four verification layers** (brief §7): Studio multi-client test; simulated-owner workload;
   genuine eight-client sessions; performance probe. Simulated-owner results are workload results and
   never stand in for networking, replication, persistence or concurrency.
-- **Future engineering work (M6), each in its own brief, nothing built by MOB-01:** simulated owners
+- **Future engineering work (M6: direction approved, not the build), each in its own brief:** simulated owners
   (DEV-only, guarded like `DevSettings.Scenario`); a reusable DEV-only performance probe
   (generalizing the VS-02a probe).
+- **Test access for genuine multi-client sessions (M7):** decided before VS-03.
+
+## Proposed for mobile and cross-platform (NOT approved)
+
+- **Device settings separate from the business save.** Per-device preferences (camera
+  sensitivity, graphics) never live in the business profile, so switching devices or resetting a
+  business never mixes them up.
 - **Evaluate before VS-03** (experience settings, Stone's yes): the Character Controller Library
   (already open in VS-02a §11) and Server Authority (client prediction, which keeps a phone
   player's own movement responsive under mobile network lag).

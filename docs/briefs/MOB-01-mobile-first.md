@@ -103,7 +103,7 @@ architecture), not per device. The work is in four places: touch-first controls 
 phone performance budget, real low-end-phone testing from the start, and a way to verify eight
 players without eight people every time (§7).
 
-### 5.2 Provisional mobile budget (targets, Proposed: decision M4)
+### 5.2 Provisional mobile budget (targets; decision M4)
 
 All of these are **targets**, not measurements. None has been measured. The first representative
 baseline (UI-01 for the screens, VS-02a for 3D, VS-02 for the Style B scene, VS-03 for the server)
@@ -124,7 +124,7 @@ column.
 | Network received per player | ≤ 50 KB/s average over a session | Same |
 | Server, eight players | Heartbeat ≥ 55 Hz sustained; server memory not growing over 30 minutes | Same server |
 
-### 5.3 Devices, inputs and orientation (M2 Proposed; M3 and M5 answered 2026-12-15)
+### 5.3 Devices, inputs and orientation (decisions M2, M3, M5)
 
 - **Minimum supported phone (provisional):** an entry-level Android phone with 3 to 4 GB RAM,
   Galaxy A0x class (the lowest-resolution phone class in Studio's Device Simulator list), and an
@@ -168,7 +168,7 @@ reference phone (required), including at a lowered graphics quality, and on a mi
 at its automatic quality once one is available; until then the report says the minimum-class look
 is not verified.
 
-## 6. Instance streaming (Proposed: decision M8)
+## 6. Instance streaming (decision M8)
 
 **Recommendation:** turn on instance streaming from VS-02a, so all client code is written to
 tolerate missing world parts from the first 3D milestone. Roblox's own guidance names streaming as
@@ -203,7 +203,7 @@ navigation and ownership checks are unaffected.
 Simulated-owner results are always reported as workload results and never as eight-player
 networking, replication, persistence or concurrency results.
 
-### 7.2 Testing schedule (Proposed)
+### 7.2 Testing schedule (approved with this brief)
 
 | Milestone | Device work |
 | --- | --- |
@@ -246,20 +246,20 @@ writes, one server per profile, ProfileStore evaluated before VS-04).
 | ID | Decision | Recommendation |
 | --- | --- | --- |
 | M1 | ~~Confirm the seven requirements~~ *Answered 2026-12-15:* Stone's requirements, endorsed by the lead designer (§2) | Done |
-| M2 | Minimum supported phone classes (§5.3), and by which milestone minimum-class verification starts. *Partly answered 2026-12-15:* reference phone is Stone's iPhone 15 Pro; low-end verification pending, no purchase commitment | Approve the classes; start minimum-class verification before the VS-02 art budget is fixed |
+| M2 | ~~Minimum supported phone classes (§5.3), and by which milestone minimum-class verification starts~~ *Answered 2026-12-15:* classes approved; verification planned before the VS-02 art budget is fixed; reference phone required; minimum class unverified until a device is available; obtaining one needs separate approval | Done |
 | M3 | ~~Landscape only on phones~~ *Answered 2026-12-15:* yes, phones and tablets, both rotations, two-handed, title action within the left thumb's reach | Done |
-| M4 | The provisional budget (§5.2), and the amended rule that project-wide provisional targets live in `ARCHITECTURE.md` while acceptance criteria stay in briefs | Approve as provisional |
+| M4 | ~~The provisional budget (§5.2), and the amended rule that project-wide provisional targets live in `ARCHITECTURE.md` while acceptance criteria stay in briefs~~ *Answered 2026-12-15:* approved as provisional targets | Done |
 | M5 | ~~Dedicated console release: deferred, or in scope~~ *Answered 2026-12-15:* Xbox and PlayStation in scope for release, with TV readability, controller-only operation and mixed-platform play where permitted; enabling consoles is not authorized now | Done |
-| M6 | Simulated owners and the probe as future engineering work, each in a later brief (§9) | Approve the direction, not the build |
-| M7 | Test access for genuine multi-client sessions (testers' accounts, or second accounts Stone owns): an experience setting, announced first when needed | Decide before VS-03 |
-| M8 | Instance streaming on from VS-02a (§6) | Yes |
+| M6 | ~~Simulated owners and the probe as future engineering work, each in a later brief (§9)~~ *Answered 2026-12-15:* direction approved, not the build | Done |
+| M7 | Test access for genuine multi-client sessions (testers' accounts, or second accounts Stone owns): an experience setting, announced first when needed. *Answered 2026-12-15:* decided before VS-03; nothing changes now | Deferred to before VS-03 |
+| M8 | ~~Instance streaming on from VS-02a (§6)~~ *Answered 2026-12-15:* yes; the place setting changes inside VS-02a with Stone's announced yes | Done |
 | M9 | ~~UI-01 implementation brief follows the merge of MOB-01~~ *Decided 2026-12-15* (`DECISIONS.md`, MOB-01 start row; the lead designer's condition 8): it follows MOB-01's merge | Done |
-| M10 | *New 2026-12-15 (from M5):* when console and TV verification starts, and on which hardware (none is available) | Simulate controller-only and TV layout in Studio from UI-01 (R-57); decide hardware before console availability is enabled |
+| M10 | ~~When console and TV verification starts, and on which hardware (none is available)~~ *Answered 2026-12-15:* simulated in Studio from UI-01 (R-57); hardware decided before console availability is enabled | Done |
 
-Until answered, the documents mark each of these as Proposed with its M number. Answers become
-`DECISIONS.md` rows on this branch before merge.
+All answered 2026-12-15 and recorded as `DECISIONS.md` rows (M7 by deciding when it is decided).
+None of them authorizes a Studio action, setting change, test access change or purchase.
 
-## 9. Proposed future engineering work (not implemented by MOB-01)
+## 9. Future engineering work (direction approved, M6; not built by MOB-01)
 
 - **Simulated owners** (layer B): DEV-only, guarded like `DevSettings.Scenario` (DEV experience
   only, off by default), never reachable in another experience. Suggested timing: with or right

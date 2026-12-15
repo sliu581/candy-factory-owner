@@ -7,7 +7,8 @@ and the setup steps in §9 are done.
 
 *Updated 2026-12-15 by MOB-01 (mobile first): §1, §7, §8 and §11 now make touch the main pass
 input, require a measured session on the reference phone (Stone's iPhone 15 Pro), and propose
-instance streaming from this milestone (MOB-01 decision M8). Still a draft.*
+instance streaming from this milestone (MOB-01 decision M8, approved 2026-12-15; the place setting
+changes only with Stone's announced yes once this brief is approved). Still a draft.*
 
 Owner of implementation: Claude, including the grey-box geometry (built by code, see §5). The lead
 designer reviews feel and readability from the evidence. Stone plays and decides.
@@ -170,7 +171,7 @@ Touch is the main pass input (MOB-01). A criterion passes only if it passes on t
   labels) target: **≤ 0.3 ms at p95 on desktop**; its phone share of the provisional mobile budget
   (`ARCHITECTURE.md`) is proposed from the first reference-phone baseline and approved by Stone, not
   assumed. Targets, measurements and acceptance criteria are reported separately (MOB-01 §4).
-- **Streaming (if approved, MOB-01 M8):** the grey box runs with instance streaming on; the tower
+- **Streaming (MOB-01 M8, approved 2026-12-15):** the grey box runs with instance streaming on; the tower
   streams as one unit (atomic or persistent model streaming, compared with evidence); rows R-54a
   (camera against walls not yet streamed in) and R-54b (stairs always present under the player)
   are run. Turning streaming on is a place setting, announced first and done only with Stone's yes.
