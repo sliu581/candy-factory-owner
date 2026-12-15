@@ -182,8 +182,12 @@ VS-12" as the first phone measurement, per requirement 7.)*
 Rules: measure on the phone always and on desktop where useful; the Studio emulator never stands in
 for phone frame time or memory. A milestone that touches an already-measured area re-measures it
 and compares with the baseline. If a measurement cannot be taken, the report says "not measured" and
-why. Each device session needs the current code in the DEV place on Roblox (a Studio save or
-publish to the DEV experience), announced first and done only with Stone's yes (rule 11).
+why. Each device session needs the current code **published** to the existing DEV experience
+(File > Publish, never Publish As; a save alone does not reach devices, and running servers keep
+their old version), announced first and done only with Stone's yes (rule 11). The UI-01 brief
+(§6.6.1) gives the procedure: ids checked before publishing, a build label verified on the device,
+and recovery if a session is interrupted. *(Corrected on `ui01-brief`, 2026-12-15: it previously
+said "a Studio save or publish".)*
 
 ## Mobile and cross-platform (decisions 2026-12-15, MOB-01)
 

@@ -2,6 +2,70 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · UI-01 brief approved
+
+- Stone approved the UI-01 brief (revision 4, `026edba`) and all seven §15.1 decisions as GPT
+  recommended; recorded as two `DECISIONS.md` rows. D11: UI-01b before VS-04.
+- `ui01-brief` merged into `main` locally by Claude (not pushed). Next: announce the implementation
+  checkpoint (tag `ui01-start`, place snapshot) and wait for Stone's yes.
+
+## 2026-12-15 · UI-01 brief revision 4, design approval (documentation only)
+
+- GPT's final targeted review of `f5fb975`: design approval granted; publishing blocker resolved.
+  GPT recommends all seven §15.1 decisions to Stone.
+- Two non-blocking housekeeping corrections made in §6.6.1 (no further GPT review needed): recovery
+  when local review flags were set but nothing was published, with clean defaults restored after
+  every session; independent verification of a restored baseline that predates `BuildLabel`.
+- No code, Studio, uploads, publishing or settings. Next: Stone's §15.1 decisions and approval.
+
+## 2026-12-15 · UI-01 brief revision 3 after GPT's re-check (documentation only)
+
+- GPT re-checked `09a6e71`: compact layout, reduced motion, lifecycle, memory and reference D
+  pass. One blocking correction: a Studio save does not reach the phone; Roblox separates saved
+  and published versions.
+- Brief §6.6.1 rewritten: two publishes to the existing private DEV experience (File > Publish
+  only, never Publish As), each with Stone's separate yes; GameId/PlaceId and window checks before
+  each; a `BuildLabel` shown on the phone; baseline published version recorded; restored state
+  verified; recovery for interruption (off publish first, or Version History restore, which needs
+  a publish too). New R-82. `ARCHITECTURE.md` performance-schedule sentence corrected likewise.
+- Sources: Roblox Creator Hub pages on version history, collaboration and updating games (read
+  2026-12-15).
+- No code, Studio, uploads, publishing or settings. Next: GPT's final targeted check.
+
+## 2026-12-15 · UI-01 brief revision 2 after GPT's review (documentation only)
+
+- GPT reviewed `124dacf`: conditional design approval, three blocking corrections and two
+  non-blocking improvements, all made in the brief (revision note in its header):
+  1. Hardware verification: a device review path (DEV experience only, owner only, flag off by
+     default, each session announced; corrected in revision 3 to publishes, not saves);
+     the gallery guard is a pure `Environment` function with Lune tests (R-80).
+  2. Safe areas measured, not assumed; a compact layout tier keeps every target and text minimum
+     (spacing, then logo size to a floor, then panel body scrolling); R-81.
+  3. Reduced motion: static loading fill, static dots, stationary press feedback; player-facing
+     support reported only if the engine setting is readable, otherwise simulation only (R-74).
+  Non-blocking: R-77 adds same-session lifecycle cycles; texture-memory estimate separated from
+  the measured total client memory.
+- GPT's recommendations noted against each §15.1 decision; Stone keeps final approval.
+- Reference D located in GPT's Library (1,944,717 bytes). Stone showed a chat copy; its six states
+  are described in brief §3.1 (pressed is a deeper face shade; disabled changes the trim too).
+  The chat copy is not committed; the original is still required.
+- No code, Studio, uploads or settings. Next: GPT re-checks the corrections; Stone's decisions.
+
+## 2026-12-15 · UI-01 implementation brief drafted (documentation only)
+
+- Branch `ui01-brief`, tag `ui01-brief-start` (`906e5e7`). New `docs/briefs/UI-01-interface-foundation.md`:
+  Stage 09 handoff consolidated with the lead designer's specification and MOB-01; technical section
+  (reuse, modules, dependencies, regression risk, server and client, scale note, verification),
+  proposed rows R-60 to R-79, gates (font, assets), open decisions.
+- Stages 01 to 08 creative acceptance recorded (`DECISIONS.md`, Approved, not merged).
+- Stone supplied reference originals: A, B, C and E copied to `docs/design/ui01/`; D (New Game
+  state sheet) missing. C1 edge check: body alpha 252 to 253, about 126,000 faint speckle pixels;
+  cleanup proposed, awaiting Stone; no pixel changed.
+- Roblox docs researched (cited in the brief); not documented and to be verified in implementation:
+  UI image size limit, `Activated` cancel on drag-off, `SelectedObject` refusal cause,
+  `LandscapeSensor` rotations, TV-safe margins.
+- No code, Studio, uploads or settings. Next: GPT's independent review of the brief.
+
 ## 2026-12-15 · MOB-01 accepted and merged
 
 - GPT re-reviewed `23bb0fd`: findings 1 to 3 closed; GPT recommended acceptance. Stone approved
