@@ -2,6 +2,21 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · MOB-01 accepted and merged
+
+- GPT re-reviewed `23bb0fd`: findings 1 to 3 closed; GPT recommended acceptance. Stone approved
+  GPT's recommendations for M2, M4, M6, M7, M8 and M10; recorded as `DECISIONS.md` rows that keep
+  separate authorization for Studio actions, settings, test access and purchases (`a12ae8a`).
+- R-48 clarified (Stone): a visitor may walk alongside another player's Grandpa but never control,
+  wake or redirect him or advance his owner's tutorial.
+- `mob01-mobile-first` merged into `main` by Claude on Stone's explicit approval; tag
+  `mob01-accepted`. `GAME_DESIGN.md` v0.4 accepted with it.
+- Checks (R-01 to R-04): `lune run tests/run` 54 passed; StyLua clean; Selene 0.33.0 (std
+  roblox) 0 errors, 0 warnings; `rojo build` builds. No code changed; registry unchanged.
+- No Studio action, setting, upload, publishing or purchase.
+- Next: Claude's consolidated UI-01 implementation brief from GPT's Stage 09 handoff, for GPT's
+  review and Stone's approval. No implementation until then.
+
 ## 2026-12-15 · MOB-01 reconciled with the UI-01 Stage 09 handoff (documentation only)
 
 - Stone's answers relayed in the lead designer's Stage 09 handoff: M3 yes (landscape only on

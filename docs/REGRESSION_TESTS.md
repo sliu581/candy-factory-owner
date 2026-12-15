@@ -47,10 +47,10 @@ conditions (`CLAUDE.md`, engineering standard 4).
 
 | ID | Check | How | Expected | Origin | Last result |
 | --- | --- | --- | --- | --- | --- |
-| R-01 | Unit tests | `lune run tests/run` | All pass (54 at ENG-01) | VS-01 brief §7.1 | ENG-01, 2026-12-14: 54 passed, 0 failed |
-| R-02 | Format | `stylua --check src tests` | No changes needed | VS-00 | ENG-01, 2026-12-14: clean |
-| R-03 | Lint | `selene src tests` | 0 errors, 0 warnings | VS-00 | ENG-01, 2026-12-14: clean |
-| R-04 | Project builds | `rojo build -o <file outside the repo>` | Builds | VS-00 | ENG-01, 2026-12-14: builds |
+| R-01 | Unit tests | `lune run tests/run` | All pass (54 at ENG-01) | VS-01 brief §7.1 | MOB-01, 2026-12-15: 54 passed, 0 failed |
+| R-02 | Format | `stylua --check src tests` | No changes needed | VS-00 | MOB-01, 2026-12-15: clean |
+| R-03 | Lint | `selene src tests` | 0 errors, 0 warnings | VS-00 | MOB-01, 2026-12-15: clean (Selene 0.33.0, std roblox) |
+| R-04 | Project builds | `rojo build -o <file outside the repo>` | Builds | VS-00 | MOB-01, 2026-12-15: builds |
 
 What R-01 covers today, by spec file:
 

@@ -1,6 +1,7 @@
 # MOB-01 brief · Mobile-first development and cross-platform multiplayer
 
-Status: **Proposed. Draft for the lead designer's independent review, then Stone's approval.**
+Status: **Accepted 2026-12-15** (tag `mob01-accepted`), on the lead designer's recommendation after
+review; merged into `main`.
 Documentation only: no code, no Studio, no experience settings, no uploads, no purchases, no test
 access changes. Written by Claude (lead programmer) on 2026-12-15 from Stone's mobile-first
 decision and the lead designer's ten conditions (§3). Checkpoint: Git tag `mob01-start` only

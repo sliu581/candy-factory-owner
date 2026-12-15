@@ -1,9 +1,9 @@
 # Candy Factory Owner
-## Master game design & engineering handoff · v0.4 (draft)
+## Master game design & engineering handoff · v0.4
 
 **Working title · Roblox · 15 December 2026 · Creative director review draft**
 
-> **v0.4 draft (15 Dec 2026, mobile-first and cross-platform; MOB-01).** Applies Stone's
+> **v0.4 (15 Dec 2026, mobile-first and cross-platform; MOB-01; reviewed and accepted with MOB-01).** Applies Stone's
 > mobile-first requirements (see `DECISIONS.md`). Drafted by Claude for the lead designer, who owns
 > this document and reviews the wording before merge. Changed passages: new "Platforms" in §2, §4
 > (Style B on phones; taffy touch-first), §5 (input paragraph), §8 (VS-02a, VS-03, VS-04, VS-12
