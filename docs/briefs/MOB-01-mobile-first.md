@@ -163,8 +163,10 @@ streaming, SLIM stand-ins for distant scenery, built-in materials where they mat
 textures, pooled effects), not **what the player is promised**. If a budget cannot be met without a
 consequential player-visible reduction, Claude stops, investigates alternatives, writes up the
 player-visible trade-offs and asks Stone (engineering standard 1). Roblox lowers graphics quality
-automatically on weaker devices; reviewing Style B on the minimum phone at its automatic quality
-level is part of creative acceptance from VS-02 on.
+automatically on weaker devices. From VS-02 on, creative acceptance reviews Style B on the
+reference phone (required), including at a lowered graphics quality, and on a minimum-class device
+at its automatic quality once one is available; until then the report says the minimum-class look
+is not verified.
 
 ## 6. Instance streaming (Proposed: decision M8)
 
@@ -179,7 +181,7 @@ Failure cases each brief must handle and test (rows R-54a to R-54d in `REGRESSIO
 | Area | Failure | Required handling (proposed) |
 | --- | --- | --- |
 | **Camera** (VS-02a, VS-03) | Clearance casts find no wall because the wall is not streamed in yet, so the camera passes through where a wall will appear | The player's own tower streams as one unit that stays loaded while they are near or inside it (atomic or persistent model streaming, chosen in VS-02a with evidence); the camera treats a missing tower model as "hold the last safe pose" |
-| **Staircase** (VS-02a, VS-02) | Stair treads or guards streamed out under a player, or not yet in when they arrive | Stairs are part of the tower unit; a player can never be on a floor whose collision is not present; tested on the minimum phone with low memory |
+| **Staircase** (VS-02a, VS-02) | Stair treads or guards streamed out under a player, or not yet in when they arrive | Stairs are part of the tower unit; a player can never be on a floor whose collision is not present; tested on the reference phone (required) and on a minimum-class device when available, otherwise reported as not verified on the minimum class |
 | **Cinematic** (VS-04) | The character does not exist yet, so nothing streams around it; an aerial shot plays before its scenery arrives | The server requests streaming around each shot before it plays; each shot has a timeout and a fallback (hold, skip to the next shot, or end the cinematic cleanly); distant village scenery uses lightweight stand-ins (SLIM beta, if available) |
 | **Missing instance** (all client code) | A script waits forever for, or indexes, an object that is streamed out: another player's Grandpa, a station prompt, a shelf, the Grandpa arrow target | Client code never assumes a world object exists; it reads positions and state from server data, shows nothing (or a safe fallback) while the object is absent, and rebuilds when it streams back in. No unbounded waits on world objects |
 | **Join and spawn** (VS-03, VS-04) | The spawn area is not streamed in when the character appears | The server requests streaming around the spawn point before spawning the character (it already spawns the character itself) |
@@ -207,13 +209,18 @@ networking, replication, persistence or concurrency results.
 | --- | --- |
 | **UI-01** | First device check: rebuilt title, loading and components on the reference phone (iPhone 15 Pro), and on a minimum-class device if one is available (otherwise reported as not measured). Touch-only completion, safe area (Roblox top-bar buttons), minimum text and tap-target size, transition frame time, an empty-place client memory floor. R-40 (no world flash on join) closed with a slow-motion recording if possible. Both landscape rotations; controller-only completion and TV-size layout in Studio (simulation, not console hardware; R-57) |
 | **VS-02a** | Phone baseline required; touch is the main pass input; streaming failure cases for camera and staircase |
-| **VS-02** | Dressed Style B scene on the minimum phone; the art budget (textures, parts, lights, effects) is set here; 30-minute session; creative review at the automatic quality level |
+| **VS-02** | Dressed Style B scene on the reference phone (required) and on a minimum-class device if available (strongly recommended before the art budget is fixed; otherwise reported as not verified); the art budget (textures, parts, lights, effects) is set here; 30-minute session; creative review at the automatic quality level |
 | **VS-03** | First mixed real-server session (PC and phone in one DEV server, layer C with two clients); Studio network simulator with a mobile profile; layer A with eight clients |
-| **VS-04** | Real saves arrive: device switching, session locking, failed-load protection and stale-save tests (§7.3); eight Grandpas and the cinematic's aerial shots on the minimum phone |
-| **VS-07 onward** | Every new station re-measured on the minimum phone |
+| **VS-04** | Real saves arrive: device switching, session locking, failed-load protection and stale-save tests (§7.3); eight Grandpas and the cinematic's aerial shots on the reference phone (required) and on a minimum-class device if available, otherwise reported as not verified |
+| **VS-07 onward** | Every new station re-measured on the reference phone (required) and on a minimum-class device when available |
 | **Mid-trial (around VS-06)** | One genuine eight-client mixed session (layer C), if test access is approved (M7) |
 | **VS-12** | Every regression row on every device |
 | **Before console release** | Console hardware: TV readability, controller-only play, frame time and memory, mixed play with phones and PCs (M10) |
+
+Device policy for every row above: the reference phone is required; a minimum-class device is used
+only when one is available (pending, no purchase commitment, M2), and until then every report states
+"not verified on a minimum-class device". No row is blocked by the missing device, and no
+reference-phone result is reported as a minimum-class result.
 
 Each device session needs the current code in the DEV place on Roblox, which means a Studio save
 or publish to the DEV experience: announced first and done only with Stone's yes (rule 11).
@@ -246,7 +253,7 @@ writes, one server per profile, ProfileStore evaluated before VS-04).
 | M6 | Simulated owners and the probe as future engineering work, each in a later brief (§9) | Approve the direction, not the build |
 | M7 | Test access for genuine multi-client sessions (testers' accounts, or second accounts Stone owns): an experience setting, announced first when needed | Decide before VS-03 |
 | M8 | Instance streaming on from VS-02a (§6) | Yes |
-| M9 | UI-01 implementation brief follows the merge of MOB-01 | Yes (the lead designer's condition 8) |
+| M9 | ~~UI-01 implementation brief follows the merge of MOB-01~~ *Decided 2026-12-15* (`DECISIONS.md`, MOB-01 start row; the lead designer's condition 8): it follows MOB-01's merge | Done |
 | M10 | *New 2026-12-15 (from M5):* when console and TV verification starts, and on which hardware (none is available) | Simulate controller-only and TV layout in Studio from UI-01 (R-57); decide hardware before console availability is enabled |
 
 Until answered, the documents mark each of these as Proposed with its M number. Answers become
