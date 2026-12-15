@@ -1,9 +1,10 @@
 # UI-01 brief · Interface foundation and opening presentation
 
-Status: **Proposed. Consolidated implementation brief for the lead designer's independent review,
-then Stone's approval.** Nothing in it is implemented. It authorizes no code, Studio action, asset
-upload, place or experience setting, publishing or purchase until Stone approves it, and even then
-every Studio-visible step is announced first and waits for Stone's yes (`CLAUDE.md` rule 11).
+Status: **Approved by Stone on 2026-12-15** (revision 4, `026edba`), with all seven §15.1
+decisions as recommended (`DECISIONS.md`). Nothing in it is implemented yet. Approval authorizes
+the implementation work it describes; every Studio-visible step (checkpoint snapshot, Rojo sync,
+uploads, publishes, server restarts) is still announced first and waits for Stone's yes each time
+(`CLAUDE.md` rule 11).
 
 Written by Claude (lead programmer) on 2026-12-15. Design part: the lead designer's UI-01 Stage 09
 handoff (15 December 2026), which supersedes earlier UI mockups and provisional notes, plus the

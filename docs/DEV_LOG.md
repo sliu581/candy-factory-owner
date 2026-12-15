@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · UI-01 brief approved
+
+- Stone approved the UI-01 brief (revision 4, `026edba`) and all seven §15.1 decisions as GPT
+  recommended; recorded as two `DECISIONS.md` rows. D11: UI-01b before VS-04.
+- `ui01-brief` merged into `main` locally by Claude (not pushed). Next: announce the implementation
+  checkpoint (tag `ui01-start`, place snapshot) and wait for Stone's yes.
+
 ## 2026-12-15 · UI-01 brief revision 4, design approval (documentation only)
 
 - GPT's final targeted review of `f5fb975`: design approval granted; publishing blocker resolved.
