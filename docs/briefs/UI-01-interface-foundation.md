@@ -13,6 +13,16 @@ lead designer's consolidated UI-01 specification (§§1 to 23) where it does not
 Brief branch: `ui01-brief` (documentation only), checkpoint tag `ui01-brief-start` on `main` at
 `906e5e7`. The implementation gets its own branch and full checkpoint after approval (§14).
 
+**Revision 2 (2026-12-15), after the lead designer's review of `124dacf`** (conditional design
+approval). Blocking corrections: (1) hardware font and component verification through an
+explicitly authorized device review path that players can never reach (§5.1, §6.6, §6.6.1, §12,
+R-80); (2) safe areas measured, not assumed, with a compact layout tier that keeps every target and
+text minimum (§7, R-81); (3) reduced motion uses a static loading fill and stationary press
+feedback with no pulsing, and player-facing support is kept apart from development simulation
+(§6.5, §15.3, R-74). Non-blocking: R-77 adds same-session lifecycle cycles; texture memory
+estimate separated from measured total client memory (§4.1, §11). Reference D's states read from a
+chat copy (§3, §3.1); the original file is still to be supplied.
+
 ## 0. Inputs and their status
 
 | Input | Status |
@@ -98,12 +108,14 @@ Sources, in this order, plus `docs/design/style-b-factory-concept.png` (Factory-
 | A | `A-C1-logo.webp` | `image.webp` | 1254 × 1254, WebP with alpha |
 | B | `B-grand-entrance-composite.png` | `efbe037e-…png` | 1671 × 941 (about 16:9) |
 | C | `C-button-style-guide.png` | `downloa2d.png` | 1024 × 1536 |
-| D | **missing** | — | — |
+| D | **not yet in the repository** | `Vintage New Game Button State Sheet.png` (1,944,717 bytes, located in the lead designer's Library) | Chat copy seen: 1024 × 1536 |
 | E | `E-icon-medallions.png` | `download.png` (`download (1).png` is a byte-identical copy) | 1448 × 1086 |
 
-**D, the New Game button state sheet, was not in the folder** and is still required before visual
-sign-off. All five remain required for sign-off; the production sources in §4 are required before
-the asset steps of implementation. Stage 07 temporary graphics are not runtime assets.
+**D, the New Game button state sheet:** the lead designer located the original in the Library
+(1,944,717 bytes). Stone showed a recompressed chat copy (WebP, about 124 KB), which is used below
+for reading the states only. The original file is still required in `docs/design/ui01/` before
+visual sign-off; the chat copy is not committed in its place. All five remain required for
+sign-off; the production sources in §4 are required before the asset steps of implementation. Stage 07 temporary graphics are not runtime assets.
 
 ### 3.1 What the supplied references show (inspected 2026-12-15)
 
@@ -117,9 +129,12 @@ the asset steps of implementation. Stage 07 temporary graphics are not runtime a
   - **Speckling in the transparent area.** About 126,000 pixels away from the silhouette carry alpha
     1 to 63 (106,000 of them alpha 1); about 19,500 of these are coloured. Faint grey marks were
     visible around the logo over white. This matches the speckling Stage 09 asked about.
-  - Possible cleanup, for Stone to approve or refuse: set alpha ≤ 5 to zero outside the silhouette
-    and alpha ≥ 248 to fully opaque inside it, leaving colour, shape and the edge band untouched.
-    Nothing is changed without that approval.
+  - Possible cleanup, for Stone to approve or refuse (the lead designer recommends it as an
+    original-preserving candidate): a **separate candidate file** that sets alpha ≤ 5 to zero
+    outside the silhouette and alpha ≥ 248 to fully opaque inside it, leaving colour, shape and the
+    edge band untouched. `A-C1-logo.webp` is never modified; the candidate is shown to Stone over
+    light and dark grounds beside the original, and only an accepted candidate becomes the runtime
+    source. Nothing is produced without that approval.
 - **B, Grand Entrance:** a composite with the logo, loading bar and caption baked in (its caption
   reads "Getting your shop ready…" with an ellipsis, not the approved full stop). It cannot be used
   at runtime. It is 1671 × 941: smaller than the reference phone's landscape screen (2556 × 1179
@@ -128,6 +143,14 @@ the asset steps of implementation. Stage 07 temporary graphics are not runtime a
 - **C, button style guide:** confirms the shared sign silhouette (scalloped, shaped ends), variant
   colours and a heavy, high-contrast transitional serif for labels. The labels are baked; the
   runtime buttons need the frames without labels (§4).
+- **D, New Game state sheet (read from the chat copy; recheck against the original):** six states
+  of the primary button, matching §6.1's list. *Default:* vanilla face, gold trim, deep teal serif
+  label. *Hover:* slightly brighter face with a soft highlight. *Pressed:* a **deeper, warmer face
+  shade** that reads as sunken, label unchanged: the press is carried by shade and shadow, not only
+  by movement (§6.1, §6.5). *Focused:* a teal outline following the sign silhouette, separated from
+  the gold trim by an ivory gap. *Disabled:* grey face, **silver-grey trim** and grey label (the
+  trim changes too, not only the face). *Waiting:* default face and trim, the label replaced by
+  three teal dots. The labels are baked, so D is a reference sheet only.
 - **E, icon medallions:** confirms all twelve icons and also shows the panel language (stepped
   corners, gold edging, peppermint crest over the top edge). Icons and labels are baked on a shared
   background; runtime medallions need each icon and the frame separately, with transparency.
@@ -167,7 +190,7 @@ experience's ownership. No upload is authorized by this brief.
 | C1 logo | Original C1 at full resolution with clean alpha (supplied 1254 × 1254 file has the issues in §3.1) | One `ImageLabel` | Uniform scale only (`ScaleType.Fit`), never stretched | Edge check over light and dark grounds before production acceptance, including the coloured speckling near the silhouette Stage 09 flags. Any cleanup is proposed to Stone first and preserves the original |
 | Grand Entrance scenery | Clean scenery without baked UI or logo, wider and taller than 16:9 so tablets (4:3) gain vertical scenery and ultrawide (21:9, 32:9) gains horizontal scenery without stretching | Full-bleed `ImageLabel`(s), cover-fit around a focal point on the entrance | Uniform scale, cropped, never stretched | If only the composite exists, a clean plate must be produced by the art source, not by Claude. See §4.1 for size and tiling |
 | Softened scenery (failed state) | Generated from the clean scenery as a small, blurred copy (Claude can produce it with an image tool once the original exists, as a derivative, shown to Stone first) | Second `ImageLabel`, cross-faded | Same as scenery | Roblox cannot blur 2D UI at runtime (`BlurEffect` blurs the 3D view only), so softness must be in the image. A small (about 256 px) copy upscales into a soft image cheaply |
-| Button faces, trims, shadows (5 variants) | Separable control art with no labels: face, trim and shadow layers per variant, or one neutral face with variant trims | `ImageLabel` layers with 9-slice (`ScaleType.Slice`, `SliceCenter`) so labels of any length stretch only the centre | 9-slice | Shaped sign ends stay in the unscaled corners. Pressed is the same art shifted 2 units with reduced shadow; disabled is a muted tint; hover is a slight brightness lift. Live `TextLabel` on top |
+| Button faces, trims, shadows (5 variants) | Separable control art with no labels: face, trim and shadow layers per variant, or one neutral face with variant trims | `ImageLabel` layers with 9-slice (`ScaleType.Slice`, `SliceCenter`) so labels of any length stretch only the centre | 9-slice | Shaped sign ends stay in the unscaled corners. Pressed is a deeper face shade with reduced shadow (D), plus a 2-unit shift outside reduced motion; disabled is a grey face with silver-grey trim (D); hover is a slight brightness lift. Live `TextLabel` on top |
 | Focus outline | Ring art following the sign silhouette: teal stroke, ivory gap | `SelectionImageObject`, 9-slice | 9-slice | Independent of the invisible hit padding (§8.4) |
 | Panel body, crest, divider | Separable panel art: stepped-corner body, gold edge, peppermint crest, diamond divider | 9-slice body, crest and divider as fixed images | 9-slice body | Heading and body are live text |
 | Loading track | Track with gold edge, raspberry fill | Code (`UICorner`, `UIStroke`, `UIGradient`) first; image only if code cannot match the reference's dimensional gold | Stretch along X | No percentage. The fill moves by tween |
@@ -187,12 +210,17 @@ textures, same memory). This is tested at the first asset step.
   test upload of a large scenery image before final art, then measure what the client actually
   displays. If UI images are capped below the scenery's needs, the scenery is split into tiles
   (for example two or three side by side).
-- **Memory (estimate, not measured).** Uncompressed RGBA is 4 bytes per pixel: a 2048 × 1024 image
-  is 8 MiB, a 1024 × 1024 image 4 MiB. Estimated opening set: scenery 8 to 16 MiB, logo 2 to 4 MiB,
-  control sheet 4 MiB, softened scenery under 0.5 MiB; medallion sheet 4 MiB only when the gallery
-  is open. Roughly 15 to 25 MiB of texture memory at most, against the provisional 900 MB minimum-
-  phone total. The real figure is measured (R-46, empty-place memory floor) and replaces this
-  estimate.
+- **Memory: two different quantities, kept apart.**
+  - *Estimated texture memory of UI-01's images* (an estimate, never measured as such).
+    Uncompressed RGBA is 4 bytes per pixel: a 2048 × 1024 image is 8 MiB, a 1024 × 1024 image
+    4 MiB. Opening set: scenery 8 to 16 MiB, logo 2 to 4 MiB, control sheet 4 MiB, softened scenery
+    under 0.5 MiB; medallion sheet 4 MiB only while the gallery is open. Roughly 15 to 25 MiB at
+    most. Roblox may hold images compressed or at reduced quality, so the real share can differ.
+  - *Total client memory* (measured): everything the client uses (engine, scripts, Roblox's own
+    interface, textures), read from Performance Stats on the reference phone as the empty-place
+    memory floor with the opening shown (R-46). This, not the texture estimate, is what the
+    provisional 900 MB minimum-phone **total** target (`ARCHITECTURE.md`) refers to. The texture
+    estimate is never compared with that target or reported as a measurement.
 - **Loading.** The cover never waits for images: a flat sky-and-cream ground covers the first frame,
   and images fade in as they arrive (`ContentProvider:PreloadAsync`, which yields;
   <https://create.roblox.com/docs/reference/engine/classes/ContentProvider>). If an image fails to
@@ -232,10 +260,17 @@ Roblox does not allow importing fonts; built-in families and Creator Store fonts
 | Primary buttons and headings (serif) | **Merriweather**, Bold or heavier, built for screen reading at small sizes | Garamond (more vintage, thinner at 22 units on a phone); Bodoni (hairlines break up on low-density screens); Fondamento (calligraphic, poor legibility); Grenze Gotisch (blackletter, rejected); Creator Store serifs, reviewed at the gate with their licence terms |
 | Body, captions, utility labels (sans) | **Builder Sans** (Medium, Bold), Roblox's own family, also used in Roblox's text-size examples | Source Sans Pro, Gotham/Montserrat, Nunito |
 
-**Font gate.** The first implementation step renders these candidates in the development gallery
-(§6.6) at the proposed minimum sizes on the smallest supported viewport and on the reference phone,
-over the scenery and on the panel, with long labels. The screenshots go to the lead designer and
-Stone, who pick the exact families before any component is styled further. The match to the
+**Font gate (the visual checkpoint for fonts).** An early implementation step renders these
+candidates in the development gallery (§6.6) at the proposed minimum sizes, over the scenery and on
+the panel, with long labels, in two separately labelled passes:
+
+1. **Simulation:** Studio and the Device Simulator at the smallest measured safe area (§7),
+   captured by Claude.
+2. **Hardware:** the reference phone, through the gallery's device review path (§6.6.1), which runs
+   only after Stone's announced yes. Stone photographs or screen-records the phone.
+
+The captures go to the lead designer and Stone, who pick the exact families before any component is
+styled further. A Studio or simulator capture never stands in for the phone. The match to the
 reference lettering is a visual judgement, not something Claude claims.
 
 ## 6. Components
@@ -250,8 +285,9 @@ All components are built in code (rule 8), from the configuration in §5, with l
   area may extend beyond the sign to reach the minimum size, but never overlaps another button's
   hit area; the 8-unit gap is measured between hit areas. Measured bounds are recorded by a test
   (R-62).
-- **Press.** Immediate feedback on touch down or mouse down: a 90 ms inset (shift down 2 units,
-  shadow reduced). Activation happens on release inside. Dragging off cancels: the inset releases
+- **Press.** Immediate feedback on touch down or mouse down: a 90 ms inset (deeper face shade as
+  in reference D, shadow reduced, shift down 2 units; under reduced motion the shift is omitted and
+  the feedback is stationary, §6.5). Activation happens on release inside. Dragging off cancels: the inset releases
   and nothing activates. Hit areas never move during a press.
 - **Implementation of press.** Visual state follows `GuiObject.GuiState` (Idle, Hover, Press,
   NonInteractable; <https://create.roblox.com/docs/reference/engine/enums/GuiState>), so touch,
@@ -296,18 +332,67 @@ No medallion does anything in UI-01 outside the gallery.
 A small motion helper runs every tween, tracks it per object, cancels a conflicting tween before
 starting a new one, and stops all of a screen's tweens when it is hidden. Under reduced motion
 (`GuiService.ReducedMotionEnabled`, <https://create.roblox.com/docs/reference/engine/classes/GuiService>)
-travel and repeated effects are removed: panels and screens fade only, the loading fill is replaced
-by a gently pulsing or static fill (to be agreed in the gallery), waiting dots are static, and the
-press inset stays (clear feedback). A valid server action is never delayed to finish an animation.
+travel and repeated effects are removed: panels and screens fade only; the loading fill is a
+**static** fill with no pulsing or other repetition, while the caption "Getting your shop ready."
+says that work is under way; waiting dots are static; and press feedback is **stationary**: the
+deeper face shade and reduced shadow of the pressed state (reference D) with no 2-unit shift. A valid
+server action is never delayed to finish an animation.
+
+**Player-facing support versus development simulation.** The two are recorded separately:
+
+- **Player-facing:** reduced motion is supported for players in UI-01 only if the engine exposes a
+  player's reduced-motion preference that a client script can read. `GuiService.ReducedMotionEnabled`
+  is listed as hidden in Roblox's reference, so this is confirmed early in implementation (stage
+  2). If it is readable, the interface follows it and the report says so, with evidence. If it is
+  not, UI-01 ships **no** player-facing reduced-motion support, the report says so plainly, and a
+  player option waits for a settings screen (a later brief and Stone's decision).
+- **Development simulation:** the reduced path is always testable through a Studio-only
+  development switch (`DevFlags.SimulateReducedMotion`, default false, honoured only when
+  `RunService:IsStudio()` is true; read without waiting, since the interface modules run from
+  ReplicatedFirst, and applied when it appears). Results from the switch are reported as simulation and never as
+  proof that players can turn the mode on.
 
 ### 6.6 Development gallery
 
 A development-only screen showing every button variant in every state, long labels, panels, all
-twelve medallions at use size, the loading track, font candidates and the focus ring. It is built
-only when `RunService:IsStudio()` is true **and** a development flag is set (proposed: a
-`ShowGallery` attribute, default false, on a Rojo-created `ReplicatedStorage.DevFlags`
-configuration). Outside Studio the code never builds it, so normal players can never see it. It
-opens over the opening without changing the opening's state.
+twelve medallions at use size, the loading track, font candidates and the focus ring. It opens over
+the opening without changing the opening's state, sends no request and writes nothing. It has a
+touch-sized close button, so it can be used by touch alone.
+
+It is built in exactly two cases, both off by default. In every other case the gallery code returns
+before creating anything, so a player can never see it.
+
+| Path | Built only when **all** of these hold | Used for |
+| --- | --- | --- |
+| Studio | `RunService:IsStudio()`; `DevFlags.ShowGallery` is true | Daily development, simulation captures |
+| Device review (§6.6.1) | `game.GameId` is the DEV experience id (the constant `Environment` already holds for the data-store guard); `DevFlags.DeviceReview` is true; the local player is the DEV experience's owner (`game.CreatorType` is User and the player's `UserId` equals `game.CreatorId`) | Hardware checks on the reference phone: font gate, component states, R-61 |
+
+Both flags are attributes, default false, on a Rojo-created `ReplicatedStorage.DevFlags`
+configuration. The permission test is one pure function in `Environment` (proposed name
+`devGalleryPermitted`), unit-tested with Lune for every combination (R-80). A later production
+experience has a different id, so the gallery is never built there whatever the flags say. The DEV
+experience is private, and the owner check limits even that to Stone's account. This is a display
+guard, not a security boundary: the gallery has no server effect, so a modified client that forced
+it open would gain nothing.
+
+#### 6.6.1 Device review path (hardware verification)
+
+The phone runs what is saved in the DEV experience on Roblox, not the Rojo-synced Studio session
+(`ARCHITECTURE.md`, performance schedule). So a phone session needs a Studio save to the DEV
+experience, which is Studio-visible and needs Stone's yes (rule 11). The procedure:
+
+1. Claude announces the session: which commit, that `DeviceReview` will be true, the Studio save
+   to the DEV experience, and what Stone will see on the phone. Stone says yes or no.
+2. `DeviceReview = true` is set on a short-lived commit on the implementation branch, synced and
+   saved to the DEV experience.
+3. Stone joins the DEV experience on the reference phone; the gallery opens over the opening.
+   Stone captures what the lead designer asked for.
+4. Immediately after, `DeviceReview = false` is committed and saved to the DEV experience (a
+   second announced save). Claude confirms in Studio that the saved place has the flag false.
+5. The report records both saves, the commits, the device and what was captured.
+
+A commit with either flag true is never merged into `main`; an automated check reads
+`default.project.json` and fails if either default is true (R-80).
 
 ## 7. Layout, safe areas and scaling
 
@@ -320,11 +405,34 @@ opens over the opening without changing the opening's state.
   (<https://create.roblox.com/docs/reference/engine/enums/ScreenOrientation>). The docs do not
   describe the values; both rotations are verified on the reference phone (R-67).
 - **One logical canvas.** Components are laid out in logical units and a `UIScale` maps them to the
-  screen. Proposed baseline **640 × 360 landscape** usable area. Scale = the smaller of (safe width
-  / 640, safe height / 360), with limits:
-  - **Minimum scale 1.0 on phones:** components are never shrunk below their logical size. On the
-    smallest supported phone (proposed: about 667 × 375 points, iPhone SE class, plus the smallest
-    Android in the Device Simulator) the safe area still holds the 640 × 360 canvas.
+  screen. Proposed baseline **640 × 360 landscape** usable area (the safe area, after insets). Scale
+  = the smaller of (safe width / 640, safe height / 360), clamped to the limits below:
+  - **Minimum scale 1.0 on every device:** components are never shrunk below their logical size,
+    and touch targets and text never go below their minimums (§5, §7 text sizes), whatever the
+    screen.
+  - **The safe area is measured, never assumed.** A small phone's screen (for example about
+    667 × 375 points, iPhone SE class) loses height to Roblox's top-bar inset and width to cutouts,
+    so its safe area may well be **smaller than 640 × 360**. Stage 2 records the actual safe-area
+    dimensions (the safe layer's `AbsoluteSize` and the insets from `GuiService:GetInsetArea`) for
+    every Device Simulator profile in the test matrix, in both rotations, as simulation; the
+    device review path (§6.6.1) records them on the reference phone as hardware (the gallery shows a
+    readout of viewport, safe area, scale and layout tier). The recorded values become `LayoutMath`
+    test cases (R-81).
+  - **Two layout tiers, chosen from the measured safe area in logical units.** *Regular* when the
+    safe area is at least 640 × 360; *compact* when either dimension is smaller. Compact changes the
+    layout, never the target or text sizes:
+    - Opening: the action keeps its full hit area and label size and stays within reach of the left
+      thumb; the logo is the flexible element and scales down uniformly to fit the remaining
+      height, to a proposed floor of 96 units tall; gaps fall to the 8-unit minimum and outer
+      margins to a proposed 8 units inside the safe area.
+    - Panel: width is the smaller of its regular width and the safe width minus margins; heading and
+      body wrap. If it still does not fit the height, only the body scrolls (touch drag, gamepad and
+      keyboard scrolling); the heading and the action stay visible at full size.
+    - Order of give: spacing, then logo size down to its floor, then body scrolling. The action is
+      never hidden, overlapped, moved outside the safe area or shrunk.
+  - **Minimum supported safe area.** `LayoutMath` computes the smallest safe area in which the
+    compact tier still fits with the logo at its floor, from `Theme`'s numbers. The report states it
+    and lists any measured device below it as a finding for Stone, never silently squeezed.
   - **Physical size argument (to verify on hardware):** Roblox UI units on phones are device points,
     so a 56-unit primary button is about 56 points tall, close to 9 mm on an iPhone, above the 44-point
     minimum Apple recommends for touch targets. The reference-phone check measures this (R-61).
@@ -402,7 +510,7 @@ Focus is visible only with keyboard or gamepad.
 | `OpeningStates` | Unchanged. Phases, validation, replies, duplicate handling |
 | `Remotes` | Unchanged. `OpeningRequest` and `OpeningState` only; no new remote |
 | `SaveGateway` | Unchanged. No writes from UI-01 |
-| `Environment` | Unchanged. Scenarios `fresh`, `returning`, `failedLoad`, `slowLoad` reused for every check |
+| `Environment` | Data-store guard, store name and scenarios unchanged; scenarios `fresh`, `returning`, `failedLoad`, `slowLoad` reused for every check. Gains one pure function (§9.2) |
 
 ### 9.2 Changed
 
@@ -411,8 +519,9 @@ Focus is visible only with keyboard or gamepad.
 | `LoadingCover` (`src/first`) | Builds the cover from the interface modules: flat ground on the first frame, scene and logo as they load, loading track and caption in the safe layer; preloads opening images. Still removes Roblox's default loading screen and still hands its `ScreenGui` to `TitleController` |
 | `TitleController` (`src/client/Opening`) | Keeps its job (render server replies, send the one request, hold the camera). Its placeholder screens, `TEXT`/`COLORS`, focus loop and input context are replaced by the shared components, configuration and navigation. Failed state becomes the panel. Pending becomes the waiting state. Implements the `LoadingStarted` rule (§9.4) |
 | `OpeningSignals` | Same five signals and API. Header documents the exactly-once rule for `LoadingStarted` |
-| `default.project.json` | `StarterGui.ScreenOrientation = LandscapeSensor`; `ReplicatedStorage.DevFlags` with `ShowGallery = false` |
-| `selene.toml` / tests | Unchanged unless a new pure module needs a test entry |
+| `Environment` (`src/shared/Config`) | Adds `devGalleryPermitted` (pure): true only for the Studio path or the device review path of §6.6, reusing the existing DEV experience id. Nothing else in the module changes |
+| `default.project.json` | `StarterGui.ScreenOrientation = LandscapeSensor`; `ReplicatedStorage.DevFlags` with `ShowGallery`, `DeviceReview` and `SimulateReducedMotion`, all false |
+| tests | `tests/Environment.spec.luau` gains the `devGalleryPermitted` cases and the defaults check (R-80); new `tests/LayoutMath.spec.luau` (R-62, R-81) |
 
 ### 9.3 Added (proposed names)
 
@@ -431,8 +540,8 @@ require them from there.
 | `src/first/Interface/Medallion.luau` | Client | Medallion (§6.3) |
 | `src/first/Interface/LoadingTrack.luau` | Client | Loading track (§6.4) |
 | `src/first/Interface/Navigation.luau` | Client | Input context, focus, modal trap, focus restore, input-change handling, held-input rule (§8) |
-| `src/first/Interface/LayoutMath.luau` | Shared pure logic | Scale, clamp, safe-area and hit-gap arithmetic; unit-tested with Lune |
-| `src/client/Interface/Gallery.client.luau` | Client (Studio only) | Development gallery (§6.6) |
+| `src/first/Interface/LayoutMath.luau` | Shared pure logic | Scale, clamp, layout tier (regular or compact), logo fit, minimum supported safe area, hit-gap arithmetic; unit-tested with Lune |
+| `src/client/Interface/Gallery.client.luau` | Client (built only when `Environment.devGalleryPermitted` allows: Studio, or device review in the DEV experience for its owner) | Development gallery and the safe-area readout (§6.6, §7) |
 
 Dependencies point one way: opening scripts → interface modules → `Theme`/`AssetMap`. Interface
 modules require nothing from the opening and nothing from the server. No loop is created.
@@ -466,7 +575,8 @@ keyboard and mouse, gamepad and controller-only (TV) complete the same paths.
 
 ## 10. Brief checklist (technical section)
 
-1. **Reuse.** `OpeningService`, `OpeningStates`, `Remotes`, `SaveGateway`, `Environment` unchanged;
+1. **Reuse.** `OpeningService`, `OpeningStates`, `Remotes`, `SaveGateway` unchanged; `Environment`'s
+   DEV id reused for the gallery guard (one added pure function, no second copy of the id);
    `LoadingCover`, `TitleController`, `OpeningSignals` extended (§9). Input Action System and
    `PreferredInput`, already used by `TitleController`, become the shared navigation module.
 2. **Modules.** Added and changed as in §9.2 and §9.3. `MODULE_REGISTRY.md` updated in the same
@@ -495,8 +605,10 @@ keyboard and mouse, gamepad and controller-only (TV) complete the same paths.
   polling; tweens exist only while their screen is visible and are cancelled on hide; one
   transparency overlay for the dim, not stacked layers. Transition frame time on the reference
   phone is measured (R-46), not estimated.
-- **Client memory:** estimated 15 to 25 MiB of textures for the opening (§4.1, estimate); measured
-  as the empty-place memory floor on the reference phone (R-46).
+- **Client memory:** two separate figures (§4.1). Texture memory of the opening's images:
+  estimated at 15 to 25 MiB, an estimate only. Total client memory: measured on the reference phone
+  as the empty-place floor with the opening shown (R-46), and compared with the provisional total
+  target; minimum class not measured unless a device is available.
 - **Approach chosen:** code-drawn components over a few 9-sliced, shared images; one configuration.
   **Alternatives rejected:** one flat image per button and state (many textures, baked labels,
   forbidden by Stage 09); pure code with no images (cannot reach the sculpted, dimensional
@@ -514,8 +626,9 @@ keyboard and mouse, gamepad and controller-only (TV) complete the same paths.
 2. **Foundation without final art:** `Theme`, `AssetMap` (placeholder ids), `LayoutMath` with tests,
    `Layout`, `Motion`, `Navigation`, `Button`, `Panel`, `LoadingTrack`, `Medallion`, gallery. Grey
    stand-in art clearly marked.
-3. **Font gate:** gallery screenshots at minimum sizes on the smallest viewport and reference phone;
-   lead designer and Stone choose families.
+3. **Font gate:** gallery captures at minimum sizes, simulation at the smallest measured safe area,
+   then hardware on the reference phone through the device review path (§6.6.1, announced saves and
+   Stone's yes); lead designer and Stone choose families. Safe-area dimensions recorded (R-81).
 4. **Opening rebuilt** on the foundation (still stand-in art): every state, VS01-03, VS01-04,
    VS01-05; full regression rerun.
 5. **Asset gate:** originals and sources supplied; C1 edge check reported to Stone; announced test
@@ -541,7 +654,7 @@ R-46, R-57 (simulation).
 | ID | Check | Layer |
 | --- | --- | --- |
 | R-60 | Every component state in the gallery matches the references (visual review against A to E) | Visual review |
-| R-61 | Measured hit areas and text sizes meet the minimums on the smallest viewport and reference phone | Studio, device |
+| R-61 | Measured hit areas and text sizes meet the minimums at the smallest measured safe area (simulation) and on the reference phone (hardware, device review path) | Studio, device |
 | R-62 | No two hit areas overlap; 8-unit gap between actions; focus never changes hit bounds | Automated (`LayoutMath`), Studio |
 | R-63 | Touch and mouse: press shows the inset at once; release inside activates; drag off cancels | Studio, device |
 | R-64 | Gamepad: valid action focused once; no `SelectedObject` warning in 20 joins; focus never stranded | Studio |
@@ -554,12 +667,14 @@ R-46, R-57 (simulation).
 | R-71 | `LoadingStarted` fires exactly once per attempt: fast, slow, failed, Retry success, repeated Retry; no duplicate from server replies | Studio (log) |
 | R-72 | No hidden animation: no tween running on a hidden screen; loading tween restarts only on Retry; all disposed at handoff | Studio (instrumented) |
 | R-73 | Transitions: loading to title replaced in place; panel entrance and exit; logo and scenery stationary | Studio, visual review |
-| R-74 | Reduced motion: no travel or repeated effects; press feedback kept | Studio |
+| R-74 | Reduced motion: no travel and no repeated effect of any kind (static loading fill, static waiting dots, no pulsing); press feedback stationary (shade and shadow, no shift). Reported as **simulation** when run through `SimulateReducedMotion`; as player-facing only if the engine setting is readable and was used (§6.5) | Studio (simulation); player-facing only with evidence |
 | R-75 | Failed-load comprehension: testers read "No Shop to Load" correctly as a temporary failure | Playtest (lead designer) |
 | R-76 | Waiting and disabled states keep geometry and identity; disabled cannot activate or take focus | Studio |
-| R-77 | Repeated openings (rejoin ten times): no accumulating connections, instances or tweens | Studio (counts) |
+| R-77 | Lifecycle, across sessions and within one session. (a) Rejoin ten times: no accumulating connections, instances or tweens. (b) In one session, 20 cycles each of: failed load, Retry, failed again; open and close the panel; open and close the gallery; switch input device; rotate or resize the viewport. After each set, counts of instances, connections and running tweens return to their baseline | Studio (instrumented counts) |
 | R-78 | Images unavailable or slow: flat ground and live text; the opening completes | Studio (asset ids blanked) |
 | R-79 | First frame shows only the cover (R-40 evidence) | Device recording |
+| R-80 | Gallery guard: `devGalleryPermitted` is false in every case except the two paths of §6.6 (outside Studio, wrong experience, flag off, not the owner, group-owned experience); the `DevFlags` defaults in `default.project.json` are all false | Automated (Lune) |
+| R-81 | Measured safe areas: for every recorded profile (Device Simulator in both rotations; reference phone), `LayoutMath` picks the right tier, keeps every target and text size at or above its minimum, keeps the action inside the safe area, and fits the panel with body scrolling only where needed; the minimum supported safe area is reported | Automated (Lune, recorded values), Studio, device |
 
 ### 13.3 Evidence
 
@@ -578,9 +693,11 @@ diff and evidence independently; Stone decides acceptance.
   so it is announced first and waits for Stone's yes (rule 11).
 - **Branch:** `ui01-foundation`.
 - **Expected diff:** about eleven new modules (§9.3), three changed scripts, `default.project.json`,
-  one Lune spec for `LayoutMath`, `MODULE_REGISTRY.md`, `REGRESSION_TESTS.md`, the UI-01 report,
-  `DEV_LOG.md`. No server file changes.
+  one Lune spec for `LayoutMath`, one pure function and its tests in `Environment` (shared, no
+  server service), `MODULE_REGISTRY.md`, `REGRESSION_TESTS.md`, the UI-01 report, `DEV_LOG.md`. No
+  server file changes.
 - **Studio-visible steps (each announced, then a yes):** place snapshot; Rojo sync of the branch;
+  the device review saves to the DEV experience (flag on, then flag off; §6.6.1);
   the test upload and production uploads; the Studio save to the DEV experience needed for the
   reference-phone session.
 - **Rollback:** checkout `ui01-start`, resync with Rojo, restore `backups/UI01-start.rbxl` if the
@@ -590,20 +707,31 @@ diff and evidence independently; Stone decides acceptance.
 
 ### 15.1 Stone's decisions
 
-1. Approve this brief (after the lead designer's review).
+The lead designer's review of `124dacf` (conditional design approval; three blocking corrections,
+made in this revision) recommends items 2 to 7 as marked. Stone keeps final approval of each.
+
+1. Approve this brief (after the lead designer re-checks the corrections).
 2. D11: dialogue, name tag, arrow and cinematic-transition components in a small UI-01b before
-   VS-04 (recommended), or inside UI-01.
-3. Reference G: confirm it is not a source (§0.1).
-4. C1 edge cleanup: approve or refuse the alpha cleanup proposed in §3.1 (the check found a slightly translucent body and faint speckling).
-5. Font families, at the font gate.
-6. Proposed layout numbers: 640 × 360 baseline, minimum scale 1.0 on phones, desktop cap 1.5, TV
-   scale and 5 % margin, minimum text sizes. Confirmed or revised from the evidence at the gate.
-7. The development gallery switch (§6.6).
+   VS-04 (recommended by Claude and the lead designer), or inside UI-01.
+3. Reference G: confirm it is not a source (§0.1; the lead designer recommends omitting it).
+4. C1 edge cleanup: approve or refuse producing the original-preserving cleanup candidate in §3.1
+   (the check found a slightly translucent body and faint speckling; the lead designer recommends
+   the candidate).
+5. Font families, chosen at the font gate (the visual checkpoint, §5.1), as the lead designer
+   recommends.
+6. Proposed layout numbers, provisional as the lead designer recommends: 640 × 360 baseline,
+   minimum scale 1.0 on every device, compact tier with a 96-unit logo floor and 8-unit margins,
+   desktop cap 1.5, TV scale and 5 % margin, minimum text sizes. Confirmed or revised from the
+   measured safe areas and the evidence at the gate.
+7. The development gallery: Studio-only with its flag off by default (the lead designer's
+   recommendation), plus the device review path for hardware checks (§6.6.1), which runs only
+   after an announced yes each time.
 
 ### 15.2 Unavailable assets
 
-Original D (New Game state sheet); a fully opaque, speckle-free C1 or Stone's approval of the cleanup in §3.1; clean extended scenery; separable button,
-panel, crest, divider, focus-ring and medallion art. Visual sign-off waits for them; engineering
+The original file of D (New Game state sheet; located in the Library, only a chat copy seen); a
+fully opaque, speckle-free C1 or Stone's approval of the cleanup candidate in §3.1; clean extended
+scenery; separable button, panel, crest, divider, focus-ring and medallion art. Visual sign-off waits for them; engineering
 stages 1 to 4 do not.
 
 ### 15.3 Engineering risks
@@ -615,7 +743,8 @@ stages 1 to 4 do not.
 | `Activated` not cancelled on drag-off | Own press tracking (§6.1) |
 | `SelectedObject` refusal cause not found | Keep a single bounded, signal-driven retry and document it; no frozen threads |
 | `LandscapeSensor` behaviour undocumented | Verify both rotations on the reference phone |
-| `GuiService.ReducedMotionEnabled` is listed as hidden in the reference | Confirm it is readable from a client script at stage 2; if not, a reduced-motion option waits for a settings screen and the gallery tests the reduced path by a development switch |
+| `GuiService.ReducedMotionEnabled` is listed as hidden in the reference | Confirm it is readable from a client script at stage 2; if not, UI-01 ships no player-facing reduced motion and says so, a player option waits for a settings screen, and the reduced path is tested through the Studio-only `SimulateReducedMotion` switch, reported as simulation (§6.5) |
+| Small phones' safe area below 640 × 360 | Measured, not assumed; compact tier (§7); any device below the minimum supported safe area reported to Stone |
 | Merriweather or Builder Sans not matching the reference closely enough | Creator Store fonts at the gate; fidelity trade-offs go to Stone |
 | No minimum-class or console hardware | Reported as not verified; R-57 and R-70 are simulation only |
 | ReplicatedFirst size slowing the first frame | Interface modules are small code; images are never in ReplicatedFirst and never block the cover |

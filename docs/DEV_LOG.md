@@ -2,6 +2,25 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · UI-01 brief revision 2 after GPT's review (documentation only)
+
+- GPT reviewed `124dacf`: conditional design approval, three blocking corrections and two
+  non-blocking improvements, all made in the brief (revision note in its header):
+  1. Hardware verification: a device review path (DEV experience only, owner only, flag off by
+     default, each session announced with a Studio save to turn it on and another to turn it off);
+     the gallery guard is a pure `Environment` function with Lune tests (R-80).
+  2. Safe areas measured, not assumed; a compact layout tier keeps every target and text minimum
+     (spacing, then logo size to a floor, then panel body scrolling); R-81.
+  3. Reduced motion: static loading fill, static dots, stationary press feedback; player-facing
+     support reported only if the engine setting is readable, otherwise simulation only (R-74).
+  Non-blocking: R-77 adds same-session lifecycle cycles; texture-memory estimate separated from
+  the measured total client memory.
+- GPT's recommendations noted against each §15.1 decision; Stone keeps final approval.
+- Reference D located in GPT's Library (1,944,717 bytes). Stone showed a chat copy; its six states
+  are described in brief §3.1 (pressed is a deeper face shade; disabled changes the trim too).
+  The chat copy is not committed; the original is still required.
+- No code, Studio, uploads or settings. Next: GPT re-checks the corrections; Stone's decisions.
+
 ## 2026-12-15 · UI-01 implementation brief drafted (documentation only)
 
 - Branch `ui01-brief`, tag `ui01-brief-start` (`906e5e7`). New `docs/briefs/UI-01-interface-foundation.md`:
