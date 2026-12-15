@@ -2,6 +2,15 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · UI-01 brief revision 4, design approval (documentation only)
+
+- GPT's final targeted review of `f5fb975`: design approval granted; publishing blocker resolved.
+  GPT recommends all seven §15.1 decisions to Stone.
+- Two non-blocking housekeeping corrections made in §6.6.1 (no further GPT review needed): recovery
+  when local review flags were set but nothing was published, with clean defaults restored after
+  every session; independent verification of a restored baseline that predates `BuildLabel`.
+- No code, Studio, uploads, publishing or settings. Next: Stone's §15.1 decisions and approval.
+
 ## 2026-12-15 · UI-01 brief revision 3 after GPT's re-check (documentation only)
 
 - GPT re-checked `09a6e71`: compact layout, reduced motion, lifecycle, memory and reference D

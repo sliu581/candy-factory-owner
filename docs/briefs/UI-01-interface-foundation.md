@@ -30,6 +30,12 @@ build label checked on the phone, a recorded baseline published version, verific
 restored state, and recovery if the session is interrupted. Dependent wording in §5.1, §9.2, §12,
 §13.2 (R-80, new R-82), §14 and §15.1 follows.
 
+**Revision 4 (2026-12-15), housekeeping after the lead designer's final review of `f5fb975`**
+(design approval granted; no further design review needed for these). §6.6.1: recovery when the
+local review flags were set but nothing was published; explicit clean defaults after every
+session; independent verification of a restored baseline that predates `BuildLabel`. The lead
+designer recommends all seven §15.1 decisions; Stone keeps final approval.
+
 ## 0. Inputs and their status
 
 | Input | Status |
@@ -444,7 +450,17 @@ Procedure:
 
 **If the session is interrupted** (Studio closes, the phone or network fails, Stone has to stop):
 
-- **Before the first publish:** nothing has changed. Nothing to recover.
+- **Before the first publish, but after the local review flags were set** (the "review-on" commit
+  exists, or Rojo has synced `DeviceReview = true` or a `BuildLabel` into the Studio session):
+  nothing has been published, but the local state is not clean. Claude restores the clean defaults
+  before any other work: switch the branch back to the last commit with all `DevFlags` off (or
+  revert the "review-on" commit), let Rojo sync, and confirm in Studio's Properties that
+  `DeviceReview`, `ShowGallery` and `SimulateReducedMotion` are false and `BuildLabel` is empty.
+  Because collaboration autosave may already have stored a cloud version with the flags on, Claude
+  also checks Version History: an autosaved version is not published and reaches no one, but the
+  clean sync must be the latest saved state before anyone publishes. Nothing is published to fix
+  this.
+- **Before the first publish, with no flag changed:** nothing has changed. Nothing to recover.
 - **After the "review-on" publish, before "review-off":** the published DEV place still opens the
   gallery for its owner only. The experience is private and the gallery has no server effect, so
   nothing is at risk, but the next Studio action of any kind is the "review-off" publish (steps 6
@@ -454,11 +470,22 @@ Procedure:
   proposes restoring the baseline published version instead. In the Creator Dashboard (Creations >
   the DEV experience > Configurations > Places > the place > Version History > Restore) or in
   Studio's Version History. A restore only creates a saved version and **does not publish**, so
-  the restored version is then opened in Studio, checked as in step 3 and published, and its build
-  label verified as in step 8. Collaboration autosave can overwrite a restore, so nobody else edits
+  the restored version is then opened in Studio, checked as in step 3 and published. **A baseline
+  that predates `BuildLabel` has no label to show**, so it is verified independently: (a) Version
+  History shows a new published version created from the restore, with the publish notes Claude
+  wrote ("UI-01 restore of baseline version <number>"); (b) on the phone, the gallery and readout
+  are absent and the opening behaves as the baseline did (for example, before UI-01 code the VS-01
+  placeholder title); (c) in the restored Studio session, `ReplicatedStorage.DevFlags` is absent or
+  has every review flag off. Collaboration autosave can overwrite a restore, so nobody else edits
   during it. Each of these steps is announced and needs Stone's yes.
 - **If a publish fails or its result is unclear:** Claude reads Version History before doing
   anything else and reports which version is published. It never publishes again blind.
+
+**Clean defaults after every session, finished or not.** The session ends only when: the branch's
+head has every `DevFlags` switch off and `BuildLabel` empty (the "review-on" commit is followed by
+a "review-off" commit or reverted); Rojo has synced that state and Studio's Properties confirm it;
+and the published DEV place is verified as off (step 8 or the restore checks). The report states
+all three. `HANDOFF.md` records any session left unfinished.
 
 A commit with `DeviceReview` true, `ShowGallery` true or a non-empty `BuildLabel` is never merged
 into `main`; an automated check reads `default.project.json` and fails if any default is not off
@@ -783,7 +810,8 @@ diff and evidence independently; Stone decides acceptance.
 The lead designer's review of `124dacf` (conditional design approval; three blocking corrections,
 made in this revision) recommends items 2 to 7 as marked. Stone keeps final approval of each.
 
-1. Approve this brief (after the lead designer re-checks the corrections).
+1. Approve this brief (the lead designer granted design approval after reviewing `f5fb975` and
+   recommends all seven decisions below).
 2. D11: dialogue, name tag, arrow and cinematic-transition components in a small UI-01b before
    VS-04 (recommended by Claude and the lead designer), or inside UI-01.
 3. Reference G: confirm it is not a source (§0.1; the lead designer recommends omitting it).
