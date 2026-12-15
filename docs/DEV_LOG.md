@@ -2,12 +2,26 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · UI-01 brief revision 3 after GPT's re-check (documentation only)
+
+- GPT re-checked `09a6e71`: compact layout, reduced motion, lifecycle, memory and reference D
+  pass. One blocking correction: a Studio save does not reach the phone; Roblox separates saved
+  and published versions.
+- Brief §6.6.1 rewritten: two publishes to the existing private DEV experience (File > Publish
+  only, never Publish As), each with Stone's separate yes; GameId/PlaceId and window checks before
+  each; a `BuildLabel` shown on the phone; baseline published version recorded; restored state
+  verified; recovery for interruption (off publish first, or Version History restore, which needs
+  a publish too). New R-82. `ARCHITECTURE.md` performance-schedule sentence corrected likewise.
+- Sources: Roblox Creator Hub pages on version history, collaboration and updating games (read
+  2026-12-15).
+- No code, Studio, uploads, publishing or settings. Next: GPT's final targeted check.
+
 ## 2026-12-15 · UI-01 brief revision 2 after GPT's review (documentation only)
 
 - GPT reviewed `124dacf`: conditional design approval, three blocking corrections and two
   non-blocking improvements, all made in the brief (revision note in its header):
   1. Hardware verification: a device review path (DEV experience only, owner only, flag off by
-     default, each session announced with a Studio save to turn it on and another to turn it off);
+     default, each session announced; corrected in revision 3 to publishes, not saves);
      the gallery guard is a pure `Environment` function with Lune tests (R-80).
   2. Safe areas measured, not assumed; a compact layout tier keeps every target and text minimum
      (spacing, then logo size to a floor, then panel body scrolling); R-81.

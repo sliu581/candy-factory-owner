@@ -23,6 +23,13 @@ feedback with no pulsing, and player-facing support is kept apart from developme
 estimate separated from measured total client memory (§4.1, §11). Reference D's states read from a
 chat copy (§3, §3.1); the original file is still to be supplied.
 
+**Revision 3 (2026-12-15), after the lead designer's targeted re-check of `09a6e71`.** One blocking
+correction: §6.6.1 assumed a Studio save reaches the phone. It is now an exact procedure with two
+separately approved **publishes** to the existing private DEV experience (never Publish As), a
+build label checked on the phone, a recorded baseline published version, verification of the
+restored state, and recovery if the session is interrupted. Dependent wording in §5.1, §9.2, §12,
+§13.2 (R-80, new R-82), §14 and §15.1 follows.
+
 ## 0. Inputs and their status
 
 | Input | Status |
@@ -377,22 +384,85 @@ it open would gain nothing.
 
 #### 6.6.1 Device review path (hardware verification)
 
-The phone runs what is saved in the DEV experience on Roblox, not the Rojo-synced Studio session
-(`ARCHITECTURE.md`, performance schedule). So a phone session needs a Studio save to the DEV
-experience, which is Studio-visible and needs Stone's yes (rule 11). The procedure:
+**Saving is not publishing.** Roblox keeps saved and published versions of a place separately
+(<https://create.roblox.com/docs/projects/version-history>). Saving to Roblox, including the
+collaboration autosave every few minutes
+(<https://create.roblox.com/docs/projects/collaboration>), only stores a version. A phone joining
+the experience gets a **published** version, and only once it lands on a server running that
+version: servers already running keep their old version until they restart or empty
+(<https://create.roblox.com/docs/projects/update-games>). So a phone session needs **two publishes
+to the existing private DEV experience** (on, then off). Each needs Stone's explicit yes, asked
+separately (rule 11). The experience stays private throughout; no audience, access or release
+setting changes.
 
-1. Claude announces the session: which commit, that `DeviceReview` will be true, the Studio save
-   to the DEV experience, and what Stone will see on the phone. Stone says yes or no.
-2. `DeviceReview = true` is set on a short-lived commit on the implementation branch, synced and
-   saved to the DEV experience.
-3. Stone joins the DEV experience on the reference phone; the gallery opens over the opening.
-   Stone captures what the lead designer asked for.
-4. Immediately after, `DeviceReview = false` is committed and saved to the DEV experience (a
-   second announced save). Claude confirms in Studio that the saved place has the flag false.
-5. The report records both saves, the commits, the device and what was captured.
+**Build label.** `DevFlags` gains a `BuildLabel` text attribute (default empty). For a session it
+is set to a label naming the commit and the flag state, for example `ui01 a1b2c3d review-on`. The
+gallery readout shows it. In the DEV experience only, the client also writes it once to the log,
+so it can be read in the Developer Console on the phone. This is how Stone and Claude know which
+build the phone is running.
 
-A commit with either flag true is never merged into `main`; an automated check reads
-`default.project.json` and fails if either default is true (R-80).
+**Never "Publish As".** Only **File > Publish** is used, and only after the checks in step 3. File
+> Publish As, File > Save to Roblox As and "Add as a new place" are never used: they can create or
+overwrite another place or experience (`CLAUDE.md` rule 6). If Studio shows the first-time
+"Game details" publish window, it is not the DEV place: cancel and stop.
+
+Procedure:
+
+1. **Before the session.** Claude records, from Studio's Version History (Window > Version
+   History), the currently published version of the DEV place: its number, date and notes. This
+   is the **baseline published version**. The baseline goes into the announcement and the report.
+2. **Announcement and first yes.** Claude announces: the commit, `DeviceReview = true`, the build
+   label, that the DEV experience will be **published** (a new published version, visible in
+   Version History and the Creator Dashboard), what Stone will see on the phone, and the second
+   publish that follows. Stone says yes or no to the **first** publish only.
+3. **Publish "review-on".** A short-lived commit on the implementation branch sets
+   `DeviceReview = true` and the build label. Rojo syncs it. In Studio, before publishing, Claude
+   checks and reports: the window title names "Candy Factory Owner [DEV]"; `print(game.GameId,
+   game.PlaceId)` in the command bar shows `10787551656 93606170392212`; nobody else is editing in
+   the collaboration session. Then File > Publish with notes "UI-01 device review ON, <build
+   label>". Claude confirms the new published version in Version History.
+4. **Make sure the phone gets it.** No one else uses the private DEV experience, so normally no
+   old server is running. If the phone's build label does not match (an old server is still
+   running), Stone leaves, waits a minute and rejoins. If it still does not match, Claude asks
+   before using the Creator Dashboard's Server management > **Restart Servers** ("Restart only
+   servers with outdated versions"), which is itself an announced step.
+5. **Hardware session.** Stone joins on the reference phone, confirms the build label in the
+   gallery readout, and captures what the lead designer asked for. Then Stone leaves the
+   experience.
+6. **Announcement and second yes.** Claude announces the "review-off" publish. Stone says yes or
+   no to it.
+7. **Publish "review-off".** A commit sets `DeviceReview = false` and the label
+   `… review-off`. Rojo syncs it. Same checks as step 3, then File > Publish with notes "UI-01
+   device review OFF, <build label>". Claude confirms the new published version in Version
+   History.
+8. **Verify the restored state.** Stone rejoins on the phone (with the same old-server rule as
+   step 4): the readout and gallery must be absent, the opening behaves as before, and the
+   Developer Console shows the "review-off" label. Claude confirms in Studio that `DevFlags` in the
+   published commit has `DeviceReview = false`. Only then is the session closed.
+9. **Report.** Both publishes (version numbers, times, notes), the baseline version, the commits,
+   both build labels as seen on the phone, the device and what was captured.
+
+**If the session is interrupted** (Studio closes, the phone or network fails, Stone has to stop):
+
+- **Before the first publish:** nothing has changed. Nothing to recover.
+- **After the "review-on" publish, before "review-off":** the published DEV place still opens the
+  gallery for its owner only. The experience is private and the gallery has no server effect, so
+  nothing is at risk, but the next Studio action of any kind is the "review-off" publish (steps 6
+  to 8), announced and approved as usual. No other work continues while review is on. `HANDOFF.md`
+  records "DEV published with DeviceReview ON" until it is off.
+- **If Studio cannot publish the off state** (for example the branch cannot be synced): Claude
+  proposes restoring the baseline published version instead. In the Creator Dashboard (Creations >
+  the DEV experience > Configurations > Places > the place > Version History > Restore) or in
+  Studio's Version History. A restore only creates a saved version and **does not publish**, so
+  the restored version is then opened in Studio, checked as in step 3 and published, and its build
+  label verified as in step 8. Collaboration autosave can overwrite a restore, so nobody else edits
+  during it. Each of these steps is announced and needs Stone's yes.
+- **If a publish fails or its result is unclear:** Claude reads Version History before doing
+  anything else and reports which version is published. It never publishes again blind.
+
+A commit with `DeviceReview` true, `ShowGallery` true or a non-empty `BuildLabel` is never merged
+into `main`; an automated check reads `default.project.json` and fails if any default is not off
+(R-80).
 
 ## 7. Layout, safe areas and scaling
 
@@ -520,7 +590,7 @@ Focus is visible only with keyboard or gamepad.
 | `TitleController` (`src/client/Opening`) | Keeps its job (render server replies, send the one request, hold the camera). Its placeholder screens, `TEXT`/`COLORS`, focus loop and input context are replaced by the shared components, configuration and navigation. Failed state becomes the panel. Pending becomes the waiting state. Implements the `LoadingStarted` rule (§9.4) |
 | `OpeningSignals` | Same five signals and API. Header documents the exactly-once rule for `LoadingStarted` |
 | `Environment` (`src/shared/Config`) | Adds `devGalleryPermitted` (pure): true only for the Studio path or the device review path of §6.6, reusing the existing DEV experience id. Nothing else in the module changes |
-| `default.project.json` | `StarterGui.ScreenOrientation = LandscapeSensor`; `ReplicatedStorage.DevFlags` with `ShowGallery`, `DeviceReview` and `SimulateReducedMotion`, all false |
+| `default.project.json` | `StarterGui.ScreenOrientation = LandscapeSensor`; `ReplicatedStorage.DevFlags` with `ShowGallery`, `DeviceReview` and `SimulateReducedMotion`, all false, and `BuildLabel`, empty |
 | tests | `tests/Environment.spec.luau` gains the `devGalleryPermitted` cases and the defaults check (R-80); new `tests/LayoutMath.spec.luau` (R-62, R-81) |
 
 ### 9.3 Added (proposed names)
@@ -627,7 +697,7 @@ keyboard and mouse, gamepad and controller-only (TV) complete the same paths.
    `Layout`, `Motion`, `Navigation`, `Button`, `Panel`, `LoadingTrack`, `Medallion`, gallery. Grey
    stand-in art clearly marked.
 3. **Font gate:** gallery captures at minimum sizes, simulation at the smallest measured safe area,
-   then hardware on the reference phone through the device review path (§6.6.1, announced saves and
+   then hardware on the reference phone through the device review path (§6.6.1, two announced publishes, each with
    Stone's yes); lead designer and Stone choose families. Safe-area dimensions recorded (R-81).
 4. **Opening rebuilt** on the foundation (still stand-in art): every state, VS01-03, VS01-04,
    VS01-05; full regression rerun.
@@ -673,7 +743,8 @@ R-46, R-57 (simulation).
 | R-77 | Lifecycle, across sessions and within one session. (a) Rejoin ten times: no accumulating connections, instances or tweens. (b) In one session, 20 cycles each of: failed load, Retry, failed again; open and close the panel; open and close the gallery; switch input device; rotate or resize the viewport. After each set, counts of instances, connections and running tweens return to their baseline | Studio (instrumented counts) |
 | R-78 | Images unavailable or slow: flat ground and live text; the opening completes | Studio (asset ids blanked) |
 | R-79 | First frame shows only the cover (R-40 evidence) | Device recording |
-| R-80 | Gallery guard: `devGalleryPermitted` is false in every case except the two paths of §6.6 (outside Studio, wrong experience, flag off, not the owner, group-owned experience); the `DevFlags` defaults in `default.project.json` are all false | Automated (Lune) |
+| R-80 | Gallery guard: `devGalleryPermitted` is false in every case except the two paths of §6.6 (outside Studio, wrong experience, flag off, not the owner, group-owned experience); the `DevFlags` defaults in `default.project.json` are all off (switches false, `BuildLabel` empty) | Automated (Lune) |
+| R-82 | Device review publish procedure (§6.6.1): baseline recorded; ids checked before each publish; phone shows the "review-on" label, then after the off publish shows no gallery and the "review-off" label; Version History lists both publishes | Studio, device (procedure record) |
 | R-81 | Measured safe areas: for every recorded profile (Device Simulator in both rotations; reference phone), `LayoutMath` picks the right tier, keeps every target and text size at or above its minimum, keeps the action inside the safe area, and fits the panel with body scrolling only where needed; the minimum supported safe area is reported | Automated (Lune, recorded values), Studio, device |
 
 ### 13.3 Evidence
@@ -697,9 +768,11 @@ diff and evidence independently; Stone decides acceptance.
   server service), `MODULE_REGISTRY.md`, `REGRESSION_TESTS.md`, the UI-01 report, `DEV_LOG.md`. No
   server file changes.
 - **Studio-visible steps (each announced, then a yes):** place snapshot; Rojo sync of the branch;
-  the device review saves to the DEV experience (flag on, then flag off; §6.6.1);
-  the test upload and production uploads; the Studio save to the DEV experience needed for the
-  reference-phone session.
+  the device review publishes to the existing private DEV experience (flag on, then flag off;
+  §6.6.1); the test upload and production uploads; the publish to the DEV experience needed for
+  the stage 6 reference-phone session of the rebuilt opening, which follows the same §6.6.1 checks,
+  build label and phone verification with `DeviceReview` false (one publish, its own yes). Saving
+  alone never reaches the phone. File > Publish As is never used.
 - **Rollback:** checkout `ui01-start`, resync with Rojo, restore `backups/UI01-start.rbxl` if the
   place changed. Uploaded images stay in the account but are unused.
 
@@ -724,8 +797,8 @@ made in this revision) recommends items 2 to 7 as marked. Stone keeps final appr
    desktop cap 1.5, TV scale and 5 % margin, minimum text sizes. Confirmed or revised from the
    measured safe areas and the evidence at the gate.
 7. The development gallery: Studio-only with its flag off by default (the lead designer's
-   recommendation), plus the device review path for hardware checks (§6.6.1), which runs only
-   after an announced yes each time.
+   recommendation), plus the device review path for hardware checks (§6.6.1): two publishes to
+   the existing private DEV experience per session, each needing its own announced yes.
 
 ### 15.2 Unavailable assets
 
