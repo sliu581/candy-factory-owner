@@ -11,6 +11,13 @@ kept current; sections 3 to 6 are history from before VS-01 started.
 Last updated 2026-12-14, after the opening cinematic and Grandpa NPC design update. **A new
 session should confirm this state with Stone before doing anything.**
 
+**ENG-01 (2026-12-14, in progress):** documentation-only workflow reinforcement on branch
+`eng01-workflow` (checkpoint tag `eng01-start`, tag only, as allowed for docs-only briefs). Adds
+`docs/MODULE_REGISTRY.md` and `docs/REGRESSION_TESTS.md`, session-start checks, status words, brief
+and review checklists in `CLAUDE.md`, and a performance schedule in `ARCHITECTURE.md`. Status:
+**awaiting GPT's independent review, then Stone's approval.** GPT's review of the merged
+`opening-docs` (diff `5b02670..6b1b7d2`) is also still pending. UI-01 stays the active milestone.
+
 **Merged 2026-12-14:** `opening-docs` (with `vs02a-brief` and `tower-docs` stacked under it) was
 merged into `main` by Claude on Stone's explicit delegation. The approved decision rows are on `main`.
 The proposals in `docs/proposals/`, the "proposed" sections of `ARCHITECTURE.md` and the VS-02a brief

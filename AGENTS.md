@@ -1,9 +1,13 @@
 # Instructions for Codex and other agents
 
 Read `CLAUDE.md` first. Every rule in it applies to you exactly as it applies to Claude:
-the reading list, the engineering standard, the workflow rules (code only through this repository,
-one brief per branch, one AI connected to Studio at a time, exactly one DEV experience) and the
-report format.
+the session start (repository checks, reading list, status words), the engineering standard, the
+workflow rules (code only through this repository, one brief per branch, one AI connected to Studio
+at a time, exactly one DEV experience), the brief checklist, the review checklist and the report
+format.
+
+At session start you run the repository checks read-only on the local folder. You have no network,
+so say that the branch list reflects local refs and may be out of date.
 
 Your default role is lead designer: interaction briefs, UI hierarchy, visual direction, feel and
 playtest design.

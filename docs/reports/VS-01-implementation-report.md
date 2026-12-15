@@ -114,7 +114,10 @@ Both fixes were re-tested in the scenarios above after the change (commit `83e54
 
 ## Scale note
 
-Per player: one session table (under 1 KB) and at most 64 remembered request ids. Network: one
+Per player: one session table (under 1 KB) and at most 64 remembered request ids. *(Correction
+added 2026-12-14 in ENG-01: superseded by the VS01-01 fix below. A session now remembers up to 256
+request ids, `MAX_REQUESTS_PER_SESSION`, worst case well under 100 KB per player during the
+opening.)* Network: one
 request and one reply per action, a few hundred bytes. Save requests: one profile write per new
 player, none for returning players. Client: one ScreenGui with about 12 objects and a single tween
 loop while loading, so the cost on mobile frame time is negligible. Approach: a server-authoritative

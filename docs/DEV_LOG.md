@@ -2,6 +2,22 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · ENG-01 workflow reinforcement drafted (documentation only)
+
+- Branch `eng01-workflow` from tag `eng01-start` (`4a0e096`). No code, Studio or experience changes.
+- New: `docs/MODULE_REGISTRY.md` (8 scripts and modules, 2 remotes, data and owners, checked
+  against the code) and `docs/REGRESSION_TESTS.md` (rows R-01 to R-43 from VS-01's tests, the
+  lead designer's checks and the open items).
+- `CLAUDE.md`: repository checks and status words at session start; registry and regression file
+  in the reading list; docs-only checkpoint exception; rule 12 (keep the registry true); brief
+  checklist (absorbs the scale note); review checklist; report template lines. `AGENTS.md` points
+  Codex to the same rules.
+- `ARCHITECTURE.md`: performance schedule, VS-02a onward, no invented targets.
+- Drift fixed: `README.md` lacked `src/first`; the VS-01 report's scale note still said 64 request
+  ids (now a dated correction); the roadmap still placed the VS-02a brief on its old branch.
+- Checks: `lune run tests/run` 54 passed; StyLua, Selene and `rojo build` clean (code unchanged).
+- Next: GPT's independent review, then Stone's approval.
+
 ## 2026-12-14 · `opening-docs` merged into `main`
 
 - Merged by Claude on Stone's delegation (merge commit on `main`; clean, `main` was an ancestor).
