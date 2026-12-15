@@ -28,7 +28,9 @@ Newest first. One entry per working session or milestone step: what changed, evi
   still had four absolute "Continue never plays the cinematic" or "except the unfinished cinematic"
   statements (`GAME_DESIGN.md` Title row; assessment C7, Rejoin bullet, VS-04c row). Each now says
   a completed or skipped cinematic never replays and interrupted replay is open under D3.
-- Next: GPT verifies OPENING-01, then Stone's approval.
+- GPT verified `5a5a750`; one last wording fix in the VS-04c row (it no longer rules out optional
+  manual replay from a menu, which stays open under D3). All findings closed; GPT recommends merge.
+- Next: Stone's approval to merge `eng01-workflow`.
 
 ## 2026-12-14 · `opening-docs` merged into `main`
 
