@@ -2,6 +2,43 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · Opening cinematic and Grandpa NPC system: docs reconciled (nothing built)
+
+- Design update from Stone and GPT: New Game cinematic, sleeping Grandpa on a park bench, manual
+  wake and reveal, Grandpa walks to the property by NPC navigation with the player in full control,
+  one live Grandpa per player with cosmetics and a name tag, premium store direction (not built in
+  the trial), eight players per server.
+- Branch `opening-docs` (stacked on `vs02a-brief`, keeps all 11 tower decisions): five decision
+  rows; `GAME_DESIGN.md` v0.3 (§1 marked historical, §3 new opening sequence and Grandpa section,
+  Continue-only title for existing saves, §7 cosmetics, §8 UI-01 row added and VS-02/03/04 rows,
+  §9 eight-player tests, §10 answered question and spoiler caution); `ROADMAP.md`;
+  `ARCHITECTURE.md` (approved capacity, proposed Grandpa section); `HANDOFF.md` (§6 marked
+  historical, §7 question answered); new `docs/proposals/OPENING-GRANDPA-assessment.md`.
+- Main findings: the name tag also spoils the reveal outside the cinematic; streaming without a
+  character during the cinematic needs a test; one camera controller must own title, cinematic,
+  follow and dialogue views; VS-04 proposed as five briefs (VS-04a to VS-04e).
+- The VS-02a brief is unchanged; GPT's pending review of `tower-docs` and `vs02a-brief` is not
+  answered or replaced.
+- No implementation, Studio changes, uploads or merges. Read-only Studio MCP calls only (studio
+  list, best-practice list, Roblox documentation for pathfinding and streaming).
+- Next: Stone's decisions D1 to D15, GPT's reviews and cinematic brief, the UI-01 brief.
+
+## 2026-12-14 · Tower decisions applied to the docs; VS-02a brief drafted (nothing built)
+
+- GPT delivered its tower review and floor plan (36-stud, 12-sided tower, two floors, straight
+  stair). Stone approved 11 tower decisions; his list supersedes the review's "pending" wording.
+- Branch `tower-docs`: decisions recorded, `GAME_DESIGN.md` v0.2 (only tower-affected passages
+  changed, all other requirements kept), `ROADMAP.md` gains VS-02a, `ARCHITECTURE.md` gains a
+  "proposed, not approved" tower section, the proposal is marked applied, GPT's review, plan and
+  Style B concept are copied into `docs/design/`.
+- Branch `vs02a-brief` (on top of `tower-docs`): the camera prototype brief for review.
+- Claude's engineering review of the plan: geometry checks out on paper (shell, floor area, stair
+  slope, headroom, landings fit inside the walls). Concerns: 3.5-stud guards can be jumped by a
+  default avatar; the brief adds a tuned-default camera as a third candidate. Both are tests in
+  the brief, not design changes.
+- No implementation, Studio changes, uploads or merges. Read-only Studio MCP calls only (studio
+  list, best-practice and documentation lookups).
+
 ## 2026-12-14 · UI-01 planning and the starter candy tower (nothing built)
 
 - GPT's UI-01 mockups reviewed for buildability: fonts exist as engine fonts, controls can be built
