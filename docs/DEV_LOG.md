@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · ENG-01 accepted and merged
+
+- Stone approved on GPT's recommendation (all findings closed). `eng01-workflow` merged into `main`
+  by Claude on Stone's explicit approval; tag `eng01-accepted`.
+- From now on: session-start repository checks, status words, the brief and review checklists, rule
+  12 (keep the module registry true) and the regression list apply to every brief.
+- Next: GPT's UI-01 brief. UI-01 stays the active milestone.
+
 ## 2026-12-14 · ENG-01 workflow reinforcement drafted (documentation only)
 
 - Branch `eng01-workflow` from tag `eng01-start` (`4a0e096`). No code, Studio or experience changes.
