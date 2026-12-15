@@ -1,8 +1,18 @@
 # Candy Factory Owner
-## Master game design & engineering handoff · v0.2
+## Master game design & engineering handoff · v0.3
 
 **Working title · Roblox · 14 December 2026 · Creative director review draft**
 
+> **v0.3 (14 Dec 2026, opening cinematic and Grandpa NPC system).** Applies the design update from
+> Stone and the lead designer: the New Game cinematic, the sleeping Grandpa on a park bench, one
+> live Grandpa NPC per player with cosmetics and a name tag, the premium store direction and eight
+> players per server (see `DECISIONS.md`). Changed passages: §1 (marked historical), §3, §5, §7
+> (cosmetics), §8, §9, §10. Everything else, including all tower decisions from v0.2, is unchanged.
+> Approved intent is written here; proposed engineering solutions live in `ARCHITECTURE.md`
+> ("Proposed" sections) and `docs/proposals/OPENING-GRANDPA-assessment.md`, not in this file.
+> Cinematic choreography, dialogue, timings, animation and camera compositions come from a separate
+> lead designer brief.
+>
 > **v0.2 (14 Dec 2026, starter tower revision).** Applies Stone's 11 tower decisions and the
 > confirmed starter-tower direction (see `DECISIONS.md`), following the lead designer's review
 > (`docs/design/TOWER-review-gpt.md`). Only the passages that the tower affects were changed; every
@@ -15,6 +25,12 @@ A player pulls their first tray of taffy by hand in the small candy tower Grandp
 **The promise:** make candy, move it, and build a better way to do both. The player should recognize their own decisions in the business they end up running.
 
 ## 1. Claude, start here
+
+> **Historical (v0.1).** This section records the first assignment. It was delivered (the opening
+> technical proposal, approved 14 Dec 2026), and VS-01 has been built and accepted. It is no longer
+> an active instruction: current work is set by `CLAUDE.md`, `docs/ROADMAP.md`, `docs/HANDOFF.md`
+> and the approved brief for the active milestone. The role description in the first paragraph
+> still applies.
 
 I’m the lead designer (ChatGPT/Codex). You’re the lead programmer. Our creative director owns the vision, plays every milestone and decides what ships. I need you to turn the experience described here into predictable, testable behavior. Challenge any design that would make the game fragile or expensive. Explain the player-visible trade-off before changing it.
 
@@ -65,20 +81,38 @@ The three activities feed one another. Faster production fills trays faster than
 
 ## 3. Grandpa’s inheritance: the opening experience
 
-**Confirmed.** On a fresh playthrough, the player arrives outside their own plot. Grandpa is scruffy, funny, impossible to overlook and suspiciously happy to retire. Everyone inherits the same starting layout: a free, identical two-storey candy tower in Style B, with the shop on the ground floor and the workshop upstairs, standing on land leased from the town. The tower is well kept; Grandpa is the scruffy one. His surprise is that the shop and all its problems are now yours. He is the first person you meet, not a permanent pop-up.
+**Confirmed.** On a fresh playthrough, New Game opens with a short cinematic, and the player then finds their own Grandpa asleep on a park bench, wakes him and follows him to their plot. Grandpa is scruffy, funny, impossible to overlook and suspiciously happy to retire. Everyone inherits the same starting layout: a free, identical two-storey candy tower in Style B, with the shop on the ground floor and the workshop upstairs, standing on land leased from the town. The tower is well kept; Grandpa is the scruffy one. His surprise is that the shop and all its problems are now yours. He is the first person you meet, not a permanent pop-up. *(v0.3: replaces "the player arrives outside their own plot", the old immediate-arrival opening.)*
 
 **Confirmed (tower).** A physically walkable straight staircase connects the floors; the interior is one continuous building (Option C), not a separate interior. Deliveries land on the ground floor near the foot of the stairs. The sink and water collection are upstairs. One standard carrying basket holds a whole batch's ingredients. The prototype starting size is the lead designer's 36-stud, 12-sided plan (`docs/design/tower-plan-01.png`), subject to VS-02a validation.
 
+### The opening sequence (confirmed 14 Dec 2026)
+
+1. The player selects **New Game**.
+2. An introductory **cinematic** begins in a living room.
+3. The cinematic transitions into **Candy Land**.
+4. **Aerial shots** showcase the candy village, the surrounding scenery and the starter tower.
+5. For comedic effect, the cinematic shows a **scruffy old man asleep on a park bench**.
+6. The cinematic ends and the player spawns with **ordinary avatar controls**.
+7. A **directional arrow** guides the player to their own assigned, sleeping Grandpa.
+8. The player **wakes him manually** and discovers who he is.
+9. Grandpa **walks from the bench to the player's starter property** using NPC navigation. The player keeps full movement control and follows voluntarily. **The player's control is never automated during the walk.**
+10. At the property, Grandpa **introduces the business and offers the tutorial**.
+
+Grandpa's identifying name tag is **hidden from the cinematic camera**, so the reveal is not spoiled. Choreography, dialogue, timings, animations and camera compositions are designed by the lead designer in a separate brief. The tutorial acceptance, rejection, reconsideration and confirmed-skip requirements below are unchanged.
+
 | Moment | Player experience | Design requirement |
 |---|---|---|
-| Title | Start a new run or continue an existing one | Never mistake a failed load for a new player. Protect existing progress from accidental replacement. |
-| Arrival | See the front window, the entrance and Grandpa | Let the player walk. A directional arrow leads to their own Grandpa only on a fresh start. |
-| Greeting | Initiate a short conversation | Reveal the inheritance through the joke, then offer help. No forced lecture. |
-| Accept | Follow Grandpa inside | First objective: open the ingredient catalogue. Use normal gameplay with guidance. Grandpa leads only after acceptance, along a short scripted path, waits off the walking line and never blocks the player; he points to the catalogue in the shop. The player can overtake or turn back at any time. |
+| Title | New Game without a save; Continue with one | Never mistake a failed load for a new player; a failed load offers retry, never a new game. Protect existing progress from accidental replacement. **During the trial a player with an existing save sees only Continue** (decision 2026-12-14); testers use preview scenarios instead of replacing a run. Continue never plays the cinematic. |
+| Cinematic | Living room → Candy Land → aerial village, scenery and starter tower → sleeping old man on a bench | Name tags hidden from the cinematic camera. Ends in a clean handoff to ordinary control. Replay, skip and interruption rules: **open** (see the assessment). |
+| Find Grandpa | Spawn with normal controls; an arrow points to their own sleeping Grandpa | Let the player walk. The arrow leads to the player's own Grandpa only on a fresh start, never to another player's. |
+| Wake and reveal | Wake him manually; discover he is Grandpa | Player-initiated, never automatic. Only the owner can wake their own Grandpa. |
+| Walk to the property | Grandpa walks from the bench to the starter property | NPC navigation. The player keeps full control, may follow, lag behind, overtake or wander. What Grandpa does when the player walks away: **open** (proposals in the assessment). |
+| Greeting at the property | Grandpa introduces the business | Reveal the inheritance through the joke, then offer help. No forced lecture. |
+| Accept | Follow Grandpa inside | First objective: open the ingredient catalogue. Use normal gameplay with guidance. Grandpa leads only after acceptance, waits off the walking line and never blocks the player; he points to the catalogue in the shop. The player can overtake or turn back at any time. *(v0.3: "along a short scripted path" is superseded where it conflicts with Grandpa using NPC navigation; how he moves inside the tower is an engineering choice proposed in the assessment.)* |
 | Decline | Confirm the skip or reconsider | Confirming removes guidance and restores normal control. Reconsidering leads to the tutorial without restarting. |
-| Continue | Resume the business | Never replay a completed or skipped introduction. Mid-tutorial resumption needs a rule. |
+| Continue | Resume the business | Never replay a completed or skipped introduction. Mid-tutorial resumption needs a rule, and so does leaving at any point between New Game and the tutorial choice (cinematic, before waking, during the walk): **open**, proposals in the assessment. |
 
-**Proposed dialogue for tone, not final copy**
+**Proposed dialogue for tone, not final copy** (written before the bench wake-up existed; the wake and identity-reveal lines come from the lead designer's cinematic brief)
 
 > Grandpa: “Good news! I finally found somebody to run this place.”  
 > Grandpa: “You. Here’s the key.”  
@@ -100,7 +134,20 @@ The three activities feed one another. Faster production fills trays faster than
 6. **Understand.** Explain the day/night clock without waiting for a whole server day. Briefly show where to find trends, the index, equipment, hiring, property upgrades and finances via the avatar. Introduce systems in context as available; never point to a dead button in the trial. **Approved exception:** Grandpa explains in dialogue that the town charges weekly ground rent for the land and that upkeep grows with specific upgrades. No bill is charged in the trial, and no button, panel or figure may suggest these costs are already active.
 7. **Release.** Remove prompts, restore all ordinary controls and observe the second batch without coaching. A few batches should reach level 2. The first independent action is a better tutorial test than a completion badge.
 
-**Open:** character creation, Grandpa’s role after the lesson, exact dialogue, whether a returning player can replay help and how the first sale works at night. No second tutorial-only economy or manufacturing path.
+**Open:** character creation, what Grandpa does after the lesson (he is a recurring character, see below; his day-to-day role is not designed yet), exact dialogue, whether a returning player can replay help and how the first sale works at night. No second tutorial-only economy or manufacturing path.
+
+### Grandpa, the recurring character (confirmed 14 Dec 2026)
+
+Grandpa is a recurring character, not a disposable tutorial NPC.
+
+- **Every player has exactly one individually assigned Grandpa.**
+- All Grandpas share the **same default character design and personality**.
+- Grandpas are **live NPCs in the multiplayer world**. Players can **see other players' Grandpas and their equipped cosmetics**.
+- Grandpa's **appearance is customizable**; customization never changes gameplay or grants an advantage.
+- Each Grandpa has an **overhead name tag**. Default format: `<PlayerUsername>'s GRANDPA` (example: `ChatGPT's GRANDPA`).
+- Built as **one reusable NPC system**, not separately programmed characters.
+
+Behaviour the design must still settle (proposals, not decisions, are in `docs/proposals/OPENING-GRANDPA-assessment.md`): who can interact with someone else's Grandpa, simultaneous joins, bench placement and overlap, navigation interruptions, independent tutorial progress, rejoining and respawning, a player walking away during the walk, whether name tags are hidden before the player's own reveal (not only from the cinematic camera), and where Grandpa is when his owner is offline.
 
 ## 4. What quality means on screen
 
@@ -129,7 +176,7 @@ For mouse or touch, test dragging the free end. For controller, test holding to 
 
 ## 5. Interface and progression
 
-**Confirmed priorities.** Keep the shop visible. The top-left avatar shows level and progression title, with cash and XP easy to read. Selecting the portrait opens finances. Teach that shortcut. Group related functions instead of adding a permanent icon for every system. Show time, day and open/closed status; keep the hotbar reachable. Premium purchases must be separate from business purchases.
+**Confirmed priorities.** Keep the shop visible. The top-left avatar shows level and progression title, with cash and XP easy to read. Selecting the portrait opens finances. Teach that shortcut. Group related functions instead of adding a permanent icon for every system. Show time, day and open/closed status; keep the hotbar reachable. Premium purchases must be separate from business purchases. World name tags, dialogue and cinematic transitions are future shared interface components (see `ROADMAP.md`, UI-01).
 
 | Proposed destination | What the player needs to know or do |
 |---|---|
@@ -202,7 +249,9 @@ These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, r
 
 **Proposal to test:** trigger recovery on unpaid bills, display the shortfall, and check that the owner still has a path to another sale. A player who owes 100 and has 70 is short 30. Selling the sole workstation for 35 pays the bill but may strand them. Block that outcome or guarantee an operable starter kit and first batch after full sale. Decide debt handling, valuation basis, retained unlocks and what happens when supplies run out before a deadline. Neither recovery path should require Robux.
 
-**Deferred:** multiple paid save slots, optional Grandpa cosmetics, daily rewards and any premium shop. Grandpa should be funny and lovable by default. No monetization is needed to prove the loop. No paid recipe lottery.
+**Confirmed direction (14 Dec 2026), not implemented in the trial:** the initial premium store focuses on **Grandpa cosmetic skins** and **Grandpa name tag cosmetics**. Target price for a Grandpa skin: **49 Robux**, subject to final approval; name tag prices are undecided. Purchased cosmetics **belong to the player's account** and survive bankruptcy, business resets and new playthroughs. Cosmetics never grant a gameplay advantage, and no recovery path may require Robux.
+
+**Deferred:** implementing any monetization during the vertical-slice trial, multiple paid save slots, daily rewards and any other premium item. Grandpa should be funny and lovable by default. No monetization is needed to prove the loop. No paid recipe lottery.
 
 ## 8. Vertical slice · Grandpa’s Inheritance
 
@@ -211,10 +260,11 @@ These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, r
 | ID | Narrow deliverable | Demonstrate before moving on |
 |---|---|---|
 | VS-01 | Loading and title | First-time, returning and failed-load previews are distinct. One deliberate selection causes one transition. Back and retry work. No fake functional buttons. Stop at a safe handoff. |
+| UI-01 | Interface foundation (active) | Shared typography, spacing, colour tokens, panels, buttons and focus states, icons and transitions; the VS-01 title rebuilt from them. Every later screen uses these components only. Carries the VS-01 items listed in `ROADMAP.md`. Future dialogue, world name tags and cinematic transitions must fit this system (`ROADMAP.md`). |
 | VS-02a | Camera prototype (grey box, disposable) | On the real tower dimensions, a continuous two-floor interior with a walkable staircase is comfortable on mouse and keyboard, gamepad and touch. No new screens, no saving. Pass criteria in its brief. Runs after UI-01. |
-| VS-02 | The starter tower and its surroundings | Exterior, ground-floor shop, staircase, upper workshop, detailed frontage and a representative surrounding Style B environment, at first-pass quality. From arrival, a new tester can identify the shop entrance and front window. Trace delivery → stairs → station and sink → stairs → shelf without obstruction. Starts only after VS-02a is approved. |
-| VS-03 | Spawn, camera and minimal HUD | Two owners arrive at different plots. Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs, outdoors and inside the tower. Integrates the VS-02a camera. |
-| VS-04 | Walk to Grandpa and choose | Test accept, decline then reconsider, confirmed skip and returning save. One player’s dialogue never affects another. Stop at the first objective. |
+| VS-02 | The starter tower and its surroundings | Exterior, ground-floor shop, staircase, upper workshop, detailed frontage and a representative surrounding Style B environment, at first-pass quality. Leaves room for what the opening needs (park benches, a navigable bench-to-plot route, cinematic sightlines); the exact environmental scope is proposed in `ROADMAP.md` and needs Stone's approval. From arrival, a new tester can identify the shop entrance and front window. Trace delivery → stairs → station and sink → stairs → shelf without obstruction. Starts only after VS-02a is approved. |
+| VS-03 | Spawn, camera and minimal HUD | Owners arrive at different plots; the architecture targets eight players per server and is tested with more than two. Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs, outdoors and inside the tower. Integrates the VS-02a camera. |
+| VS-04 | Cinematic, wake Grandpa, follow him and choose | No gameplay without a saved profile. New Game plays the cinematic and hands over to ordinary control; the player finds, wakes and follows their own Grandpa with no automated control. Test accept, decline then reconsider, confirmed skip and returning save. One player’s cinematic, Grandpa and dialogue never affect another. Stop at the first objective. Proposed split into smaller briefs: `ROADMAP.md`. |
 | VS-05 | Ingredients only | Adjust quantity three ways; reject invalid or unaffordable orders. Double input cannot cause an accidental duplicate purchase. |
 | VS-06 | Delivery, carrying and water | An order arrives at the correct plot; a visitor cannot collect it. Full storage never loses goods. Water costs time, not cash. |
 | VS-07 | One complete taffy process | Guided play always reaches 100%. Repeat without guidance. Interrupt and return without another charge or duplicate output. |
@@ -246,7 +296,7 @@ Watch a newcomer play without coaching. Record what they did, the point of hesit
 | Stock and sales | A trace of one order through delivery, batch, shelf and sale | Missing items, duplicate payouts and whether changes are visible |
 | Construction and staff | Placement rejection reasons, route and blockage inspection, adjustable capacities | Whether players can fix bottlenecks without a guide |
 | Economy and saves | Isolated scenarios for deadlines, recovery, reconnects and repeated actions | Fairness, lost progress and recovery without a soft lock |
-| Multiplayer and scale | Two-owner test, unauthorized visitor checks and measured cost of extra customers or machines | Whether the town stays responsive while shops grow |
+| Multiplayer and scale | Tests up to the eight-player target (eight plots, eight Grandpas), unauthorized visitor checks and measured cost of extra customers, employees or machines | Whether the town stays responsive while shops grow |
 
 Keep money, ownership, stock and reward decisions authoritative and separate from visual effects. Show us how to tune values without rewriting logic. Build only what the current milestone consumes. Never claim a simulated preview proves persistence, actual hardware behavior or multiplayer correctness.
 
@@ -265,10 +315,10 @@ Before editing, verify a restorable backup. After the director accepts a milesto
 
 ## 10. Next decisions for the director
 
-Only the first two questions belong in the next opening brief. Preserve the rest for the design interview.
+Only the first two questions belonged in the first opening brief (VS-01, now accepted). Preserve the rest for the design interview.
 
-1. **What does the title reveal?** Proposed: a view of the Style B candy tower, for example through its display window with Grandpa turning the sign; use a simpler still composition if necessary to test readability first. (VS-01 shipped a plain placeholder title; the reveal is a later design brief, and UI-01 rebuilds the title on the shared components.)
-2. **What should New Game do when a run exists?** Proposed trial: protect the run and use isolated test profiles. Never silently overwrite progress. Paid slots need no decision now.
+1. **What does the title reveal?** Proposed: a view of the Style B candy tower, for example through its display window with Grandpa turning the sign (v0.3 caution: the title must not give away that the scruffy old man is Grandpa, or the bench reveal is spoiled); use a simpler still composition if necessary to test readability first. (VS-01 shipped a plain placeholder title; the reveal is a later design brief, and UI-01 rebuilds the title on the shared components.)
+2. **What should New Game do when a run exists?** *Answered for the trial (decision 2026-12-14):* a player with a save sees only Continue; testers use preview scenarios. Never silently overwrite progress. Paid slots need no decision now.
 3. **How does a station feel?** Compare a close-up physical pull against a simpler guided interaction. Decide when ordinary quality can drop.
 4. **What is a tray worth?** Set pieces per tray, shelf units, packaging and checkout before balancing prices.
 5. **After automation, what does the owner still love doing?** Test specialization, redesign and product discovery before expanding the catalogue.

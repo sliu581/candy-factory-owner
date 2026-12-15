@@ -8,10 +8,35 @@ kept current; sections 3 to 6 are history from before VS-01 started.
 
 ## 1. Where things stand right now
 
-Last updated 2026-12-14, after Stone approved the 11 tower decisions. **A new session should
-confirm this state with Stone before doing anything.**
+Last updated 2026-12-14, after the opening cinematic and Grandpa NPC design update. **A new
+session should confirm this state with Stone before doing anything.**
 
-**Update (tower decisions applied, on branches, not merged):**
+**Update (opening cinematic, Grandpa NPC system, eight players; branch `opening-docs`, not
+merged, documentation only):**
+
+- Stone and GPT approved a new opening: New Game → cinematic (living room → Candy Land → aerial
+  village, scenery and starter tower → scruffy old man asleep on a bench) → ordinary controls →
+  arrow to the player's own sleeping Grandpa → manual wake and reveal → Grandpa walks to the
+  property by NPC navigation, the player follows freely (control never automated) → introduction
+  and tutorial offer. Also approved: one live, individually assigned Grandpa per player with
+  cosmetics and a `<PlayerUsername>'s GRANDPA` name tag; a premium store direction (Grandpa skins
+  at a 49 Robux target, name tag cosmetics; account-owned; not built in the trial); **eight players
+  per server**. Recorded in `DECISIONS.md` (five new rows) and `GAME_DESIGN.md` v0.3.
+- Branch **`opening-docs`** is stacked on `vs02a-brief` (which is on `tower-docs`), so merging it
+  merges all three. It changes `GAME_DESIGN.md`, `DECISIONS.md`, `ROADMAP.md`, `ARCHITECTURE.md`
+  (approved capacity + a "proposed" Grandpa section), this file and `DEV_LOG.md`, and adds
+  `docs/proposals/OPENING-GRANDPA-assessment.md` (conflicts, proposed solutions, VS-04 split,
+  environment scope, decisions D1 to D15). The VS-02a brief is **unchanged**, waiting for GPT's
+  review; a camera hand-over addition is proposed for after it.
+- Still pending and not answered here: **GPT's independent review of `tower-docs` and
+  `vs02a-brief`.** GPT should also review `opening-docs`.
+- Waiting on: Stone's decisions D1 to D15 (in the assessment, grouped by when they are needed);
+  GPT's cinematic brief (choreography, dialogue, timings, animation, cameras); GPT's UI-01 brief.
+- Nothing implemented: no code, animations, assets, uploads, Studio or experience-setting changes.
+  Read-only Studio MCP calls only (studio list, best-practice list, Roblox documentation).
+- UI-01 stays active, then VS-02a, then VS-02. VS-01 stays accepted.
+
+**Earlier update (tower decisions applied, on branches, not merged):**
 
 - Stone approved 11 tower decisions, recorded in `DECISIONS.md` on branch **`tower-docs`**:
   `GAME_DESIGN.md` v0.2, `ROADMAP.md` (VS-02a added), a "proposed, not approved" tower section in
@@ -117,7 +142,7 @@ so keep `main` checked out unless Stone says otherwise.
 - Stone can't find settings from vague menu descriptions. Prefer doing it yourself (with
   announcement) or give exact, verified click paths.
 
-## 6. Start of VS-01 checklist (only after Stone says "go")
+## 6. Start of VS-01 checklist (historical: completed, VS-01 accepted; not an instruction)
 
 1. `git pull` on `main`. Create and push tag `vs00-accepted` at aaee0da if it is missing.
 2. Announce, then snapshot: Studio File > Download a Copy → `backups/VS01-start.rbxl`.
@@ -135,7 +160,9 @@ From the review of `GAME_DESIGN.md` (not blocking VS-01):
 - Quality scoring and what quality affects; whether "never ruined ingredients" applies outside the
   guided lesson; which protection skipping the tutorial removes.
 - Trends: per server or global daily seed (global recommended, avoids server-hopping).
-- Plots and players per server; what visitors see of another player's Grandpa.
+- ~~Plots and players per server; what visitors see of another player's Grandpa.~~ Answered
+  2026-12-14: eight players per server; everyone sees every Grandpa and his cosmetics (see
+  `DECISIONS.md`). Interaction with someone else's Grandpa is still open (assessment D8).
 - Inventory model (hotbar size, carry limits, overflow).
 - Bankruptcy maths (25% not approved; avoid stranding a player with no station).
 - The visual reference images live in private ChatGPT links and unshared screenshots; ask Stone for

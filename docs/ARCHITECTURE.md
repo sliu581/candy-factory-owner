@@ -89,3 +89,39 @@ unchanged.
 - **Camera.** The tower camera is client-only: no new save requests or network messages.
 - **Cost is measured, not asserted.** World replication, streaming, memory and rendering are
   measured separately (VS-02a for the grey box, VS-02 for the dressed scene).
+
+## Server capacity (approved 2026-12-14)
+
+Target: **eight players per server**: eight owned plots, eight Grandpas, plus customers, employees
+and growing factories. The scale rules above apply unchanged; capacity is proven with measurements
+against a recorded baseline (server heartbeat and memory, client p50/p95 frame time on desktop and a
+real phone), never assumed. `Players.MaxPlayers` is an experience setting and changes only with
+Stone's announced yes (rule 11).
+
+## Proposed for the opening and the Grandpa NPC system (NOT approved; decide before VS-03/VS-04)
+
+Full reasoning, edge cases and open decisions: `docs/proposals/OPENING-GRANDPA-assessment.md`.
+Listed here so they are not lost; nothing below is binding until Stone records a decision.
+
+- **Intro state** (server-owned, saved at checkpoints): `cinematic` → `grandpaAsleep` → `walking`
+  → `offered` → `tutorial` / `skipped` / `completed`. Rejoining rebuilds from the saved state; only
+  an unfinished cinematic may replay. New Game commits only after the profile exists (VS01-02,
+  VS01-06).
+- **One `GrandpaService`** on the server: one record per Grandpa (owner, plot, bench, state,
+  cosmetics), one shared model template, no per-Grandpa scripts. Movement is server-owned; clients
+  only present (name tags, local hiding, owner-only dialogue, arrow).
+- **Ownership checks** on every Grandpa request: requester is the owner, in range, state allows
+  it, request id unseen. Non-owner clients hide the wake prompt; the server rejects them anyway.
+- **Plots and benches** are assigned together from one server queue (bench *n* belongs to plot
+  *n*); released only after the leaving player's save completes. A Grandpa is created when his
+  owner's profile has loaded and leaves with his owner (proposed).
+- **Navigation:** `PathfindingService` on the server for the bench-to-plot walk (paths cacheable,
+  recompute on `Path.Blocked`, stuck handling that never moves the player), authored waypoints for
+  the tower stairs. Grandpas do not collide with player characters or each other.
+- **Cinematic** is client-only playback of a design-authored shot list; the server requests
+  streaming around each shot (the character does not exist yet), and spawns the character on
+  "finished", "skipped" or a timeout. One client camera controller owns the camera, with explicit
+  hand-over between title, cinematic, follow, dialogue and work views.
+- **Cosmetics (post-trial):** entitlements and equipped selections live in a separate account
+  record keyed by UserId, never in the business save, so bankruptcy, resets and new playthroughs
+  never touch them. Applied by the server to the model; never read by gameplay code.
