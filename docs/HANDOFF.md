@@ -11,8 +11,14 @@ kept current; sections 3 to 6 are history from before VS-01 started.
 Last updated 2026-12-14, after the opening cinematic and Grandpa NPC design update. **A new
 session should confirm this state with Stone before doing anything.**
 
-**Update (opening cinematic, Grandpa NPC system, eight players; branch `opening-docs`, not
-merged, documentation only):**
+**Merged 2026-12-14:** `opening-docs` (with `vs02a-brief` and `tower-docs` stacked under it) was
+merged into `main` by Claude on Stone's explicit delegation. The approved decision rows are on `main`.
+The proposals in `docs/proposals/`, the "proposed" sections of `ARCHITECTURE.md` and the VS-02a brief
+are **still not approved**; merging did not change their status. Next: ENG-01 (documentation-only
+workflow reinforcement), which waited for this merge.
+
+**Update (opening cinematic, Grandpa NPC system, eight players; branch `opening-docs`,
+documentation only):**
 
 - Stone and GPT approved a new opening: New Game → cinematic (living room → Candy Land → aerial
   village, scenery and starter tower → scruffy old man asleep on a bench) → ordinary controls →

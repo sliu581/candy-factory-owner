@@ -2,6 +2,15 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · `opening-docs` merged into `main`
+
+- Merged by Claude on Stone's delegation (merge commit on `main`; clean, `main` was an ancestor).
+  This brings `tower-docs`, `vs02a-brief` and `opening-docs` onto `main`. Documentation only.
+- Proposals and the VS-02a brief are still not approved. GPT's reviews of them are still pending.
+- Next: ENG-01. Claude's proposed approach went to GPT for review. Stone answered its open
+  questions: tag-only checkpoints for docs-only briefs, the performance schedule in
+  `ARCHITECTURE.md`, and standing review items for GPT.
+
 ## 2026-12-14 · Opening cinematic and Grandpa NPC system: docs reconciled (nothing built)
 
 - Design update from Stone and GPT: New Game cinematic, sleeping Grandpa on a park bench, manual
