@@ -27,7 +27,7 @@ left untouched for that review.
 | C4 | **Camera ownership.** Title (VS-01), cinematic (VS-04), tower follow camera (VS-02a), station close-up (later) and dialogue framing all want the camera. The VS-02a brief only defines candidates and "restores default camera on exit". | VS-02a brief §2, §3 | One client camera controller with exclusive modes and explicit hand-over; the cinematic's last shot hands a pose to the follow camera with no snap. Proposed VS-02a additions in §4 below, **to apply after GPT's review**, not now. |
 | C5 | **The old man in the cinematic is a live NPC.** For continuity he should be the player's own Grandpa on his real bench, so the player's Grandpa and bench must exist and be streamed before shot 5. Other players (and their Grandpas) may appear in a live aerial shot. | Design update §B.5, §C | Spawn the player's Grandpa when their profile loads, before the cinematic. Whether other players may appear in shots: decision D10. |
 | C6 | **Arrival point.** The VS-02a brief and GPT's plan use an arrival point (+8, +34) and a Grandpa marker (−5, +22) in front of the tower. The player now spawns near a bench, not at the plot. | VS-02a brief §2, tower review | No change to VS-02a: those points remain the sightline test for arriving at the property behind Grandpa. Spawn location moves to VS-03 / VS-04. |
-| C7 | **Returning-player title behaviour.** `GAME_DESIGN.md` §3 said "start a new run or continue", but the trial decision is Continue-only for an existing save. | GAME_DESIGN §3, DECISIONS | Fixed in v0.3. Continue never plays the cinematic. |
+| C7 | **Returning-player title behaviour.** `GAME_DESIGN.md` §3 said "start a new run or continue", but the trial decision is Continue-only for an existing save. | GAME_DESIGN §3, DECISIONS | Fixed in v0.3. Continue never plays a cinematic that was completed or skipped; whether it replays one interrupted before it finished is open (D3). |
 | C8 | **Profile safety comes first.** VS01-02 (explicit `hasSave`) and VS01-06 (no handoff without a created profile) block VS-04. The cinematic must not start until the profile exists, or a player could finish it with nothing saved. | VS-01 report | First VS-04 sub-brief (VS-04a). |
 | C9 | **Cosmetics survive bankruptcy, resets and new playthroughs**, so they cannot live in the business save. | Design update §D | Separate account-level record (proposed in §3.8). Nothing built in the trial. |
 | C10 | **Players.MaxPlayers = 8** is an experience setting, visible on Stone's account (rule 11). | Design update §E | Announce and change only with Stone's yes, proposed during VS-03. |
@@ -43,7 +43,7 @@ The server already owns "intro state" (ARCHITECTURE, Authority). Proposed values
 
 | State | Saved? | Meaning | On rejoin (proposal, decision D5) |
 | --- | --- | --- | --- |
-| `cinematic` | yes, at New Game commit (after the profile is created) | New run started, cinematic not finished | Continue replays the cinematic once (skippable), then `grandpaAsleep` |
+| `cinematic` | yes, at New Game commit (after the profile is created) | New run started, cinematic not finished | Proposed, open under D3: Continue replays the interrupted cinematic once (skippable), then `grandpaAsleep`. A cinematic that was completed or skipped is never in this state and never replays automatically |
 | `grandpaAsleep` | yes | Spawned, Grandpa still on the bench | Spawn near the bench, arrow to Grandpa, no cinematic |
 | `walking` | yes, when woken | Woken and revealed; walking to the property | Grandpa is placed at the property, awake and waiting; arrow points to him. The walk is not repeated. |
 | `offered` | yes, on arrival | Introduction done, tutorial offered | Grandpa at the property; the offer reopens when the player approaches him |
@@ -137,8 +137,9 @@ design.
 - **Character respawn mid-walk:** Grandpa pauses, the arrow re-points to him; spawn location follows
   VS-03's spawn rules. Proposed: respawn at the player's plot during and after the walk, at the bench
   area before waking.
-- **Rejoin:** see §2. Grandpa is rebuilt from saved state, never replayed from the start, except the
-  unfinished cinematic (decision D5).
+- **Rejoin:** see §2. Grandpa is rebuilt from saved state, never replayed from the start (rejoin
+  states proposed under decision D5). A completed or skipped cinematic never replays automatically;
+  whether a cinematic interrupted before it finished replays is open (decision D3).
 - **Owner leaves:** proposed (decision D7): his Grandpa leaves too (fade out), so the world only
   holds Grandpas of present players (at most eight).
 
@@ -189,7 +190,7 @@ design.
 | --- | --- | --- | --- |
 | **VS-04a** Safe profile and intro state | Fix VS01-02 and VS01-06; real DEV data stores (Studio API access on, DEV only, with Stone's yes); evaluate ProfileStore; intro state from §2; `midIntro` preview scenarios | VS-01 | Unit tests and scenarios: new, returning, failed load, each intro state on rejoin; no gameplay without a saved profile |
 | **VS-04b** Grandpa NPC foundation | Reusable `GrandpaService`, one template, eight bench slots, ownership, name tags, sleeping pose (placeholder), spawn/remove with owner, collision groups | VS-03 (plots), VS-04a | Multi-client local test: each player gets exactly one Grandpa on the right bench, tags correct, non-owners cannot interact, leaving removes him; server cost measured with eight |
-| **VS-04c** Cinematic player and handoff | Shot-list player with placeholder shots on the existing scene, tag hiding, streaming per shot, timeout, skip/replay per D3, hand-over to the follow camera | VS-04a, VS-02a camera, UI-01 transitions | New Game → cinematic → ordinary control, on every input; Continue never plays it; interrupted cinematic per D3 |
+| **VS-04c** Cinematic player and handoff | Shot-list player with placeholder shots on the existing scene, tag hiding, streaming per shot, timeout, skip/replay per D3, hand-over to the follow camera | VS-04a, VS-02a camera, UI-01 transitions | New Game → cinematic → ordinary control, on every input; A completed or skipped cinematic never replays automatically. Interrupted cinematic recovery and optional manual replay remain open under D3. |
 | **VS-04d** Wake, reveal and walk | Arrow, owner-only wake, reveal dialogue (placeholder copy), bench-to-plot navigation, walk-away behaviour (D4), stuck handling, respawn and rejoin mid-walk | VS-04b, VS-02 route | Walk tests: follow, lag, overtake, wander off, reset mid-walk, rejoin mid-walk; eight walks at once; player input never overridden |
 | **VS-04e** Introduction and tutorial choice | Introduction at the property; accept, decline, reconsider, confirmed skip; stop at the first objective | VS-04d, UI-01 dialogue | The original VS-04 tests: accept, decline then reconsider, confirmed skip, returning save; one player's choice never affects another |
 
@@ -239,7 +240,9 @@ Needed before VS-04 briefs:
 - **D2** Name tags before the reveal: (a) hide only your own until woken, (b) hide all Grandpa tags
   from you until you have woken yours (recommended), (c) show all.
 - **D3** Cinematic: skippable the first time? Replay if interrupted before it finished (proposed:
-  yes, once)? Replayable later from a menu?
+  yes, once)? Replayable later from a menu? Not part of D3: a completed or skipped cinematic never
+  replays automatically (`GAME_DESIGN.md` §3, Continue never replays a completed or skipped
+  introduction).
 - **D4** Walk-away behaviour (§3.6 proposal).
 - **D5** Rejoin rules for each intro state (§2 proposal).
 - **D7** Does a Grandpa leave the world with his owner (proposed), or stay on the plot?

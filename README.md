@@ -29,6 +29,9 @@ log).
 | `src/server` | ServerScriptService > Server |
 | `src/client` | StarterPlayer > StarterPlayerScripts > Client |
 | `src/shared` | ReplicatedStorage > Shared |
+| `src/first` | ReplicatedFirst > Opening (runs first: the loading cover) |
+
+What each script does: `docs/MODULE_REGISTRY.md`. Checks to rerun: `docs/REGRESSION_TESTS.md`.
 
 Everything else in the place (models, map, lighting) is edited in Studio and saved with Studio's
 normal Save, plus a local snapshot in `backups/` before each milestone.

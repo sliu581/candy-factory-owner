@@ -2,6 +2,36 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-14 · ENG-01 workflow reinforcement drafted (documentation only)
+
+- Branch `eng01-workflow` from tag `eng01-start` (`4a0e096`). No code, Studio or experience changes.
+- New: `docs/MODULE_REGISTRY.md` (8 scripts and modules, 2 remotes, data and owners, checked
+  against the code) and `docs/REGRESSION_TESTS.md` (rows R-01 to R-43 from VS-01's tests, the
+  lead designer's checks and the open items).
+- `CLAUDE.md`: repository checks and status words at session start; registry and regression file
+  in the reading list; docs-only checkpoint exception; rule 12 (keep the registry true); brief
+  checklist (absorbs the scale note); review checklist; report template lines. `AGENTS.md` points
+  Codex to the same rules.
+- `ARCHITECTURE.md`: performance schedule, VS-02a onward, no invented targets.
+- Drift fixed: `README.md` lacked `src/first`; the VS-01 report's scale note still said 64 request
+  ids (now a dated correction); the roadmap still placed the VS-02a brief on its old branch.
+- Checks: `lune run tests/run` 54 passed; StyLua, Selene and `rojo build` clean (code unchanged).
+- GPT's independent reviews of ENG-01 and the merged `opening-docs`: direction accepted, rule 12
+  kept. Fixed on the same branch: ENG01-01 (blocking; R-11 now sends the forged New Game while the
+  returning player is still on the title), ENG01-02 (R-14 and R-16 name scenario `fresh`),
+  ENG01-03 (`HANDOFF.md` section 1 rewritten as one current table using the status words; earlier
+  versions moved to a new section 8), OPENING-01 (a completed or skipped cinematic never replays
+  automatically; interrupted-cinematic recovery stays open under D3; no new decision), OPENING-02
+  (VS-02a §11 item 5 marks eight players and Grandpa visibility as answered). VS-02a stays an
+  unapproved draft.
+- GPT's re-check: ENG01-01 to 03 and OPENING-02 closed; R-11's original pass stands. OPENING-01
+  still had four absolute "Continue never plays the cinematic" or "except the unfinished cinematic"
+  statements (`GAME_DESIGN.md` Title row; assessment C7, Rejoin bullet, VS-04c row). Each now says
+  a completed or skipped cinematic never replays and interrupted replay is open under D3.
+- GPT verified `5a5a750`; one last wording fix in the VS-04c row (it no longer rules out optional
+  manual replay from a menu, which stays open under D3). All findings closed; GPT recommends merge.
+- Next: Stone's approval to merge `eng01-workflow`.
+
 ## 2026-12-14 · `opening-docs` merged into `main`
 
 - Merged by Claude on Stone's delegation (merge commit on `main`; clean, `main` was an ancestor).

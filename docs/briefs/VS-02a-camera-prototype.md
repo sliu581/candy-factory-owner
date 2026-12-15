@@ -209,9 +209,13 @@ HUD, deliveries, carrying logic, water, stations, saving, data stores, multiplay
    with one deliberate pan" (criterion 8). This brief uses the lead designer's version. Stone to
    confirm.
 4. **Gamepad and phone available for testing.** Does Stone have a controller and which phone?
-5. **Before VS-02 production (not blocking VS-02a):** plot readiness definition, target players per
-   server, visitor access to the tower interior, whether visitors see another owner's Grandpa, and
-   the trial world boundary.
+5. **Before VS-02 production (not blocking VS-02a):** plot readiness definition, ~~target players
+   per server~~, visitor access to the tower interior, ~~whether visitors see another owner's
+   Grandpa~~, and the trial world boundary.
+   *Answered 2026-12-14 (`DECISIONS.md`):* **eight players per server** (server capacity row), and
+   **other players do see each owner's Grandpa**, as a live NPC with his equipped cosmetics and name
+   tag (Grandpa NPC system row). How visitors may interact with someone else's Grandpa is still open
+   (assessment D8). The other items in this point stay open.
 6. **Dimension changes.** If the prototype shows a dimension should change (for example stair
    width or ceiling height), Claude proposes it with the evidence; nothing in the plan is changed
    without Stone's approval.

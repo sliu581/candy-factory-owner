@@ -14,20 +14,49 @@ the project's memory. If a rule here conflicts with a chat message, ask Stone be
 
 Stone carries briefs and results between the two AIs. Neither AI assumes it can see the other's chat.
 
-## Read before working
+## Session start
 
-At the start of every session, before planning or editing:
+At the start of every session, before planning or editing.
+
+**First, check the repository state** and say it in your first reply:
+
+1. `git status -sb`: which branch is checked out, and whether anything is uncommitted.
+2. `git log -1 --oneline`: the latest commit.
+3. `git branch -a --no-merged main`: branches not yet on `main`. For each one that holds
+   documentation, say in one line what it decides or proposes (read it with `git log` and
+   `git show`; do not check it out).
+
+Codex has no network access: it reads local refs only, so it says that the branch list may be out
+of date. Anything uncommitted, or a branch whose status is unclear, is a question for Stone before
+work starts.
+
+**Then read, in this order:**
 
 1. This file.
 2. `docs/DECISIONS.md`: the latest confirmed decisions. The newest decision wins.
 3. `docs/ROADMAP.md`: which milestone is active and what is out of scope.
 4. `docs/ARCHITECTURE.md`: the approved technical architecture.
-5. The sections of `docs/GAME_DESIGN.md` that touch the system you are working on.
-6. The newest entries in `docs/DEV_LOG.md`.
-7. `docs/HANDOFF.md` and any brief in `docs/briefs/` for the active milestone.
+5. `docs/MODULE_REGISTRY.md`: every existing module, what it owns and how to reach it.
+6. The sections of `docs/GAME_DESIGN.md` that touch the system you are working on.
+7. The newest entries in `docs/DEV_LOG.md`.
+8. `docs/HANDOFF.md` and any brief in `docs/briefs/` for the active milestone.
+9. `docs/REGRESSION_TESTS.md` before writing or reviewing a brief or a report.
 
 Do not rely on remembering earlier conversations. If something you need is not written in these
 files, ask instead of guessing.
+
+**Status words.** Everything you rely on has exactly one of these, and briefs, reports and
+`HANDOFF.md` use only these:
+
+| Status | Means |
+| --- | --- |
+| Approved | A row in `docs/DECISIONS.md` on `main` |
+| Approved, not merged | A row in `docs/DECISIONS.md` on a branch not yet merged into `main` |
+| Proposed | Anything else: proposals, draft briefs, chat agreements not yet recorded |
+| Implemented | Code merged into `main`, with the milestone's `-accepted` tag |
+
+Something Stone confirms in chat is Proposed until it is a `DECISIONS.md` row. A docs branch that
+records approved decisions is merged promptly, so the other AI, which reads `main`, sees them.
 
 ## Engineering standard
 
@@ -38,10 +67,11 @@ files, ask instead of guessing.
 2. **Research before choosing.** For anything that touches scale (inventory, factory simulation,
    saving, replication, NPC movement, mobile performance), check Roblox documentation and
    established community solutions first, and cite them in the brief.
-3. **Anticipate scale without building for it early.** Every brief includes a Scale note: expected
-   cost at target size (server memory and CPU, network traffic, save requests, mobile frame time),
-   the approach chosen, alternatives rejected, sources. Don't build for 10,000 machines before the
-   first machine works, but never choose an architecture that forces a rebuild later.
+3. **Anticipate scale without building for it early.** Every brief includes a Scale note (item 6 of
+   the brief checklist below): expected cost at target size, the approach chosen, alternatives
+   rejected, sources. Don't build for 10,000 machines before the first machine works, but never
+   choose an architecture that forces a rebuild later. When each kind of measurement starts is in
+   `docs/ARCHITECTURE.md` (performance schedule).
 4. **Proof, not claims.** Performance is demonstrated with measurements against a recorded baseline.
    Never claim a Studio preview proves persistence, real-device behavior or multiplayer correctness.
 
@@ -56,6 +86,8 @@ files, ask instead of guessing.
 4. **One AI connected to Studio at a time.**
 5. **Checkpoint before every brief:** a Git tag (`vs01-start`) plus a local place file snapshot
    (Studio: File > Download a Copy, `backups/VS01-start.rbxl`). After acceptance tag `vs01-accepted`.
+   Exception: a brief that changes only documentation (no code, no Studio, no experience settings)
+   needs only the Git tag (decision 2026-12-14). Every other brief keeps the snapshot.
 6. **Exactly one DEV experience, ever.** Saving never creates a new experience. Code is saved with
    Git; the world is saved with Studio's normal Save into the same DEV experience plus a local
    `.rbxl` snapshot. Never "Publish as new experience" and never copy the experience as a backup.
@@ -73,6 +105,42 @@ files, ask instead of guessing.
     and anything that changes the Recent list or experience settings. Say what will appear where,
     then wait. Before claiming nothing was created or changed, verify it in Studio's logs and say
     what was checked.
+12. **Keep the module registry true.** A branch that adds, removes or moves a script, changes what a
+    module is responsible for, adds a public function or remote, or changes who owns a piece of
+    state updates `docs/MODULE_REGISTRY.md` in the same branch.
+
+## Brief checklist
+
+Every implementation brief has a technical section that answers these points before Stone approves
+it. The lead designer writes the design part; Claude writes this section. A documentation-only brief
+answers items 1, 2, 4 and 7 only.
+
+1. **Reuse.** Which existing modules and systems (by `MODULE_REGISTRY.md` name) this builds on.
+2. **Modules.** Which modules are added and which are changed.
+3. **Duplication and dependencies.** Anything that would duplicate an existing system, and any
+   dependency conflict or loop it could create.
+4. **Regression risk.** What could break, and which `REGRESSION_TESTS.md` rows are rerun.
+5. **Server and client.** What the server decides and what the client only shows or requests.
+6. **Scale note** at the target of eight players per server: server memory and CPU, network
+   traffic, save requests, mobile frame time; the approach chosen, alternatives rejected, sources;
+   which measurements this milestone takes (`ARCHITECTURE.md`, performance schedule). Never a number
+   that was not measured.
+7. **Verification.** How each acceptance criterion is checked (automated, Studio, manual, device),
+   and which new rows go into `REGRESSION_TESTS.md`.
+
+## Review checklist
+
+Claude maintains and tests the implementation. The lead designer verifies it independently and
+returns findings as a list with file, line, and blocking or non-blocking. Stone gives final
+approval. Besides design and correctness, every independent review checks (decision 2026-12-14):
+
+1. **Registry accuracy.** `MODULE_REGISTRY.md` matches the diff.
+2. **Reuse.** Nothing rebuilds a system that already exists.
+3. **Dependency integrity.** No new dependency loops; server-only code is not reachable from the
+   client; shared modules stay free of server-only services.
+4. **Regression coverage.** The rows the brief named were run; new behaviour has new rows.
+5. **Performance.** The scale note is answered, and measurements are given where the performance
+   schedule calls for them.
 
 ## Required report after every approved change
 
@@ -82,11 +150,13 @@ What changed, where, and who owns the next edit:
 How the director can reproduce it from a clean start:
 What design can adjust without touching business logic:
 Evidence: screenshots or clip, input used, observed vs expected:
-Tests passed / failed / not run; known limitations:
+Tests passed / failed / not run (by REGRESSION_TESTS.md row); known limitations:
+Module registry: updated, or why no change was needed:
 Scale note:
 Rollback instructions and next decision needed:
 STOP: awaiting director approval.
 ```
 
 After a milestone is accepted: update `docs/DEV_LOG.md`, record new decisions in
-`docs/DECISIONS.md`, update `docs/ROADMAP.md`, tag the checkpoint.
+`docs/DECISIONS.md`, update `docs/ROADMAP.md` and the "Last result" column of
+`docs/REGRESSION_TESTS.md`, tag the checkpoint.

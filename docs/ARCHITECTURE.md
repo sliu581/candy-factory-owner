@@ -98,14 +98,38 @@ against a recorded baseline (server heartbeat and memory, client p50/p95 frame t
 real phone), never assumed. `Players.MaxPlayers` is an experience setting and changes only with
 Stone's announced yes (rule 11).
 
+## Performance schedule (decision 2026-12-14, ENG-01)
+
+When each kind of measurement starts. It schedules the rules above; it adds no targets. A target
+appears only in a milestone's brief, is approved with that brief, and is checked against a recorded
+baseline. Results go in the milestone's report; this section lists where each baseline lives once
+it exists. A separate performance document is created only if the measurements outgrow this.
+
+| Milestone | First measured here | Baseline recorded in |
+| --- | --- | --- |
+| VS-01, UI-01 | Nothing measured: screens only, covered by the brief's scale note | n/a |
+| VS-02a | First client baseline: Roblox's default camera on the grey-box tower, then the custom camera's own cost per frame (p50 and p95 frame time), client memory in and out of the tower; server memory and part count of the grey box | VS-02a report (brief not yet approved) |
+| VS-02 | The dressed Style B scene: streaming, client memory, rendering, compared with the VS-02a grey box | VS-02 report |
+| VS-03 | First server baseline with eight plots and several players: server heartbeat, server memory, network traffic per player | VS-03 report |
+| VS-04 | Server cost of eight live Grandpas moving with navigation at once | VS-04 report (or its NPC sub-brief if the proposed split is approved) |
+| VS-07 onward | Server cost of the factory on the shared clock, per station, as stations are added | Each milestone's report |
+| Before staff and multi-station factories | Server and mobile budgets, and the stress test required above | Its own brief |
+| Before VS-12 | Real phone and tablet frame time across the whole trial | VS-12 report |
+
+Rules: measure on desktop and, wherever the brief says so, a real phone; the Studio emulator never
+stands in for phone frame time. A milestone that touches an already-measured area re-measures it
+and compares with the baseline. If a measurement cannot be taken, the report says "not measured" and
+why.
+
 ## Proposed for the opening and the Grandpa NPC system (NOT approved; decide before VS-03/VS-04)
 
 Full reasoning, edge cases and open decisions: `docs/proposals/OPENING-GRANDPA-assessment.md`.
 Listed here so they are not lost; nothing below is binding until Stone records a decision.
 
 - **Intro state** (server-owned, saved at checkpoints): `cinematic` → `grandpaAsleep` → `walking`
-  → `offered` → `tutorial` / `skipped` / `completed`. Rejoining rebuilds from the saved state; only
-  an unfinished cinematic may replay. New Game commits only after the profile exists (VS01-02,
+  → `offered` → `tutorial` / `skipped` / `completed`. Rejoining rebuilds from the saved state. A
+  completed or skipped cinematic never replays automatically; whether one interrupted before it
+  finished replays is open (assessment D3). New Game commits only after the profile exists (VS01-02,
   VS01-06).
 - **One `GrandpaService`** on the server: one record per Grandpa (owner, plot, bench, state,
   cosmetics), one shared model template, no per-Grandpa scripts. Movement is server-owned; clients
