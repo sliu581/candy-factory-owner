@@ -43,7 +43,7 @@ The server already owns "intro state" (ARCHITECTURE, Authority). Proposed values
 
 | State | Saved? | Meaning | On rejoin (proposal, decision D5) |
 | --- | --- | --- | --- |
-| `cinematic` | yes, at New Game commit (after the profile is created) | New run started, cinematic not finished | Continue replays the cinematic once (skippable), then `grandpaAsleep` |
+| `cinematic` | yes, at New Game commit (after the profile is created) | New run started, cinematic not finished | Proposed, open under D3: Continue replays the interrupted cinematic once (skippable), then `grandpaAsleep`. A cinematic that was completed or skipped is never in this state and never replays automatically |
 | `grandpaAsleep` | yes | Spawned, Grandpa still on the bench | Spawn near the bench, arrow to Grandpa, no cinematic |
 | `walking` | yes, when woken | Woken and revealed; walking to the property | Grandpa is placed at the property, awake and waiting; arrow points to him. The walk is not repeated. |
 | `offered` | yes, on arrival | Introduction done, tutorial offered | Grandpa at the property; the offer reopens when the player approaches him |
@@ -239,7 +239,9 @@ Needed before VS-04 briefs:
 - **D2** Name tags before the reveal: (a) hide only your own until woken, (b) hide all Grandpa tags
   from you until you have woken yours (recommended), (c) show all.
 - **D3** Cinematic: skippable the first time? Replay if interrupted before it finished (proposed:
-  yes, once)? Replayable later from a menu?
+  yes, once)? Replayable later from a menu? Not part of D3: a completed or skipped cinematic never
+  replays automatically (`GAME_DESIGN.md` §3, Continue never replays a completed or skipped
+  introduction).
 - **D4** Walk-away behaviour (§3.6 proposal).
 - **D5** Rejoin rules for each intro state (§2 proposal).
 - **D7** Does a Grandpa leave the world with his owner (proposed), or stay on the plot?

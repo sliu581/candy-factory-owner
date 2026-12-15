@@ -4,81 +4,31 @@ Written 2026-12-14 (Stone's time 8:40 AM Pacific) at the end of a multi-hour pla
 session between Stone (creative director), Claude (lead programmer) and ChatGPT/Codex (lead
 designer). It moves the work from a claude.ai project thread to a Claude Code session on Stone's PC.
 Read `CLAUDE.md` first; this file gives the story and the current state behind it. Section 1 is
-kept current; sections 3 to 6 are history from before VS-01 started.
+kept current and is the only part that describes the present state; sections 3 to 6 are history
+from before VS-01 started, and section 8 keeps earlier versions of section 1.
 
 ## 1. Where things stand right now
 
-Last updated 2026-12-14, after the opening cinematic and Grandpa NPC design update. **A new
-session should confirm this state with Stone before doing anything.**
+Last updated 2026-12-14, after GPT's reviews of ENG-01 and `opening-docs`. **A new session runs
+the session-start checks in `CLAUDE.md` and confirms this state with Stone before doing anything.**
+Status words are the four defined in `CLAUDE.md`. Earlier versions of this section, kept for
+history only, are in section 8.
 
-**ENG-01 (2026-12-14, in progress):** documentation-only workflow reinforcement on branch
-`eng01-workflow` (checkpoint tag `eng01-start`, tag only, as allowed for docs-only briefs). Adds
-`docs/MODULE_REGISTRY.md` and `docs/REGRESSION_TESTS.md`, session-start checks, status words, brief
-and review checklists in `CLAUDE.md`, and a performance schedule in `ARCHITECTURE.md`. Status:
-**awaiting GPT's independent review, then Stone's approval.** GPT's review of the merged
-`opening-docs` (diff `5b02670..6b1b7d2`) is also still pending. UI-01 stays the active milestone.
-
-**Merged 2026-12-14:** `opening-docs` (with `vs02a-brief` and `tower-docs` stacked under it) was
-merged into `main` by Claude on Stone's explicit delegation. The approved decision rows are on `main`.
-The proposals in `docs/proposals/`, the "proposed" sections of `ARCHITECTURE.md` and the VS-02a brief
-are **still not approved**; merging did not change their status. Next: ENG-01 (documentation-only
-workflow reinforcement), which waited for this merge.
-
-**Update (opening cinematic, Grandpa NPC system, eight players; branch `opening-docs`,
-documentation only):**
-
-- Stone and GPT approved a new opening: New Game → cinematic (living room → Candy Land → aerial
-  village, scenery and starter tower → scruffy old man asleep on a bench) → ordinary controls →
-  arrow to the player's own sleeping Grandpa → manual wake and reveal → Grandpa walks to the
-  property by NPC navigation, the player follows freely (control never automated) → introduction
-  and tutorial offer. Also approved: one live, individually assigned Grandpa per player with
-  cosmetics and a `<PlayerUsername>'s GRANDPA` name tag; a premium store direction (Grandpa skins
-  at a 49 Robux target, name tag cosmetics; account-owned; not built in the trial); **eight players
-  per server**. Recorded in `DECISIONS.md` (five new rows) and `GAME_DESIGN.md` v0.3.
-- Branch **`opening-docs`** is stacked on `vs02a-brief` (which is on `tower-docs`), so merging it
-  merges all three. It changes `GAME_DESIGN.md`, `DECISIONS.md`, `ROADMAP.md`, `ARCHITECTURE.md`
-  (approved capacity + a "proposed" Grandpa section), this file and `DEV_LOG.md`, and adds
-  `docs/proposals/OPENING-GRANDPA-assessment.md` (conflicts, proposed solutions, VS-04 split,
-  environment scope, decisions D1 to D15). The VS-02a brief is **unchanged**, waiting for GPT's
-  review; a camera hand-over addition is proposed for after it.
-- Still pending and not answered here: **GPT's independent review of `tower-docs` and
-  `vs02a-brief`.** GPT should also review `opening-docs`.
-- Waiting on: Stone's decisions D1 to D15 (in the assessment, grouped by when they are needed);
-  GPT's cinematic brief (choreography, dialogue, timings, animation, cameras); GPT's UI-01 brief.
-- Nothing implemented: no code, animations, assets, uploads, Studio or experience-setting changes.
-  Read-only Studio MCP calls only (studio list, best-practice list, Roblox documentation).
-- UI-01 stays active, then VS-02a, then VS-02. VS-01 stays accepted.
-
-**Earlier update (tower decisions applied, on branches, not merged):**
-
-- Stone approved 11 tower decisions, recorded in `DECISIONS.md` on branch **`tower-docs`**:
-  `GAME_DESIGN.md` v0.2, `ROADMAP.md` (VS-02a added), a "proposed, not approved" tower section in
-  `ARCHITECTURE.md`, the original proposal marked applied in `docs/proposals/`, and GPT's review,
-  floor plan and the Style B concept copied into `docs/design/`. All dimensions stay provisional
-  until VS-02a validates them.
-- The VS-02a camera prototype brief is drafted for review on branch **`vs02a-brief`** (built on
-  `tower-docs`): `docs/briefs/VS-02a-camera-prototype.md`. Not approved. Order: UI-01 first, then
-  VS-02a, then VS-02 (decision 8).
-- UI-01 stays the active milestone; GPT's next design priority is the Style B logo and interface
-  components.
-- Waiting on: GPT's review of both branches; Stone's merge; GPT's UI-01 brief; the open decisions
-  in the VS-02a brief §11.
-- The table below is the state before this update; rows on the tower, camera prototype, "waiting
-  on", "confirmed by Stone" and "next action" are superseded by the bullets above.
-
-| Item | State |
-| --- | --- |
-| VS-00 setup and dry run | **Done and accepted** (tag `vs00-accepted`). |
-| VS-01 loading and title | **Accepted by Stone 2026-12-14** (tag `vs01-accepted`) and **merged into `main`**. Checkpoint `vs01-start`, snapshot `backups/VS01-start.rbxl`. Report: `docs/reports/VS-01-implementation-report.md`. |
-| UI-01 (the active milestone) | **Planning only. No UI-01 brief is approved, nothing is implemented, uploaded or changed in Studio.** GPT made mockups (title, loading, failed load, component sheet, widescreen versions; its files are in its own workspace, not this repository). Stone chose art direction **Style B** (premium 3D candy world). The proposed look, fonts (Fredoka One, Builder Sans Bold), tokens and focus-ring approach are in GPT's UI-01 notes; the open technical points are the focus-ring hit area, the scenery image size limit (**untested; needs one announced test upload before final art**), logo as an image, and one scaled design canvas. No uploads are authorized. |
-| Starter candy tower | A new direction from Stone: a free, identical, two-storey candy tower (shop on the ground floor, workshop upstairs, underground a possible later upgrade), in Style B. **Proposal file: `docs/proposals/STARTER-TOWER-revision.md` on branch `tower-proposal`** (commit `ffe33f0`, **not merged, not approved**; read it with `git show origin/tower-proposal:docs/proposals/STARTER-TOWER-revision.md`). It lists what Stone confirmed, the conflicts with `GAME_DESIGN.md`, a revised tutorial flow, VS-02 and roadmap changes and the technical impact. No approved document has been changed by it yet. |
-| Camera prototype (VS-02a) | **Approved by Stone as the first step before any VS-02 coding. Not started, no brief.** Goal: Option C, a physically continuous two-floor tower with a custom camera sized to the real interior. Fallback if it fails: a separate interior or a fixed-angle indoor camera. Needs a brief naming Claude as owner of the world objects, a checkpoint tag and Studio snapshot, and Stone's go-ahead. |
-| Waiting on | (1) GPT: floor plan with real dimensions in studs (avatar is about 5 tall), where deliveries land, where the sink goes. (2) GPT: review of the tower proposal. (3) Stone: the Style B concept images (Claude has never seen them; links in `GAME_DESIGN.md` §4 need Stone's account). (4) Stone's answers: does the camera prototype go before, alongside or after UI-01? Does Grandpa explain rent and upkeep in dialogue only (suggested) or does one simple bill exist in the trial? Who is rent paid to and how often? |
-| Confirmed by Stone (not yet in `DECISIONS.md`) | Rent and upkeep both exist (Grandpa explains both; upkeep grows with specific upgrades). VS-02 grows to the tower plus the surrounding world in Style B themes, rougher at first with room to improve. The property is no longer worn, cramped or faded; Grandpa himself is still scruffy. Record these in `DECISIONS.md` when the proposal is applied. |
-| Studio state | Edit mode. `ServerStorage.DevSettings` Scenario is `fresh`. Studio API access is OFF. |
-| Studio MCP | **Connected** to Claude Code on Stone's PC; used for VS-01 playtests, console output and screenshots. |
-| Lead designer access | **Resolved 2026-12-14.** Codex reads the repository directly at `C:\Users\Admin\Documents\CandyFactoryOwner` (read-only); its own workspace `AGENTS.md` now points there. GPT can review code, docs and Git history, not only reports. It still cannot drive Studio. |
-| Next action | Get GPT's floor plan and review of the tower proposal, plus Stone's answers above. Then: apply the approved changes to `GAME_DESIGN.md`, `ROADMAP.md`, `DECISIONS.md` and `ARCHITECTURE.md`; write the camera prototype brief; GPT writes the UI-01 brief. The VS-01 carry-forward list (in the VS-01 report) is what UI-01 inherits. |
+| Item | Status | State |
+| --- | --- | --- |
+| VS-00 setup and dry run | Implemented | Accepted, tag `vs00-accepted`. |
+| VS-01 loading and title | Implemented | Accepted, tag `vs01-accepted`, merged into `main`. Report and carry-forward list: `docs/reports/VS-01-implementation-report.md`. Not reopened by the opening cinematic. |
+| UI-01 interface foundation | Proposed (active milestone, planning only) | **The active game milestone.** No brief approved; nothing implemented, uploaded or changed in Studio. Art direction Style B is Approved. GPT's mockups and UI-01 notes are in GPT's own workspace. Open technical points: focus-ring hit area, scenery image size limit (untested; needs one announced test upload before final art), logo as an image, one scaled design canvas. No uploads authorized. Inherits the VS-01 carry-forward items listed in `ROADMAP.md`. |
+| ENG-01 workflow reinforcement | Proposed (on branch `eng01-workflow`, documentation only) | Checkpoint tag `eng01-start` (tag only, docs-only brief). GPT reviewed it and accepted the direction (rule 12 kept); findings ENG01-01 to 03 are fixed on the branch and wait for GPT's targeted re-check, then Stone's approval and merge. A side task: it does not change the milestone order. |
+| `opening-docs` (tower decisions, VS-02a draft, opening and eight players) | Approved decision rows are on `main` | Merged into `main` 2026-12-14 by Claude on Stone's delegation (`6b1b7d2`; includes the former `tower-docs` and `vs02a-brief` branches). GPT has since reviewed it and accepted the direction; findings OPENING-01 and 02 are fixed on `eng01-workflow`. Proposals in `docs/proposals/` and the "proposed" sections of `ARCHITECTURE.md` stay Proposed. |
+| Starter candy tower | Approved (11 tower decisions in `DECISIONS.md`) | Free, identical two-storey Style B tower; dimensions provisional until VS-02a validates them. Plan and concept: `docs/design/`. The branch `tower-proposal` holds the first draft of the proposal only; it is superseded by `docs/proposals/STARTER-TOWER-revision.md` on `main` and can be deleted. |
+| VS-02a camera prototype | Proposed (draft brief, not approved) | `docs/briefs/VS-02a-camera-prototype.md`. Runs after UI-01 (tower decision 8). Open decisions in its §11. Needs Stone's approval, a checkpoint tag and Studio snapshot before any work. |
+| Opening cinematic and Grandpa NPC system | Approved design rows; implementation Proposed | Decisions in `DECISIONS.md`; reasoning, proposed VS-04 split and open decisions D1 to D15 in `docs/proposals/OPENING-GRANDPA-assessment.md`. Eight players per server is Approved. |
+| Waiting on | | Stone: decisions D1 to D15 (grouped by when needed in the assessment). GPT: targeted re-check of the ENG-01 corrections; the cinematic brief (choreography, dialogue, timings, animation, cameras); the UI-01 brief. Stone: the original visual reference images before UI-01 visual sign-off. |
+| Studio state | | Edit mode. `ServerStorage.DevSettings` Scenario is `fresh`. Studio API access is OFF. |
+| Studio MCP | | Connected to Claude Code on Stone's PC; used for playtests, console output and screenshots. |
+| Lead designer access | | Codex reads the repository directly at `C:\Users\Admin\Documents\CandyFactoryOwner` (read-only, local refs only). It cannot drive Studio. |
+| Next action | | GPT re-checks the ENG-01 corrections; Stone approves and merges `eng01-workflow` (or delegates it). Then GPT's UI-01 brief. |
 
 Working rules worth repeating: Claude owns git; Stone merges to `main` (or delegates it explicitly, as
 for VS-01); anything that shows up in Studio or on Stone's Roblox account is announced first and
@@ -180,3 +130,80 @@ From the review of `GAME_DESIGN.md` (not blocking VS-01):
 - Bankruptcy maths (25% not approved; avoid stranding a player with no station).
 - The visual reference images live in private ChatGPT links and unshared screenshots; ask Stone for
   the originals before UI-01 visual sign-off.
+
+## 8. Earlier states of section 1 (history only; superseded by section 1)
+
+Kept so nothing is lost. Branch statuses, "waiting on" items and questions below were current when
+written and are now answered or superseded; do not act on them.
+
+*Previous section 1, as last updated 2026-12-14 after the opening cinematic and Grandpa NPC design
+update and the `opening-docs` merge:*
+
+**ENG-01 (2026-12-14, in progress):** documentation-only workflow reinforcement on branch
+`eng01-workflow` (checkpoint tag `eng01-start`, tag only, as allowed for docs-only briefs). Adds
+`docs/MODULE_REGISTRY.md` and `docs/REGRESSION_TESTS.md`, session-start checks, status words, brief
+and review checklists in `CLAUDE.md`, and a performance schedule in `ARCHITECTURE.md`. Status:
+**awaiting GPT's independent review, then Stone's approval.** GPT's review of the merged
+`opening-docs` (diff `5b02670..6b1b7d2`) is also still pending. UI-01 stays the active milestone.
+
+**Merged 2026-12-14:** `opening-docs` (with `vs02a-brief` and `tower-docs` stacked under it) was
+merged into `main` by Claude on Stone's explicit delegation. The approved decision rows are on `main`.
+The proposals in `docs/proposals/`, the "proposed" sections of `ARCHITECTURE.md` and the VS-02a brief
+are **still not approved**; merging did not change their status. Next: ENG-01 (documentation-only
+workflow reinforcement), which waited for this merge.
+
+**Update (opening cinematic, Grandpa NPC system, eight players; branch `opening-docs`,
+documentation only):**
+
+- Stone and GPT approved a new opening: New Game → cinematic (living room → Candy Land → aerial
+  village, scenery and starter tower → scruffy old man asleep on a bench) → ordinary controls →
+  arrow to the player's own sleeping Grandpa → manual wake and reveal → Grandpa walks to the
+  property by NPC navigation, the player follows freely (control never automated) → introduction
+  and tutorial offer. Also approved: one live, individually assigned Grandpa per player with
+  cosmetics and a `<PlayerUsername>'s GRANDPA` name tag; a premium store direction (Grandpa skins
+  at a 49 Robux target, name tag cosmetics; account-owned; not built in the trial); **eight players
+  per server**. Recorded in `DECISIONS.md` (five new rows) and `GAME_DESIGN.md` v0.3.
+- Branch **`opening-docs`** is stacked on `vs02a-brief` (which is on `tower-docs`), so merging it
+  merges all three. It changes `GAME_DESIGN.md`, `DECISIONS.md`, `ROADMAP.md`, `ARCHITECTURE.md`
+  (approved capacity + a "proposed" Grandpa section), this file and `DEV_LOG.md`, and adds
+  `docs/proposals/OPENING-GRANDPA-assessment.md` (conflicts, proposed solutions, VS-04 split,
+  environment scope, decisions D1 to D15). The VS-02a brief is **unchanged**, waiting for GPT's
+  review; a camera hand-over addition is proposed for after it.
+- Still pending and not answered here: **GPT's independent review of `tower-docs` and
+  `vs02a-brief`.** GPT should also review `opening-docs`.
+- Waiting on: Stone's decisions D1 to D15 (in the assessment, grouped by when they are needed);
+  GPT's cinematic brief (choreography, dialogue, timings, animation, cameras); GPT's UI-01 brief.
+- Nothing implemented: no code, animations, assets, uploads, Studio or experience-setting changes.
+  Read-only Studio MCP calls only (studio list, best-practice list, Roblox documentation).
+- UI-01 stays active, then VS-02a, then VS-02. VS-01 stays accepted.
+
+**Earlier update (tower decisions applied, on branches, not merged):**
+
+- Stone approved 11 tower decisions, recorded in `DECISIONS.md` on branch **`tower-docs`**:
+  `GAME_DESIGN.md` v0.2, `ROADMAP.md` (VS-02a added), a "proposed, not approved" tower section in
+  `ARCHITECTURE.md`, the original proposal marked applied in `docs/proposals/`, and GPT's review,
+  floor plan and the Style B concept copied into `docs/design/`. All dimensions stay provisional
+  until VS-02a validates them.
+- The VS-02a camera prototype brief is drafted for review on branch **`vs02a-brief`** (built on
+  `tower-docs`): `docs/briefs/VS-02a-camera-prototype.md`. Not approved. Order: UI-01 first, then
+  VS-02a, then VS-02 (decision 8).
+- UI-01 stays the active milestone; GPT's next design priority is the Style B logo and interface
+  components.
+- Waiting on: GPT's review of both branches; Stone's merge; GPT's UI-01 brief; the open decisions
+  in the VS-02a brief §11.
+- The table below is the state before this update; rows on the tower, camera prototype, "waiting
+  on", "confirmed by Stone" and "next action" are superseded by the bullets above.
+
+| Item | State |
+| --- | --- |
+| VS-00 setup and dry run | **Done and accepted** (tag `vs00-accepted`). |
+| VS-01 loading and title | **Accepted by Stone 2026-12-14** (tag `vs01-accepted`) and **merged into `main`**. Checkpoint `vs01-start`, snapshot `backups/VS01-start.rbxl`. Report: `docs/reports/VS-01-implementation-report.md`. |
+| UI-01 (the active milestone) | **Planning only. No UI-01 brief is approved, nothing is implemented, uploaded or changed in Studio.** GPT made mockups (title, loading, failed load, component sheet, widescreen versions; its files are in its own workspace, not this repository). Stone chose art direction **Style B** (premium 3D candy world). The proposed look, fonts (Fredoka One, Builder Sans Bold), tokens and focus-ring approach are in GPT's UI-01 notes; the open technical points are the focus-ring hit area, the scenery image size limit (**untested; needs one announced test upload before final art**), logo as an image, and one scaled design canvas. No uploads are authorized. |
+| Starter candy tower | A new direction from Stone: a free, identical, two-storey candy tower (shop on the ground floor, workshop upstairs, underground a possible later upgrade), in Style B. **Proposal file: `docs/proposals/STARTER-TOWER-revision.md` on branch `tower-proposal`** (commit `ffe33f0`, **not merged, not approved**; read it with `git show origin/tower-proposal:docs/proposals/STARTER-TOWER-revision.md`). It lists what Stone confirmed, the conflicts with `GAME_DESIGN.md`, a revised tutorial flow, VS-02 and roadmap changes and the technical impact. No approved document has been changed by it yet. |
+| Camera prototype (VS-02a) | **Approved by Stone as the first step before any VS-02 coding. Not started, no brief.** Goal: Option C, a physically continuous two-floor tower with a custom camera sized to the real interior. Fallback if it fails: a separate interior or a fixed-angle indoor camera. Needs a brief naming Claude as owner of the world objects, a checkpoint tag and Studio snapshot, and Stone's go-ahead. |
+| Waiting on | (1) GPT: floor plan with real dimensions in studs (avatar is about 5 tall), where deliveries land, where the sink goes. (2) GPT: review of the tower proposal. (3) Stone: the Style B concept images (Claude has never seen them; links in `GAME_DESIGN.md` §4 need Stone's account). (4) Stone's answers: does the camera prototype go before, alongside or after UI-01? Does Grandpa explain rent and upkeep in dialogue only (suggested) or does one simple bill exist in the trial? Who is rent paid to and how often? |
+| Confirmed by Stone (not yet in `DECISIONS.md`) | Rent and upkeep both exist (Grandpa explains both; upkeep grows with specific upgrades). VS-02 grows to the tower plus the surrounding world in Style B themes, rougher at first with room to improve. The property is no longer worn, cramped or faded; Grandpa himself is still scruffy. Record these in `DECISIONS.md` when the proposal is applied. |
+| Studio state | Edit mode. `ServerStorage.DevSettings` Scenario is `fresh`. Studio API access is OFF. |
+| Studio MCP | **Connected** to Claude Code on Stone's PC; used for VS-01 playtests, console output and screenshots. |
+| Lead designer access | **Resolved 2026-12-14.** Codex reads the repository directly at `C:\Users\Admin\Documents\CandyFactoryOwner` (read-only); its own workspace `AGENTS.md` now points there. GPT can review code, docs and Git history, not only reports. It still cannot drive Studio. |
+| Next action | Get GPT's floor plan and review of the tower proposal, plus Stone's answers above. Then: apply the approved changes to `GAME_DESIGN.md`, `ROADMAP.md`, `DECISIONS.md` and `ARCHITECTURE.md`; write the camera prototype brief; GPT writes the UI-01 brief. The VS-01 carry-forward list (in the VS-01 report) is what UI-01 inherits. |

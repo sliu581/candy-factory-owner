@@ -68,12 +68,12 @@ Set the scenario at `ServerStorage > DevSettings > Attributes > Scenario`, then 
 | ID | Check | Steps | Expected | Origin | Last result |
 | --- | --- | --- | --- | --- | --- |
 | R-10 | New player | Scenario `fresh`; click New Game | New Game only; no character before the click; one write; character spawns after handoff | VS-01 §7.2 | VS-01, 2026-12-14: pass |
-| R-11 | Returning player | Scenario `returning`; press Return; send a forged New Game | Continue only; forged New Game rejected (`newGameNotAllowed`); no write | VS-01 §7.2 | VS-01, 2026-12-14: pass |
+| R-11 | Returning player | Scenario `returning`; wait for the title; **while still on the title**, send a forged New Game; then press Return | Continue only; the forged New Game is rejected with `newGameNotAllowed` and the title stays; Return reaches handoff with Continue; no write. (A forged New Game sent after handoff is rejected as `notOnTitle` and does not test this rule.) | VS-01 §7.2 | VS-01, 2026-12-14: pass (the recorded rejection reason was `newGameNotAllowed`, which the server gives only on the title) |
 | R-12 | Failed load and recovery | Scenario `failedLoad`; press Retry; press gamepad B; send a forged New Game; switch scenario to `fresh`; press Retry | Retry only; B does nothing; forged New Game rejected (`notOnTitle`); Retry fails while `failedLoad`; recovers to the title after the switch; WriteCount 0 throughout | VS-01 §7.2, §7.4 | VS-01, 2026-12-14: pass |
 | R-13 | Slow load | Scenario `slowLoad` | Loading screen with a moving bar and no percentage; no character for 8 s; then the title | VS-01 §7.2, §7.7 | VS-01, 2026-12-14: pass |
-| R-14 | Spam | After the title shows, fire 20 different request ids and 20 copies of one id in one frame | Exactly one accepted transition, one write, one character | VS-01 §7.3 | VS-01, 2026-12-14: pass |
+| R-14 | Spam | Scenario `fresh`; after the title shows, fire 20 different request ids and 20 copies of one id in one frame | Exactly one accepted transition, one write, one character | VS-01 §7.3 | VS-01, 2026-12-14: pass |
 | R-15 | Every input method reaches handoff | Mouse; keyboard Return; Controller Emulator A; Device Simulator touch | All four reach handoff; gamepad shows a focus ring | VS-01 §7.5 | VS-01, 2026-12-14: pass |
-| R-16 | Two players are independent | Local server with 2 players; one chooses first | Each player's opening, write and character are separate | VS-01 §7.6 | VS-01, 2026-12-14: pass |
+| R-16 | Two players are independent | Scenario `fresh`; local server with 2 players; one chooses New Game first, then the other | Each player's opening, write and character are separate | VS-01 §7.6 | VS-01, 2026-12-14: pass |
 | R-17 | Nothing moves behind the opening | Every scenario | No character exists before handoff | VS-01 §7.7 | VS-01, 2026-12-14: pass |
 | R-18 | Pending state | Click the title button | Button shows "…" and cannot be pressed until the server answers | VS-01 §7.7 | VS-01, 2026-12-14: pass |
 | R-19 | Held A through a failed Retry | Scenario `failedLoad`; hold A for 4 s | One `retryLoad` accepted; no second retry | Lead designer, VS-01 review | VS-01, 2026-12-14: pass |

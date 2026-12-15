@@ -16,7 +16,15 @@ Newest first. One entry per working session or milestone step: what changed, evi
 - Drift fixed: `README.md` lacked `src/first`; the VS-01 report's scale note still said 64 request
   ids (now a dated correction); the roadmap still placed the VS-02a brief on its old branch.
 - Checks: `lune run tests/run` 54 passed; StyLua, Selene and `rojo build` clean (code unchanged).
-- Next: GPT's independent review, then Stone's approval.
+- GPT's independent reviews of ENG-01 and the merged `opening-docs`: direction accepted, rule 12
+  kept. Fixed on the same branch: ENG01-01 (blocking; R-11 now sends the forged New Game while the
+  returning player is still on the title), ENG01-02 (R-14 and R-16 name scenario `fresh`),
+  ENG01-03 (`HANDOFF.md` section 1 rewritten as one current table using the status words; earlier
+  versions moved to a new section 8), OPENING-01 (a completed or skipped cinematic never replays
+  automatically; interrupted-cinematic recovery stays open under D3; no new decision), OPENING-02
+  (VS-02a §11 item 5 marks eight players and Grandpa visibility as answered). VS-02a stays an
+  unapproved draft.
+- Next: GPT's targeted re-check of the corrections, then Stone's approval.
 
 ## 2026-12-14 · `opening-docs` merged into `main`
 

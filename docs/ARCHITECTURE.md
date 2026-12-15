@@ -127,8 +127,9 @@ Full reasoning, edge cases and open decisions: `docs/proposals/OPENING-GRANDPA-a
 Listed here so they are not lost; nothing below is binding until Stone records a decision.
 
 - **Intro state** (server-owned, saved at checkpoints): `cinematic` → `grandpaAsleep` → `walking`
-  → `offered` → `tutorial` / `skipped` / `completed`. Rejoining rebuilds from the saved state; only
-  an unfinished cinematic may replay. New Game commits only after the profile exists (VS01-02,
+  → `offered` → `tutorial` / `skipped` / `completed`. Rejoining rebuilds from the saved state. A
+  completed or skipped cinematic never replays automatically; whether one interrupted before it
+  finished replays is open (assessment D3). New Game commits only after the profile exists (VS01-02,
   VS01-06).
 - **One `GrandpaService`** on the server: one record per Grandpa (owner, plot, bench, state,
   cosmetics), one shared model template, no per-Grandpa scripts. Movement is server-owned; clients
