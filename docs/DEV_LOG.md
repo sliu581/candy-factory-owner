@@ -2,6 +2,22 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · MOB-01 reconciled with the UI-01 Stage 09 handoff (documentation only)
+
+- Stone's answers relayed in the lead designer's Stage 09 handoff: M3 yes (landscape only on
+  phones and tablets, both rotations, two hands, title action within the left thumb's reach); M5
+  in scope (Xbox and PlayStation at release, TV readability, controller-only, mixed-platform play
+  where permitted; enabling consoles not authorized now); device mix widened to every supported
+  device. Three `DECISIONS.md` rows on the branch (Approved, not merged).
+- Replaced the console-deferral recommendation everywhere; new open item M10 (when and on which
+  hardware console and TV verification starts); console budget column left unset; new row R-57
+  (TV and controller only, simulated from UI-01); R-41, R-45, R-55 widened; schedule rows added.
+- UI-01 Stage 01 to 08 creative acceptance is kept out of this diff, as the handoff asks; it is
+  recorded with the UI-01 brief. Stage 08 "in progress" wording removed.
+- No code, Studio, experience settings, uploads or publishing. Registry unchanged (no code).
+- Next: the lead designer's independent review of `mob01-start..mob01-mobile-first`; Stone's
+  answers to M2, M4, M6 to M8, M10; merge; then the UI-01 implementation brief.
+
 ## 2026-12-15 · MOB-01 mobile first and cross-platform drafted (documentation only)
 
 - Stone's mobile-first decision (seven requirements, endorsed by GPT). Claude's assessment found 12

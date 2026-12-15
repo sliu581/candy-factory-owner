@@ -6,8 +6,15 @@ access changes. Written by Claude (lead programmer) on 2026-12-15 from Stone's m
 decision and the lead designer's ten conditions (§3). Checkpoint: Git tag `mob01-start` only
 (documentation-only exception, decision 2026-12-14). Branch `mob01-mobile-first`.
 
-UI-01 stays the active game milestone. The lead designer continues Stage 08 creative design while
-this brief is reviewed; the final UI-01 implementation brief follows the merge of this branch.
+UI-01 stays the active game milestone. The lead designer's UI-01 creative stages continue
+separately, and their acceptance is recorded with the UI-01 implementation brief, not here; that
+brief follows the merge of this branch.
+
+**Reconciled 2026-12-15 with the UI-01 Stage 09 handoff** (Stone's answers, relayed by the lead
+designer): M3 answered (landscape only, both rotations), M5 answered (Xbox and PlayStation in
+scope for release), and the supported device mix widened to every supported device. Recorded as
+`DECISIONS.md` rows of that date (Approved, not merged). New open item M10 (console and TV
+verification). Nothing else in this brief changed status.
 
 Sources: Stone's requirements (2026-12-15, `DECISIONS.md`); the lead designer's review of the
 MOB-01 assessment (relayed by Stone, 2026-12-15); `ARCHITECTURE.md`; `GAME_DESIGN.md` v0.3;
@@ -37,7 +44,7 @@ changes no approved gameplay mechanic and no approved visual direction.
 
 Stone's wording of 2026-12-15, endorsed in full by the lead designer the same day. The lead
 designer's recovered summary says "any combination of supported devices" in item 3; which devices
-are supported is set in §5.3 (console: decision M5).
+are supported is set in §5.3 (consoles: decision M5, answered 2026-12-15: in scope for release).
 
 1. Mobile is the primary development platform. Phone usability, touch interaction and mobile
    performance take priority over desktop convenience.
@@ -52,6 +59,9 @@ are supported is set in §5.3 (console: decision M5).
    around mobile constraints from the beginning.
 7. Real mobile performance testing starts early, not at VS-12.
 
+*Widened 2026-12-15 (M5, `DECISIONS.md`):* items 2 and 3 cover every supported device: phones,
+tablets and PCs now, Xbox and PlayStation at release, eight owners per server in any supported mix.
+
 ## 3. The lead designer's conditions and where each is met
 
 | # | Condition | Where |
@@ -60,7 +70,7 @@ are supported is set in §5.3 (console: decision M5).
 | 2 | Approved Style B fidelity is preserved; a consequential player-visible reduction needs alternatives and Stone's approval | §5.4; `ARCHITECTURE.md`; `GAME_DESIGN.md` §4 |
 | 3 | Simulated-owner workload testing is distinct from genuine eight-client testing | §7 |
 | 4 | Real cross-device persistence stays unimplemented until VS-04; device switching, session locking, failed-load protection and stale-save tests are planned | §7.3; `REGRESSION_TESTS.md` R-50 to R-53 |
-| 5 | Touch, keyboard, mouse and gamepad supported; landscape-only mobile recommended; dedicated console release deferred pending Stone | §5.3; decisions M3, M5 |
+| 5 | Touch, keyboard, mouse and gamepad supported; landscape-only mobile recommended; dedicated console release deferred pending Stone. *Stone answered 2026-12-15: landscape only in both rotations; Xbox and PlayStation in scope for release* | §5.3; decisions M3, M5 |
 | 6 | Streaming recommended from VS-02a, with camera, staircase, cinematic and missing-instance failure cases | §6; VS-02a draft §8, §11 |
 | 7 | Simulated owners and the reusable performance probe stay proposed future work; nothing implemented here | §9 |
 | 8 | UI-01 stays the active game milestone; Stage 08 continues; the UI-01 implementation brief follows this merge | Status line; `ROADMAP.md` |
@@ -101,6 +111,10 @@ tests whether each is realistic, and any revision comes back to Stone. Each mile
 the relevant ones into its own acceptance criteria and splits them into its share (for example the
 camera's slice of the frame).
 
+**Consoles and TV: no target is set.** No console hardware is available. Console targets are
+proposed when console verification starts (M10), from a console baseline, never copied from the PC
+column.
+
 | Measure | Minimum phone | PC |
 | --- | --- | --- |
 | Client frame time in the heaviest trial scene with eight players' worth of content | p50 ≤ 25 ms, p95 ≤ 33 ms (steady 30 fps) | p95 ≤ 16.7 ms (60 fps) |
@@ -110,7 +124,7 @@ camera's slice of the frame).
 | Network received per player | ≤ 50 KB/s average over a session | Same |
 | Server, eight players | Heartbeat ≥ 55 Hz sustained; server memory not growing over 30 minutes | Same server |
 
-### 5.3 Devices, inputs and orientation (Proposed: decisions M2, M3, M5)
+### 5.3 Devices, inputs and orientation (M2 Proposed; M3 and M5 answered 2026-12-15)
 
 - **Minimum supported phone (provisional):** an entry-level Android phone with 3 to 4 GB RAM,
   Galaxy A0x class (the lowest-resolution phone class in Studio's Device Simulator list), and an
@@ -130,10 +144,16 @@ camera's slice of the frame).
 - **Inputs:** touch, keyboard and mouse, and gamepad are all supported. Touch leads design and
   acceptance. Nothing may depend on hover, a keyboard shortcut or precise pointing; shortcuts may
   exist as extras on desktop.
-- **Orientation:** landscape only on phones (recommended). Portrait would double layout work for a
-  3D tycoon game.
-- **Console:** a dedicated console release is deferred pending Stone's decision. Gamepad support
-  on PC stays, which keeps a later console release possible. Console availability is an experience
+- **Orientation (answered, M3):** landscape only on phones and tablets, in both rotations, so the
+  notch or cutout may be on either side. Layouts assume two hands; on the title, the action sits
+  within the left thumb's reach. No portrait.
+- **Consoles (answered, M5):** Xbox and PlayStation are in scope for release. Every screen is
+  therefore readable on a TV at viewing distance inside TV-safe margins and fully operable with a
+  controller alone (no cursor); consoles, phones and PCs play together where platform policies and
+  player settings permit. PC gamepad support is the starting point. Roblox's console requirements
+  are researched and cited in the first brief that plans console verification. When that starts
+  and on which hardware is open (M10); until then every report says "not verified on console
+  hardware". Release scope does not enable anything now. Console availability is an experience
   setting and changes only with Stone's announced yes (rule 11).
 
 ### 5.4 Style B under mobile constraints
@@ -175,7 +195,7 @@ navigation and ownership checks are unaffected.
 | --- | --- | --- | --- |
 | **A. Studio multi-client test** | Studio's local server with up to eight clients on Stone's PC | Game logic, ownership, interference between players, rough server cost | Phone performance, real network, persistence, Roblox's real servers |
 | **B. Simulated-owner workload** (future, §9) | A DEV-only switch that adds seven simulated owners (plots, Grandpas, later factories and customers) to a real DEV server, so one real phone sees an eight-owner world | Client rendering and memory, and server CPU and memory, under an eight-owner **workload** on Roblox's real servers | Networking between eight real clients, replication to eight clients, concurrency between real players' requests, persistence |
-| **C. Genuine eight-client sessions** | Eight real clients (people, or accounts Stone owns) on a mix of phones and PCs in one DEV server | Networking, replication, concurrency of real requests, cross-device play, server cost with real clients | Long-term persistence edge cases unless the session tests them; it is rare and expensive, so it is scheduled, not continuous |
+| **C. Genuine eight-client sessions** | Eight real clients (people, or accounts Stone owns) on a mix of supported devices (phones and PCs; consoles once enabled) in one DEV server | Networking, replication, concurrency of real requests, cross-device play, server cost with real clients | Long-term persistence edge cases unless the session tests them; it is rare and expensive, so it is scheduled, not continuous |
 | **D. Performance probe** (future, §9) | A DEV-only module through which every client reports frame time and memory | Comparable per-device records for every session | Anything by itself; it records layers A to C |
 
 Simulated-owner results are always reported as workload results and never as eight-player
@@ -185,7 +205,7 @@ networking, replication, persistence or concurrency results.
 
 | Milestone | Device work |
 | --- | --- |
-| **UI-01** | First device check: rebuilt title, loading and components on the reference phone (iPhone 15 Pro), and on a minimum-class device if one is available (otherwise reported as not measured). Touch-only completion, safe area (Roblox top-bar buttons), minimum text and tap-target size, transition frame time, an empty-place client memory floor. R-40 (no world flash on join) closed with a slow-motion recording if possible |
+| **UI-01** | First device check: rebuilt title, loading and components on the reference phone (iPhone 15 Pro), and on a minimum-class device if one is available (otherwise reported as not measured). Touch-only completion, safe area (Roblox top-bar buttons), minimum text and tap-target size, transition frame time, an empty-place client memory floor. R-40 (no world flash on join) closed with a slow-motion recording if possible. Both landscape rotations; controller-only completion and TV-size layout in Studio (simulation, not console hardware; R-57) |
 | **VS-02a** | Phone baseline required; touch is the main pass input; streaming failure cases for camera and staircase |
 | **VS-02** | Dressed Style B scene on the minimum phone; the art budget (textures, parts, lights, effects) is set here; 30-minute session; creative review at the automatic quality level |
 | **VS-03** | First mixed real-server session (PC and phone in one DEV server, layer C with two clients); Studio network simulator with a mobile profile; layer A with eight clients |
@@ -193,6 +213,7 @@ networking, replication, persistence or concurrency results.
 | **VS-07 onward** | Every new station re-measured on the minimum phone |
 | **Mid-trial (around VS-06)** | One genuine eight-client mixed session (layer C), if test access is approved (M7) |
 | **VS-12** | Every regression row on every device |
+| **Before console release** | Console hardware: TV readability, controller-only play, frame time and memory, mixed play with phones and PCs (M10) |
 
 Each device session needs the current code in the DEV place on Roblox, which means a Studio save
 or publish to the DEV experience: announced first and done only with Stone's yes (rule 11).
@@ -219,13 +240,14 @@ writes, one server per profile, ProfileStore evaluated before VS-04).
 | --- | --- | --- |
 | M1 | ~~Confirm the seven requirements~~ *Answered 2026-12-15:* Stone's requirements, endorsed by the lead designer (§2) | Done |
 | M2 | Minimum supported phone classes (§5.3), and by which milestone minimum-class verification starts. *Partly answered 2026-12-15:* reference phone is Stone's iPhone 15 Pro; low-end verification pending, no purchase commitment | Approve the classes; start minimum-class verification before the VS-02 art budget is fixed |
-| M3 | Landscape only on phones | Yes |
+| M3 | ~~Landscape only on phones~~ *Answered 2026-12-15:* yes, phones and tablets, both rotations, two-handed, title action within the left thumb's reach | Done |
 | M4 | The provisional budget (§5.2), and the amended rule that project-wide provisional targets live in `ARCHITECTURE.md` while acceptance criteria stay in briefs | Approve as provisional |
-| M5 | Dedicated console release: deferred, or in scope | Defer; keep gamepad support |
+| M5 | ~~Dedicated console release: deferred, or in scope~~ *Answered 2026-12-15:* Xbox and PlayStation in scope for release, with TV readability, controller-only operation and mixed-platform play where permitted; enabling consoles is not authorized now | Done |
 | M6 | Simulated owners and the probe as future engineering work, each in a later brief (§9) | Approve the direction, not the build |
 | M7 | Test access for genuine multi-client sessions (testers' accounts, or second accounts Stone owns): an experience setting, announced first when needed | Decide before VS-03 |
 | M8 | Instance streaming on from VS-02a (§6) | Yes |
 | M9 | UI-01 implementation brief follows the merge of MOB-01 | Yes (the lead designer's condition 8) |
+| M10 | *New 2026-12-15 (from M5):* when console and TV verification starts, and on which hardware (none is available) | Simulate controller-only and TV layout in Studio from UI-01 (R-57); decide hardware before console availability is enabled |
 
 Until answered, the documents mark each of these as Proposed with its M number. Answers become
 `DECISIONS.md` rows on this branch before merge.
@@ -255,8 +277,8 @@ Both need their own approved briefs, scale notes and registry entries.
    proposal read as approved. Mitigated by marking every unanswered item with its M number and by
    the lead designer's independent review.
 7. **Verification.** Lead designer's independent review of the diff (`git diff
-   mob01-start..mob01-mobile-first`), then Stone's answers to M1 to M9 and approval. New rows:
-   R-44 to R-49, R-50 to R-53, R-54a to R-54d, R-55, R-56 (all "not yet run"); R-41 and R-43
+   mob01-start..mob01-mobile-first`), then Stone's answers to the open M items and approval. New rows:
+   R-44 to R-49, R-50 to R-53, R-54a to R-54d, R-55 to R-57 (all "not yet run"); R-41 and R-43
    rescheduled.
 
 ## 11. Out of scope, checkpoint and rollback

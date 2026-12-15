@@ -122,8 +122,9 @@ answers items 1, 2, 4 and 7 only.
 4. **Regression risk.** What could break, and which `REGRESSION_TESTS.md` rows are rerun.
 5. **Server, client and input.** What the server decides and what the client only shows or
    requests. How every interaction works by touch alone (no hover, keyboard shortcut or precise
-   pointing), then on keyboard and mouse and on gamepad (decision 2026-12-15, mobile first).
-6. **Scale note** at the target of eight players per server, in any mix of phones and PCs: server
+   pointing), then on keyboard and mouse and on gamepad, including controller only with no cursor
+   and TV readability (decisions 2026-12-15: mobile first; consoles in scope for release).
+6. **Scale note** at the target of eight players per server, in any mix of supported devices: server
    memory and CPU, network traffic, save requests, phone frame time and memory against the
    provisional mobile budget (`ARCHITECTURE.md`); the approach chosen, alternatives rejected,
    sources; which measurements this milestone takes and on which devices (`ARCHITECTURE.md`,

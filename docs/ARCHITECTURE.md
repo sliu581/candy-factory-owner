@@ -94,7 +94,8 @@ unchanged.
 
 ## Server capacity (approved 2026-12-14)
 
-Target: **eight players per server**, in any mix of phones and PCs (decision 2026-12-15): eight
+Target: **eight players per server**, in any mix of supported devices (decisions 2026-12-15: phones, tablets and PCs; Xbox and
+PlayStation at release): eight
 owned plots, eight Grandpas, plus customers, employees and growing factories. The scale rules above apply unchanged; capacity is proven with measurements
 against a recorded baseline (server heartbeat and memory, client p50/p95 frame time on desktop and a
 real phone), never assumed. `Players.MaxPlayers` is an experience setting and changes only with
@@ -107,8 +108,15 @@ From Stone's mobile-first requirements (`DECISIONS.md`, 2026-12-15); details and
 
 - **Mobile first.** Phone usability, touch and mobile performance come before desktop convenience;
   every brief plans, builds and verifies on the phone first.
-- **One server for all devices.** Phone and PC players share the same servers (Roblox's default; no
-  separate matchmaking), eight per server in any mix.
+- **One server for all devices.** Phone, tablet and PC players share the same servers (Roblox's
+  default; no separate matchmaking), eight per server in any mix. Xbox and PlayStation are in scope
+  for release and join the same servers where platform policies and player settings permit
+  (decision 2026-12-15, M5). Console availability is an experience setting, not enabled now.
+- **Landscape only** on phones and tablets, both rotations, designed for two hands (decision
+  2026-12-15, M3).
+- **TV and controller only.** Every screen is readable at TV distance inside TV-safe margins and
+  fully operable with a controller alone (M5). When console hardware verification starts is open
+  (M10).
 - **One progression.** Gameplay, economy and progression are identical on every platform, and an
   account's progress carries between devices. The business save is one profile per account (the
   save rules above); nothing in it depends on the device. Real cross-device persistence does not
@@ -139,6 +147,9 @@ failure. **Measurements** are recorded with device, scene, commit, method, date 
 | Network received per player | ≤ 50 KB/s average | Same |
 | Server with eight players | Heartbeat ≥ 55 Hz sustained; memory not growing over 30 minutes | Same server |
 
+Consoles: no target set. Console targets are proposed from a console baseline when console
+verification starts (M10), never copied from the PC column.
+
 Minimum phone class (Proposed, M2): entry-level Android with 3 to 4 GB RAM (Galaxy A0x class) and
 iPhone XR / iPhone 11 class. Until a minimum-class device is available, the minimum column is
 unverified and every report says "not measured on a minimum-class device"; measurements on the
@@ -156,7 +167,7 @@ VS-12" as the first phone measurement, per requirement 7.)*
 | Milestone | First measured here | Baseline recorded in |
 | --- | --- | --- |
 | VS-01 | Nothing measured: screens only, covered by the brief's scale note | n/a |
-| UI-01 | First device check: the rebuilt screens on the reference phone (and a minimum-class device if available): touch-only completion, safe area, text and tap-target size, transition frame time, and the client memory floor of the near-empty place | UI-01 report |
+| UI-01 | First device check: the rebuilt screens on the reference phone (and a minimum-class device if available): touch-only completion, safe area, text and tap-target size, transition frame time, and the client memory floor of the near-empty place; both landscape rotations; controller-only and TV-size layout in Studio (simulation, R-57) | UI-01 report |
 | VS-02a | First 3D client baseline on desktop **and the reference phone** (required): Roblox's default camera on the grey-box tower, then the custom camera's own cost per frame (p50 and p95 frame time), client memory in and out of the tower; server memory and part count of the grey box; streaming failure cases for camera and stairs (if streaming is approved, M8) | VS-02a report (brief not yet approved) |
 | VS-02 | The dressed Style B scene on the phone: streaming, client memory, rendering, compared with the VS-02a grey box; a 30-minute session; the art budget is set here (minimum-class device strongly recommended before it is fixed) | VS-02 report |
 | VS-03 | First server baseline with eight plots and several players: server heartbeat, server memory, network traffic per player; first phone and PC in one real DEV server; Studio network simulator with a mobile profile | VS-03 report |
@@ -165,6 +176,7 @@ VS-12" as the first phone measurement, per requirement 7.)*
 | Around VS-06 | One genuine eight-client mixed session, if test access is approved (M7) | That milestone's report |
 | Before staff and multi-station factories | Server and mobile budgets confirmed against baselines, and the stress test required above | Its own brief |
 | VS-12 | Every device across the whole trial | VS-12 report |
+| Before console release | Console hardware: TV readability, controller-only play, frame time and memory, mixed play (M10) | Its own brief |
 
 Rules: measure on the phone always and on desktop where useful; the Studio emulator never stands in
 for phone frame time or memory. A milestone that touches an already-measured area re-measures it
@@ -177,8 +189,6 @@ publish to the DEV experience), announced first and done only with Stone's yes (
 Full reasoning: `docs/briefs/MOB-01-mobile-first.md`. Nothing below is binding until Stone records a
 decision.
 
-- **Landscape only on phones (M3); dedicated console release deferred (M5).** Gamepad support on PC
-  stays.
 - **Instance streaming from VS-02a (M8).** All client code tolerates missing world objects: never an
   unbounded wait on a world object, state read from server data, rebuilt when an object streams back
   in. The player's own tower streams as one unit (atomic or persistent model streaming, chosen in

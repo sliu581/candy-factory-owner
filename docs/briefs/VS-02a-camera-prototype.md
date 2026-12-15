@@ -160,7 +160,7 @@ Touch is the main pass input (MOB-01). A criterion passes only if it passes on t
 - **Mouse and keyboard:** Studio playtest on Stone's PC.
 - **Gamepad:** Studio's controller emulator, plus a physical controller if Stone has one (open
   question in §11).
-- Landscape only (MOB-01, proposed decision M3); portrait is not tested.
+- Landscape only, both rotations (decision 2026-12-15, MOB-01 M3); portrait is not tested.
 
 ## 8. Performance
 

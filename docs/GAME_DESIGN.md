@@ -89,8 +89,9 @@ The three activities feed one another. Faster production fills trays faster than
 - **Mobile first.** The phone is the primary platform. Phone usability, touch interaction and
   mobile performance come before desktop convenience. Tablets count as mobile; the phone is the
   design target.
-- **One world for everyone.** Phone and PC players join and play together in the same servers,
-  eight per server in any mix of devices.
+- **One world for everyone.** Phone, tablet and PC players join and play together in the same
+  servers, eight per server in any mix of devices. Xbox and PlayStation are in scope for release
+  and join the same world where platform policies and player settings permit.
 - **One business, any device.** Gameplay, economy and progression are identical on every platform,
   and a player's progress carries between their devices.
 - **Touch comfort is the bar.** Every core interaction is comfortable on a phone without hover,
@@ -98,8 +99,10 @@ The three activities feed one another. Faster production fills trays faster than
   shortcuts may exist on desktop as extras, never as the only way.
 - **Style B stays.** The premium look is preserved and built for phone limits from the start; a
   consequential visible reduction needs alternatives and the director's approval.
-- **Proposed (MOB-01, decisions M3 and M5):** landscape only on phones; a dedicated console release
-  deferred.
+- **Landscape only** on phones and tablets, in both rotations, designed for two hands (confirmed
+  15 Dec 2026).
+- **TV and controller.** For the console release, every screen reads clearly on a TV from the sofa
+  and works with a controller alone, no cursor (confirmed 15 Dec 2026).
 
 **Design references, not templates.** From Schedule I, investigate the puzzle of limited specialists, output destinations and transport routes. From TCG Card Shop Simulator, take the appeal of rearranging a physical shop and finding value in interacting with the product itself. Do not reproduce their assets, layouts or content. An original reason to enjoy candy outside a sale remains open.
 
@@ -287,7 +290,7 @@ These are game abstractions. Taffy inputs are confirmed. Exact caramel inputs, r
 | UI-01 | Interface foundation (active) | Shared typography, spacing, colour tokens, panels, buttons and focus states, icons and transitions; the VS-01 title rebuilt from them. Every later screen uses these components only. Carries the VS-01 items listed in `ROADMAP.md`. Future dialogue, world name tags and cinematic transitions must fit this system (`ROADMAP.md`). |
 | VS-02a | Camera prototype (grey box, disposable) | On the real tower dimensions, a continuous two-floor interior with a walkable staircase is comfortable on phone touch first, then mouse and keyboard and gamepad, with a measured session on a real phone (v0.4). No new screens, no saving. Pass criteria in its brief. Runs after UI-01. |
 | VS-02 | The starter tower and its surroundings | Exterior, ground-floor shop, staircase, upper workshop, detailed frontage and a representative surrounding Style B environment, at first-pass quality. Leaves room for what the opening needs (park benches, a navigable bench-to-plot route, cinematic sightlines); the exact environmental scope is proposed in `ROADMAP.md` and needs Stone's approval. From arrival, a new tester can identify the shop entrance and front window. Trace delivery → stairs → station and sink → stairs → shelf without obstruction. Starts only after VS-02a is approved. |
-| VS-03 | Spawn, camera and minimal HUD | Owners arrive at different plots; the architecture targets eight players per server in any mix of phones and PCs and is tested with more than two, including a phone and a PC in the same real server (v0.4). Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs, outdoors and inside the tower. Integrates the VS-02a camera. |
+| VS-03 | Spawn, camera and minimal HUD | Owners arrive at different plots; the architecture targets eight players per server in any mix of supported devices and is tested with more than two, including a phone and a PC in the same real server (v0.4). Avatar, cash and level read cleanly; no UI traps or camera drift across target inputs, outdoors and inside the tower. Integrates the VS-02a camera. |
 | VS-04 | Cinematic, wake Grandpa, follow him and choose | No gameplay without a saved profile. New Game plays the cinematic and hands over to ordinary control; the player finds, wakes and follows their own Grandpa with no automated control. Test accept, decline then reconsider, confirmed skip and returning save, and that progress follows the player between devices (v0.4). One player’s cinematic, Grandpa and dialogue never affect another. Stop at the first objective. Proposed split into smaller briefs: `ROADMAP.md`. |
 | VS-05 | Ingredients only | Adjust quantity three ways; reject invalid or unaffordable orders. Double input cannot cause an accidental duplicate purchase. |
 | VS-06 | Delivery, carrying and water | An order arrives at the correct plot; a visitor cannot collect it. Full storage never loses goods. Water costs time, not cash. |
