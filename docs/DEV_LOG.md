@@ -2,6 +2,21 @@
 
 Newest first. One entry per working session or milestone step: what changed, evidence, what's next.
 
+## 2026-12-15 · UI-01 implementation brief drafted (documentation only)
+
+- Branch `ui01-brief`, tag `ui01-brief-start` (`906e5e7`). New `docs/briefs/UI-01-interface-foundation.md`:
+  Stage 09 handoff consolidated with the lead designer's specification and MOB-01; technical section
+  (reuse, modules, dependencies, regression risk, server and client, scale note, verification),
+  proposed rows R-60 to R-79, gates (font, assets), open decisions.
+- Stages 01 to 08 creative acceptance recorded (`DECISIONS.md`, Approved, not merged).
+- Stone supplied reference originals: A, B, C and E copied to `docs/design/ui01/`; D (New Game
+  state sheet) missing. C1 edge check: body alpha 252 to 253, about 126,000 faint speckle pixels;
+  cleanup proposed, awaiting Stone; no pixel changed.
+- Roblox docs researched (cited in the brief); not documented and to be verified in implementation:
+  UI image size limit, `Activated` cancel on drag-off, `SelectedObject` refusal cause,
+  `LandscapeSensor` rotations, TV-safe margins.
+- No code, Studio, uploads or settings. Next: GPT's independent review of the brief.
+
 ## 2026-12-15 · MOB-01 accepted and merged
 
 - GPT re-reviewed `23bb0fd`: findings 1 to 3 closed; GPT recommended acceptance. Stone approved
